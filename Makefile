@@ -1,9 +1,8 @@
 add:
-# 
 	git add Makefile
 	git commit -m "chore: modified Makefile"
 
-# Update Ada Lovelace Reforged Apps repository metadata
+	# Update Ada Lovelace Reforged Apps repository metadata
 	git add ada-lovelace-lts-reforged/ada-lovelace-apps/dists/ada-lovelace-apps/InRelease
 	git commit -m "repo(ada): update Apps InRelease"
 
