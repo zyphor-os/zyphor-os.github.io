@@ -3,7 +3,7 @@ add:
 	git add Makefile
 	git commit -m "chore: modified Makefile"
 
-	# Update Ada Apps repository metadata
+# Update Ada Lovelace Reforged Apps repository metadata
 	git add ada-lovelace-lts-reforged/ada-lovelace-apps/dists/ada-lovelace-apps/InRelease
 	git commit -m "repo(ada): update Apps InRelease"
 
@@ -19,9 +19,9 @@ add:
 	git add ada-lovelace-lts-reforged/ada-lovelace-apps/dists/ada-lovelace-apps/main/binary-amd64/Packages.gz
 	git commit -m "repo(ada): update compressed Apps package index"
 
-	# Update Ada Smart Downloads package
-	git add ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/zyphor-smart-downloads.deb
-	git commit -m "pkg(ada): update Smart Downloads package"
+	# Update Ada ZyLearn package
+	git add ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/zylearn.deb
+	git commit -m "pkg(ada): update ZyLearn package"
 
 	# Update Bethany Apps repository metadata
 	git add bethany-lts/bethany-apps/dists/bethany-apps/InRelease
@@ -39,9 +39,9 @@ add:
 	git add bethany-lts/bethany-apps/dists/bethany-apps/main/binary-amd64/Packages.gz
 	git commit -m "repo(bethany): update compressed Apps package index"
 
-	# Update Bethany Smart Downloads package
-	git add bethany-lts/bethany-apps/pool/main/z/zyphor-smart-downloads.deb
-	git commit -m "pkg(bethany): update Smart Downloads package"
+	# Update Bethany ZyLearn package
+	git add bethany-lts/bethany-apps/pool/main/z/zylearn.deb
+	git commit -m "pkg(bethany): update ZyLearn package"
 
 pret:
 	sh prettify ada-lovelace-lts/registry/registry.json
