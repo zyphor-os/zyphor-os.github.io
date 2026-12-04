@@ -2,45 +2,31 @@ add:
 	git add Makefile
 	git commit -m "chore: modified Makefile"
 
-	# Update Ada Lovelace Reforged Apps repository metadata
-	git add ada-lovelace-lts-reforged/ada-lovelace-apps/dists/ada-lovelace-apps/InRelease
-	git commit -m "repo(ada): update Apps InRelease"
+	# Update Ada Lovelace LTS repository metadata
+	git add ada-lovelace-lts/dists/ada-lovelace/InRelease
+	git commit -m "repo(ada): update main InRelease"
 
-	git add ada-lovelace-lts-reforged/ada-lovelace-apps/dists/ada-lovelace-apps/Release
-	git commit -m "repo(ada): update Apps Release"
+	git add ada-lovelace-lts/dists/ada-lovelace/Release
+	git commit -m "repo(ada): update main Release"
 
-	git add ada-lovelace-lts-reforged/ada-lovelace-apps/dists/ada-lovelace-apps/Release.gpg
-	git commit -m "repo(ada): update Apps Release signature"
+	git add ada-lovelace-lts/dists/ada-lovelace/Release.gpg
+	git commit -m "repo(ada): update main Release signature"
 
-	git add ada-lovelace-lts-reforged/ada-lovelace-apps/dists/ada-lovelace-apps/main/binary-amd64/Packages
-	git commit -m "repo(ada): update Apps package index"
+	git add ada-lovelace-lts/dists/ada-lovelace/main/binary-amd64/Packages
+	git commit -m "repo(ada): update main package index"
 
-	git add ada-lovelace-lts-reforged/ada-lovelace-apps/dists/ada-lovelace-apps/main/binary-amd64/Packages.gz
-	git commit -m "repo(ada): update compressed Apps package index"
+	git add ada-lovelace-lts/dists/ada-lovelace/main/binary-amd64/Packages.gz
+	git commit -m "repo(ada): update compressed main package index"
 
-	# Update Ada ZyLearn package
-	git add ada-lovelace-lts-reforged/ada-lovelace-apps/pool/main/z/zylearn.deb
-	git commit -m "pkg(ada): update ZyLearn package"
+	# Update Ada Lovelace LTS packages
+	git add ada-lovelace-lts/pool/main/z/zyphor-grub-theme.deb
+	git commit -m "pkg(ada): update Zyphor GRUB theme"
 
-	# Update Bethany Apps repository metadata
-	git add bethany-lts/bethany-apps/dists/bethany-apps/InRelease
-	git commit -m "repo(bethany): update Apps InRelease"
+	git add ada-lovelace-lts/pool/main/z/zyphor-os-release.deb
+	git commit -m "pkg(ada): update Zyphor OS release"
 
-	git add bethany-lts/bethany-apps/dists/bethany-apps/Release
-	git commit -m "repo(bethany): update Apps Release"
-
-	git add bethany-lts/bethany-apps/dists/bethany-apps/Release.gpg
-	git commit -m "repo(bethany): update Apps Release signature"
-
-	git add bethany-lts/bethany-apps/dists/bethany-apps/main/binary-amd64/Packages
-	git commit -m "repo(bethany): update Apps package index"
-
-	git add bethany-lts/bethany-apps/dists/bethany-apps/main/binary-amd64/Packages.gz
-	git commit -m "repo(bethany): update compressed Apps package index"
-
-	# Update Bethany ZyLearn package
-	git add bethany-lts/bethany-apps/pool/main/z/zylearn.deb
-	git commit -m "pkg(bethany): update ZyLearn package"
+	git add ada-lovelace-lts/pool/main/z/zyphor-whats-new.deb
+	git commit -m "pkg(ada): update What's New application"
 
 pret:
 	sh prettify ada-lovelace-lts/registry/registry.json
