@@ -1,32 +1,33 @@
 add:
+# 
 	git add Makefile
 	git commit -m "chore: modified Makefile"
 
-	# Update Ada Lovelace LTS repository metadata
+	# Ada Lovelace LTS - Repository metadata
 	git add ada-lovelace-lts/dists/ada-lovelace/InRelease
-	git commit -m "repo(ada): update main InRelease"
+	git commit -m "repo(ada): update InRelease metadata"
 
 	git add ada-lovelace-lts/dists/ada-lovelace/Release
-	git commit -m "repo(ada): update main Release"
+	git commit -m "repo(ada): update Release metadata"
 
 	git add ada-lovelace-lts/dists/ada-lovelace/Release.gpg
-	git commit -m "repo(ada): update main Release signature"
+	git commit -m "repo(ada): update Release signature"
 
 	git add ada-lovelace-lts/dists/ada-lovelace/main/binary-amd64/Packages
-	git commit -m "repo(ada): update main package index"
+	git commit -m "repo(ada): update package index"
 
 	git add ada-lovelace-lts/dists/ada-lovelace/main/binary-amd64/Packages.gz
-	git commit -m "repo(ada): update compressed main package index"
+	git commit -m "repo(ada): update compressed package index"
 
-	# Update Ada Lovelace LTS packages
+	# Ada Lovelace LTS - Packages
 	git add ada-lovelace-lts/pool/main/z/zyphor-grub-theme.deb
-	git commit -m "pkg(ada): update Zyphor GRUB theme"
+	git commit -m "pkg(ada): update grub theme package"
 
 	git add ada-lovelace-lts/pool/main/z/zyphor-os-release.deb
-	git commit -m "pkg(ada): update Zyphor OS release"
+	git commit -m "pkg(ada): update os release package"
 
 	git add ada-lovelace-lts/pool/main/z/zyphor-whats-new.deb
-	git commit -m "pkg(ada): update What's New application"
+	git commit -m "pkg(ada): update whats-new package"
 
 pret:
 	sh prettify ada-lovelace-lts/registry/registry.json
