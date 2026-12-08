@@ -112,15 +112,15 @@ Description: Automatically organize the Downloads folder of every user
  /etc/zyphor-smart-downloads/zyphor-smart-downloads.conf.
 
 Package: zyphor-whats-new
-Version: 73.0.0-r73
+Version: 74.0.0-r74
 Architecture: amd64
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: xdg-utils
 Filename: pool/main/z/zyphor-whats-new.deb
-Size: 6580
-MD5sum: bebeecfb43cd3fdcb450838aa8eff7dc
-SHA1: 615edd2c59f27d7cfd4fbebb2c6097332ac27658
-SHA256: 43ea529c1ac1e96975128af14c5d627aba163f0d42a39442a5cd67deaf82448c
+Size: 6992
+MD5sum: 2053333c7924efafbe5e4bae088d1ee1
+SHA1: 6f8b993a4bf4ec578338a368a03c1fa04ea1707d
+SHA256: fddef3f214605ca584b01c90d3f7c9992d820a3d53ab1719cff8784b01f850c1
 Section: utils
 Priority: optional
 Description: Zyphor OS What's New
