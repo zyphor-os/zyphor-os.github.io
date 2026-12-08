@@ -126,27 +126,27 @@ Priority: optional
 Description: Zyphor OS display mac
 
 Package: zyphor-grub-theme
-Version: 43.0.0-r45-stable-release
+Version: 44.0.0-r46-stable-release
 Architecture: all
 Maintainer: Mark Jason P. Espelita
 Filename: pool/main/z/zyphor-grub-theme.deb
 Size: 1208
-MD5sum: baa09da8ff0a653f0b37928412b9fac4
-SHA1: 79ed717c0ed9feffcdbf075527d7e925212c5e94
-SHA256: ef123a7a007a1dee391396fe745d332a6c6213f63062dd9be3080eb82801220d
+MD5sum: e45ddc4d676dce807ff342bef17aa9c5
+SHA1: 211f9dd77cdd3108ea80d3940ea6e47434d2e61b
+SHA256: 0a93d6006b63561b594b988eac1a6254b206006b02352477f87513b4dfb89ff2
 Section: utils
 Description: Zyphor OS Zyphor Grub Theme
 
 Package: zyphor-os-release
-Version: 89.0.0-r70-stable-release
+Version: 90.0.0-r90-stable-release
 Architecture: all
 Maintainer: Mark Jason P. Espelita
 Depends: bash
 Filename: pool/main/z/zyphor-os-release.deb
-Size: 1288
-MD5sum: 0a3b8f03f00f50319bfc7bdaad8d5a4e
-SHA1: b02dc21f7ea3725f8777241aca1eb319ffbf7121
-SHA256: 172610e7cecfa6259186b8f6c8808ff71bff45e59634fcbd807b568c5829b80a
+Size: 1284
+MD5sum: de8895a053b38a3ec4dbc6973f4ee18a
+SHA1: c40c0f51c83d98f95aac6e73901515ebbeee59f0
+SHA256: 3a8407b3ac8266ee63193462d7432af772824c3504a544665e712735c4c65fd7
 Section: utils
 Priority: optional
 Description: Zyphor OS Release
@@ -258,15 +258,15 @@ Priority: optional
 Description: Zyphor OS wallpapers-pragmata
 
 Package: zyphor-whats-new
-Version: 77.0.0-r76-stable-release
+Version: 78.0.0-r77-stable-release
 Architecture: amd64
 Maintainer: Mark Jason P. Espelita
 Depends: xdg-utils
 Filename: pool/main/z/zyphor-whats-new.deb
-Size: 2976
-MD5sum: 19e333913d3a8058951a18258e131493
-SHA1: 5e3c20c09d1eb49773c657820799b4981090d99c
-SHA256: d5931f215ecc4b6951823dabc50dc1dc2cf39faf88d18e7b24ba8e0291b28e98
+Size: 2984
+MD5sum: 0b856186c2f194221c0569dfe7312aaa
+SHA1: 609c5e822cacc969ea5fa8898dc98cf0bf512b75
+SHA256: 2a80b4e53453f60603624311b166ce9276cb574b85322c2de13263b38849dafe
 Section: utils
 Priority: optional
 Description: Zyphor OS What's New
