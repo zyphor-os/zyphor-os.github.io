@@ -1,0 +1,171 @@
+#!/bin/bash
+# check-orphans.sh - find .deb files in pool/ folders that are not listed in the
+# Packages index of the same repository.
+#
+# A repository root is any folder that contains a pool/ directory. Its indexes are
+# every dists/<suite>/<component>/binary-<arch>/Packages file in that same root
+# (suites such as x, x-security and x-updates share one pool, so they are combined).
+#
+# A .deb is reported when its Package + Version + Architecture is NOT in any of
+# those Packages files. It is also noted when the version IS listed but the index
+# points at a different file (a duplicate such as zylearn.deb next to
+# zylearn_1.4.0-r6_amd64.deb).
+#
+# After the scan it asks: "Delete these orphaned packages?"
+#   y = delete them all    n = keep them (default)    i = ask for each file
+# Only orphans are ever deleted - never the "version listed" notes.
+#
+# Usage: ./check-orphans.sh [-p] [-n] [-r] [-y] [DIR]
+#   DIR   folder to scan (default: current folder)
+#   -p    plain output: print only the orphan .deb paths, one per line (never asks)
+#   -n    do not report the "version listed, different file" notes
+#   -r    report only: do not ask about deleting
+#   -y    delete the orphans without asking (use with care!)
+# Exit status: 0 = no orphans left, 1 = orphans remain, 2 = error.
+
+set -uo pipefail
+
+plain=0
+notes=1
+delete_mode=ask
+while getopts "pnryh" opt; do
+    case $opt in
+        p) plain=1 ;;
+        n) notes=0 ;;
+        r) delete_mode=no ;;
+        y) delete_mode=yes ;;
+        h) sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) exit 2 ;;
+    esac
+done
+shift $((OPTIND - 1))
+top=${1:-.}
+
+[[ -d $top ]] || { echo "Not a folder: $top" >&2; exit 2; }
+command -v dpkg-deb >/dev/null || { echo "dpkg-deb is required" >&2; exit 2; }
+
+if [[ -t 1 && $plain -eq 0 ]]; then
+    RED=$'\e[31m'; YEL=$'\e[33m'; GRN=$'\e[32m'; DIM=$'\e[2m'; RST=$'\e[0m'
+else
+    RED=""; YEL=""; GRN=""; DIM=""; RST=""
+fi
+
+say() { [[ $plain -eq 1 ]] || echo "$@"; }
+
+total_orphans=0
+orphan_files=()
+total_notes=0
+total_debs=0
+
+# Print "Package|Version|Architecture|Filename" for every entry of a Packages file.
+parse_packages() {
+    awk '
+        /^Package: /      { sub(/^Package: /, "");      p = $0 }
+        /^Version: /      { sub(/^Version: /, "");      v = $0 }
+        /^Architecture: / { sub(/^Architecture: /, ""); a = $0 }
+        /^Filename: /     { sub(/^Filename: /, "");     f = $0 }
+        /^$/ { if (p != "") print p "|" v "|" a "|" f; p = v = a = f = "" }
+        END  { if (p != "") print p "|" v "|" a "|" f }
+    ' "$1"
+}
+
+while IFS= read -r pool; do
+    repo=$(dirname "$pool")
+
+    mapfile -t indexes < <(find "$repo/dists" -mindepth 4 -maxdepth 4 -type f -name Packages 2>/dev/null | sort)
+
+    declare -A listed=() filever=()
+    for idx in "${indexes[@]}"; do
+        while IFS='|' read -r p v a f; do
+            listed["$p|$v|$a"]=1
+            filever["$f"]="$v"
+        done < <(parse_packages "$idx")
+    done
+
+    say "${DIM}== $repo  (${#indexes[@]} Packages file(s)) ==${RST}"
+    [[ ${#indexes[@]} -eq 0 ]] && say "${YEL}   no Packages index found - every .deb below counts as an orphan${RST}"
+
+    repo_orphans=0
+    while IFS= read -r deb; do
+        total_debs=$((total_debs + 1))
+        rel=${deb#"$repo"/}
+
+        meta=$(dpkg-deb -f "$deb" Package Version Architecture 2>/dev/null)
+        pkg=$(sed -n 's/^Package: //p' <<<"$meta")
+        ver=$(sed -n 's/^Version: //p' <<<"$meta")
+        arch=$(sed -n 's/^Architecture: //p' <<<"$meta")
+
+        if [[ -z $pkg || -z $ver ]]; then
+            total_orphans=$((total_orphans + 1)); repo_orphans=$((repo_orphans + 1))
+            orphan_files+=("$deb")
+            if [[ $plain -eq 1 ]]; then echo "$deb"
+            else echo "${RED}ORPHAN${RST}  $deb  (unreadable .deb)"; fi
+            continue
+        fi
+
+        if [[ -n ${listed["$pkg|$ver|$arch"]:-} ]]; then
+            if [[ $notes -eq 1 && -z ${filever["$rel"]:-} ]]; then
+                total_notes=$((total_notes + 1))
+                say "${YEL}NOTE${RST}    $deb  $pkg $ver $arch  (version is listed, but the index uses another file)"
+            fi
+        else
+            total_orphans=$((total_orphans + 1)); repo_orphans=$((repo_orphans + 1))
+            orphan_files+=("$deb")
+            if [[ $plain -eq 1 ]]; then
+                echo "$deb"
+            else
+                if [[ -n ${filever["$rel"]:-} ]]; then
+                    why="Packages lists version ${filever["$rel"]} for this file"
+                else
+                    why="not in Packages"
+                fi
+                echo "${RED}ORPHAN${RST}  $deb  $pkg $ver $arch  ($why)"
+            fi
+        fi
+    done < <(find "$pool" -type f -name '*.deb' | sort)
+
+    [[ $repo_orphans -eq 0 ]] && say "${GRN}   ok - no orphans${RST}"
+    unset listed filever
+done < <(find "$top" -type d -name pool -not -path '*/.git/*' | sort)
+
+say ""
+say "Scanned $total_debs .deb file(s): $total_orphans orphan(s), $total_notes note(s)."
+
+remaining=$total_orphans
+
+# ---- action: delete the orphans? ------------------------------------------
+if [[ $total_orphans -gt 0 && $plain -eq 0 && $delete_mode != no ]]; then
+    answer=n
+    if [[ $delete_mode == yes ]]; then
+        answer=y
+    elif [[ -t 0 ]]; then
+        echo
+        echo "${YEL}Delete these orphaned packages? ($total_orphans file(s))${RST}"
+        read -r -p "  [y] delete all   [i] ask for each   [N] keep: " answer
+    else
+        echo "Not asking about deletion (no terminal). Use -y to delete, or -r to silence this."
+    fi
+
+    delete_one() {
+        if rm -f -- "$1"; then
+            echo "${GRN}deleted${RST}  $1"
+            remaining=$((remaining - 1))
+        else
+            echo "${RED}failed${RST}   $1" >&2
+        fi
+    }
+
+    case ${answer,,} in
+        y|yes)
+            for f in "${orphan_files[@]}"; do delete_one "$f"; done ;;
+        i|ask)
+            for f in "${orphan_files[@]}"; do
+                read -r -p "Delete $f ? [y/N] " one
+                [[ ${one,,} == y || ${one,,} == yes ]] && delete_one "$f"
+            done ;;
+        *) echo "Kept all orphans." ;;
+    esac
+    echo "Orphans remaining: $remaining"
+fi
+
+[[ $remaining -eq 0 ]]
