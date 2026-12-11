@@ -153,15 +153,15 @@ Description: Zyphor OS Plymouth boot theme
  and related Plymouth assets.
 
 Package: zyphor-repo-config
-Version: 6.0.0-r5-stable
+Version: 6.1.0-r6-stable
 Architecture: all
 Maintainer: Mark Jason P. Espelita <markjasonespelita@gmail.com>
 Depends: zyphor-archive-keyring
 Filename: pool/main/z/zyphor-repo-config.deb
-Size: 1008
-MD5sum: 7de869838d174ec37822bfe75769a091
-SHA1: 3b86aa2ae7e1967316aa3d9fef678cb4f1d0f8d3
-SHA256: c6464c311163528ceedc722c371788cd3e283955b84b55ad719badc998015218
+Size: 1036
+MD5sum: 9b24a576ba6d3ef26dc5340032e24890
+SHA1: 226f3877e68a7e7403c15ae6427ce63f40f32d66
+SHA256: 4838b5b6749c4adcd1abe0e785d21d90bada79ddf33e280143115bf43a8287e1
 Section: admin
 Priority: optional
 Description: Zyphor OS repository configuration
