@@ -29,15 +29,15 @@ Description: Zyphor OS Learning CLI
  environment for students and new Linux users on Zyphor OS.
 
 Package: zyphor-cli
-Version: 14.6.0-r30-stable-release
+Version: 14.7.0-r31-stable-release
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: bash, curl, jq
-Filename: pool/main/z/zyphor-cli.deb
-Size: 33664
-MD5sum: c24a08e5afd776c20340fbbf44536d55
-SHA1: 29541c27857e9cdcc55cd8d156262533fbfe6b5e
-SHA256: ab6a8e009525e645b501fd85ee1aae250cda284c63fe5784c01a21b49baaa3a6
+Filename: pool/main/z/zyphor-cli_14.7.0-r31-stable-release_all.deb
+Size: 33944
+MD5sum: eafbc5813f35a92ec29db749f6ed8b06
+SHA1: 846dff00ce2161e58ab99806f22b12cc01f76cc9
+SHA256: 975cf37ac9dfe18342900d6dc2c3eeb5f4a7045fc7d97f4c39d978e42f817224
 Section: utils
 Priority: optional
 Description: Zyphor OS CLI abstraction layer
