@@ -1,0 +1,156 @@
+Package: zycamera-launcher
+Version: 1.0.0-r1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: guvcview
+Filename: pool/main/z/zycamera-launcher.deb
+Size: 25788
+MD5sum: 6398b553dd6cce3e4c7d44ced95b1659
+SHA1: e601112663687d8bede302f250f0ac811b9b9aba
+SHA256: c0b1e9aa31e10142359db47582e8ebd79ee03c88d2f864031cfd75b4d9c3fe85
+Section: utils
+Priority: optional
+Description: Zyphor OS Camera Launcher
+
+Package: zylearn
+Version: 1.3.1-r5
+Architecture: amd64
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: libc6, libstdc++6, git
+Filename: pool/main/z/zylearn.deb
+Size: 71448
+MD5sum: 05427ff10e31ff99c1937770d3261249
+SHA1: 9d1affd5636be2404d078330c06fb019dfa51296
+SHA256: c48c86d8fd076a117f7519d9013f8998cf459e38a8160c4bedeafe9aeae14d23
+Section: utils
+Priority: optional
+Description: Zyphor OS Learning CLI
+ Guided Linux lessons, progress tracking and a learning skeleton
+ environment for students and new Linux users on Zyphor OS.
+
+Package: zyphor-cli
+Version: 14.5.1-r29-stable-release
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, curl, jq
+Filename: pool/main/z/zyphor-cli.deb
+Size: 33176
+MD5sum: 58330adcf8cc9337da3a6a857b3b819a
+SHA1: 41bd9247b5ad7a2300448e980504aef64256a4e8
+SHA256: 70dbad2522be0b09fb5195b0695e450603396216d161b6f1c01e53b69f01beb5
+Section: utils
+Priority: optional
+Description: Zyphor OS CLI abstraction layer
+
+Package: zyphor-command-center
+Version: 8.4.0-r9
+Architecture: all
+Maintainer: Zyphor OS Team
+Depends: python3,python3-pyqt6,curl,jq,python3-pyqt6.qtwebengine,zyphor-whats-new,zyphor-command-center-web,zyphor-cli,pkexec | policykit-1
+Filename: pool/main/z/zyphor-command-center.deb
+Size: 126968
+MD5sum: e9ca35cceec7953cff08749d7db64b98
+SHA1: 370d4c1d5bb3f872cdf03364cfadb5a68a3d0502
+SHA256: 90a88178f9a0dfb9e361e440afed2cf1031e73e661bf23948571f27899c37f3f
+Section: utils
+Priority: optional
+Description: Zyphor command center GUI control panel for Zyphor OS tools
+
+Package: zyphor-command-center-web
+Version: 1.1.1-r2-stable-release
+Architecture: all
+Maintainer: Mark Jason Penote Espelita <markjasonespelita@gmail.com>
+Depends: composer,
+ php-cli,
+ php-sqlite3,
+ php-mbstring,
+ php-xml,
+ php-curl,
+ php-zip,
+ php-bcmath,
+ php-intl,
+ php-tokenizer,
+ php-fileinfo
+Recommends: sqlite3
+Filename: pool/main/z/zyphor-command-center-web.deb
+Size: 134980
+MD5sum: 20647048b894a843ce0133de4e4d5f88
+SHA1: 1fd9be339f91722c9fd435439025855ec1599aa3
+SHA256: c53fdaf0b972242dfbe1318e092b31cac8c3ea04a9e3556a493f6d50308f247f
+Section: admin
+Priority: optional
+Homepage: https://zyphor-os.vercel.app
+Description: Zyphor Command Center Web
+ A Laravel-based web interface for Zyphor Command Center.
+ .
+ Provides the graphical management interface used by the
+ Zyphor Command Center desktop application, including
+ user management, dashboards, release notes, package
+ management, analytics, and system configuration pages.
+
+Package: zyphor-smart-downloads
+Version: 1.0.1-r2
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Installed-Size: 68
+Depends: bash (>= 4.0), cron | cron-daemon, coreutils, util-linux, findutils, file, unzip
+Suggests: ffmpeg
+Filename: pool/main/z/zyphor-smart-downloads.deb
+Size: 7672
+MD5sum: 16867ef3ca404b01f98cd1fac5750763
+SHA1: cba60f9e9f72ffc8474c0073641a52d300ed34ca
+SHA256: a1032683f07237236a457b3eb7b1162817e8917cf99591f3e2e8290b21cbeb48
+Section: utils
+Priority: optional
+Description: Automatically organize the Downloads folder of every user
+ Runs from cron (every minute, installed by postinst) and sorts finished
+ downloads into each user's Pictures, Music, Videos, Documents and
+ Documents/PDFs folders. Files that are still being written, held open by a
+ program, or that look damaged/truncated are never moved into the final
+ folders. Moved files are renamed <date-with-seconds>-<filename>. The scan
+ interval (seconds or minutes) is configurable in
+ /etc/zyphor-smart-downloads/zyphor-smart-downloads.conf.
+
+Package: zyphor-whats-new
+Version: 74.0.0-r74
+Architecture: amd64
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: xdg-utils
+Filename: pool/main/z/zyphor-whats-new.deb
+Size: 6992
+MD5sum: 2053333c7924efafbe5e4bae088d1ee1
+SHA1: 6f8b993a4bf4ec578338a368a03c1fa04ea1707d
+SHA256: fddef3f214605ca584b01c90d3f7c9992d820a3d53ab1719cff8784b01f850c1
+Section: utils
+Priority: optional
+Description: Zyphor OS What's New
+ A lightweight release notes viewer for Zyphor OS that shows system updates
+ and changes in the browser after upgrades.
+
+Package: zywin
+Version: 1.0.0-r1
+Architecture: all
+Maintainer: Dan Stephen B. Blanco & Zyphor OS Team
+Filename: pool/main/z/zywin.deb
+Size: 22044
+MD5sum: 4ed34f3223344ce709c778665357a1b2
+SHA1: 5776e7d117712eb2c0391c8596aef12ff4eb8328
+SHA256: db90630b117b210fe1054ef42f7f8072afbdcb1895e169c3c4c6d9a5d039c5e0
+Section: utils
+Priority: optional
+Description: Zyphor OS Windows Installer Application
+
+Package: zywin-ui
+Version: 1.0.1-r1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: zywin
+Filename: pool/main/z/zywin-ui.deb
+Size: 158700
+MD5sum: e6e1d8d5231879192de007214d124e97
+SHA1: 8729961acc29853978d8ecaff326cf8a7a7863ad
+SHA256: dd03425a555acff27d897be4687c445beb9ab23c5d95327ae80e94c3b4262da5
+Section: utils
+Priority: optional
+Description: Zyphor OS zywin-ui Application
+
