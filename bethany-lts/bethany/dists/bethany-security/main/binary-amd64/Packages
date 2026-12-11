@@ -1,0 +1,204 @@
+Package: zyphor-archive-keyring
+Version: 2.0.0-r2-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Filename: pool/main/z/zyphor-archive-keyring.deb
+Size: 5820
+MD5sum: 07ca1a61acb178f33e6fa72bc829d9bc
+SHA1: 482bfcfa8879414e58a3cbb5a20f09d4e3d253ea
+SHA256: eb9cbcf338d12c73a2d491fabbaa9396dcd23c695c346409e45890aaeae0a6d4
+Section: utils
+Priority: optional
+Description: Zyphor OS archive-keyring Configuration
+
+Package: zyphor-background-themes
+Version: 3.0.1-r10-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Filename: pool/main/z/zyphor-background-themes.deb
+Size: 1438316
+MD5sum: 96317c85bda093f737ab475c8c16e520
+SHA1: 046ffd509f97203b4f462949d99bca5c2c7c30bd
+SHA256: b84fc3c9038fba6c7bf2aacfc4a59e0a5419e854ca10d2878156e2240b5d5e76
+Section: x11
+Priority: optional
+Description: Zyphor OS desktop-base theme
+ Zyphor OS desktop theme and background artwork.
+ Provides the default Zyphor OS desktop background
+ and theme assets for desktop environments.
+
+Package: zyphor-bashrc-config
+Version: 4.2.2-r8-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash (>= 5.0)
+Recommends: zyphor-blesh, git, fzf, figlet, lolcat
+Filename: pool/main/z/zyphor-bashrc-config.deb
+Size: 4516
+MD5sum: 28efa5293049bed9e855270f64261e45
+SHA1: 08036fb0898598a28663f3728c248e10b1cdacb1
+SHA256: 8dbff89fd6e9a2354e9cfee1a725ee31e2c1b98a30aa56e4602f3b8e31127e0f
+Section: shells
+Priority: optional
+Description: Zyphor OS Bash configuration
+ Provides the default Zyphor OS Bash prompt, shell startup information,
+ and history autocomplete.
+
+Package: zyphor-blesh
+Version: 1.0.0-r1-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash (>= 4.0), gawk
+Filename: pool/main/z/zyphor-blesh.deb
+Size: 583288
+MD5sum: 8f8c227d5d78ca143154f69406bb3a7e
+SHA1: 062f7b97d0d8129c961ad2b1daeeaa30309e324f
+SHA256: 8774cc5813f18a459256490ec1d8f9db709815f95a5c75f33b58898a29877fae
+Section: shells
+Priority: optional
+Description: ble.sh (Bash Line Editor) for Zyphor OS
+ Provides inline history suggestions and syntax highlighting for Bash.
+ Built from https://github.com/akinomyoga/ble.sh
+
+Package: zyphor-calamares-settings
+Version: 1.0.6-r7-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: calamares
+Filename: pool/main/z/zyphor-calamares-settings.deb
+Size: 496248
+MD5sum: ce1645e54ff4e14892701bd09de7eea0
+SHA1: c5e302b6cfdb015252647e06bb3635c3af5f085e
+SHA256: 4251234b9b3d5d1ef7d3e0033076270a3cab0cca21c74e28e1d75df08741c610
+Section: admin
+Priority: optional
+Description: Zyphor OS Calamares installer configuration
+ Provides Calamares configuration, branding, modules, and
+ Zyphor-specific installation scripts for Zyphor OS.
+
+Package: zyphor-debian-handler
+Version: 1.0.0-r1-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, apt, dpkg, pkexec | policykit-1, zenity, libnotify-bin, xdg-utils
+Filename: pool/main/z/zyphor-debian-handler.deb
+Size: 3760
+MD5sum: 3d42ce4384b7dde81271569efccb93be
+SHA1: 13ba79f865c51a587dfb16f822320e43b6806859
+SHA256: 72639fe96bc4c4978574461c7e0d7bf640ae7595450544d2b432843b393178b1
+Section: utils
+Priority: optional
+Description: Debian package handler for Zyphor OS
+ Installs Debian packages (.deb) by double-clicking them in the file
+ manager.
+ .
+ A confirmation dialog shows the package name, version and description,
+ then the package is installed with apt (so dependencies are resolved
+ automatically) after a graphical administrator authentication prompt.
+
+Package: zyphor-desktop-environment
+Version: 6.1.1-r18-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: zyphor-command-center
+Filename: pool/main/z/zyphor-desktop-environment.deb
+Size: 42423508
+MD5sum: 0f4e596b83125a5ca008ff9bd54dac70
+SHA1: b61f6cdf833980afe3f8adae2b7ca44aa964c588
+SHA256: 0b128c2334ab8f2c929a14e613c2a7d0a65e048c68a323f451285f57cced2da5
+Section: admin
+Priority: optional
+Description: Zyphor OS Desktop Environment Theme
+
+Package: zyphor-face-icon
+Version: 1.0.0-r1-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Filename: pool/main/z/zyphor-face-icon.deb
+Size: 1764
+MD5sum: 8de6686a142f42678e13e6be060783ae
+SHA1: 2aea221ead0c0912c956061939671dbd41fa0204
+SHA256: a844e74e70fc7ff8bb6188f765e53120289b6008c9f90b9af179dfe54be659ec
+Section: utils
+Priority: optional
+Description: Zyphor OS Face Icon
+
+Package: zyphor-fastfetch-config
+Version: 2.0.1-r4-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, fastfetch
+Filename: pool/main/z/zyphor-fastfetch-config.deb
+Size: 1872
+MD5sum: 706752c55a15539748b85b31da7152b1
+SHA1: 2b24b36281c90be205429e44a53aadeed2aa8b8a
+SHA256: af7f13159a462147d1f83e099d0e0fa2a5373fee5054ae086ee79aed7dc3d01b
+Section: utils
+Priority: optional
+Description: Zyphor OS Fastfetch Config
+
+Package: zyphor-os-release
+Version: 5.0.0-r11-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Filename: pool/main/z/zyphor-os-release.deb
+Size: 1428
+MD5sum: 97b87fe8e3c4dc37a77f019e4d3765f3
+SHA1: 63f7ce24389af7c56806ba71018ea14a0b4e0a63
+SHA256: 84f071ed31272d43343f1aa106c6b09fdf6f931bde03c1df29b964cc179d557f
+Section: base
+Priority: required
+Description: Zyphor OS release information
+ Provides operating system identification and release metadata
+ for Zyphor OS.
+
+Package: zyphor-plymouth
+Version: 2.0.0-r6-alpha
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: plymouth, plymouth-themes
+Filename: pool/main/z/zyphor-plymouth.deb
+Size: 110120
+MD5sum: ea6f54587d8a4296b362ce190932afa5
+SHA1: 542217b8e382fc068f256e2526a44e4a6b6cc501
+SHA256: 3ee55f03205a80a6a4e8e698da69582a4a0e99e347ca117e0274bf2c78d268b7
+Priority: optional
+Description: Zyphor OS Plymouth boot theme
+ Zyphor OS Plymouth boot theme and artwork.
+ Provides the default Zyphor OS boot splash theme
+ and related Plymouth assets.
+
+Package: zyphor-repo-config
+Version: 6.0.0-r5-alpha
+Architecture: all
+Maintainer: Mark Jason P. Espelita <markjasonespelita@gmail.com>
+Depends: zyphor-archive-keyring
+Filename: pool/main/z/zyphor-repo-config.deb
+Size: 996
+MD5sum: e848d814d50ac0324329fb0c9a83d831
+SHA1: 69123076e55dc8f465be1000cbb14a2e66e3bf09
+SHA256: 0d6c30c2d5180df3c502ecd21397fe3fd3dade3baed5d5d8a34c369ba58e69c4
+Section: admin
+Priority: optional
+Description: Zyphor OS repository configuration
+ Installs and manages the Zyphor OS APT repository configuration.
+
+Package: zyphor-windows-handler
+Version: 1.0.0
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, wine, libnotify-bin, udisks2, xdg-utils, thunar
+Filename: pool/main/z/zyphor-windows-handler.deb
+Size: 2396
+MD5sum: 8eab1ff7976f94a5006e33bd3b03aa06
+SHA1: 4293730518d52930d8b9fd75721c1c7d6f39be8e
+SHA256: 8ffdce72d15b689aebae85381587a82c4a26ca93775cefab852f3b4779b6ee7d
+Section: utils
+Priority: optional
+Description: Windows file handler for Zyphor OS
+ Opens Windows executables (.exe), Windows Installer packages (.msi)
+ and ISO disc images (.iso) directly from the file manager.
+ .
+ Executables and installers are launched with Wine. ISO images are
+ mounted read-only through udisks2 and opened in the file manager.
+
