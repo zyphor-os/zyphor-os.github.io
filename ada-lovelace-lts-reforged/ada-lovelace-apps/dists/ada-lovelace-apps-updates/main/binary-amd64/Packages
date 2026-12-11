@@ -29,15 +29,15 @@ Description: Zyphor OS Learning CLI
  environment for students and new Linux users on Zyphor OS.
 
 Package: zyphor-cli
-Version: 14.5.1-r29-stable-release
+Version: 14.6.0-r30-stable-release
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: bash, curl, jq
 Filename: pool/main/z/zyphor-cli.deb
-Size: 33176
-MD5sum: 58330adcf8cc9337da3a6a857b3b819a
-SHA1: 41bd9247b5ad7a2300448e980504aef64256a4e8
-SHA256: 70dbad2522be0b09fb5195b0695e450603396216d161b6f1c01e53b69f01beb5
+Size: 33664
+MD5sum: c24a08e5afd776c20340fbbf44536d55
+SHA1: 29541c27857e9cdcc55cd8d156262533fbfe6b5e
+SHA256: ab6a8e009525e645b501fd85ee1aae250cda284c63fe5784c01a21b49baaa3a6
 Section: utils
 Priority: optional
 Description: Zyphor OS CLI abstraction layer
@@ -112,15 +112,15 @@ Description: Automatically organize the Downloads folder of every user
  /etc/zyphor-smart-downloads/zyphor-smart-downloads.conf.
 
 Package: zyphor-whats-new
-Version: 74.0.0-r74
+Version: 74.1.0-r75
 Architecture: amd64
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: xdg-utils
 Filename: pool/main/z/zyphor-whats-new.deb
-Size: 6992
-MD5sum: 2053333c7924efafbe5e4bae088d1ee1
-SHA1: 6f8b993a4bf4ec578338a368a03c1fa04ea1707d
-SHA256: fddef3f214605ca584b01c90d3f7c9992d820a3d53ab1719cff8784b01f850c1
+Size: 7492
+MD5sum: 601ce07d386a9536868ee2193e58feb8
+SHA1: b32edbb010e6bdbd2e29b62afe3f45b285ede1fe
+SHA256: 1153368bb9e5b56cccbb465bbded50d5373487984f49623665b9152d44ac7cbf
 Section: utils
 Priority: optional
 Description: Zyphor OS What's New
