@@ -1,0 +1,24 @@
+Architectures: amd64
+Codename: bethany-apps-security
+Components: main
+Date: Fri, 11 Dec 2026 02:40:53 +0000
+Description: Zyphor OS bethany-apps-security Repository
+Label: Zyphor OS
+Origin: Zyphor OS
+Suite: bethany-apps-security
+MD5Sum:
+ 50541960608add5c0c3eb2ae2616aff5              228 Release
+ b414a7bf84f232d2170a72c69174f495             5325 main/binary-amd64/Packages
+ f6521ff3ba6ac40b1a24985eba95b331             2322 main/binary-amd64/Packages.gz
+SHA1:
+ e7ea200266ecf836b7bbc462b14303c1e1ca586e              228 Release
+ 47b5571c9655823698f8e3734ef5dcbeb360e811             5325 main/binary-amd64/Packages
+ 61055a32816d05382d9f989bc1d85d186bca5bf7             2322 main/binary-amd64/Packages.gz
+SHA256:
+ 55834769f6cab9ddd7f7926de00bec8d8be4db5a3862ea41f299dff98d645fc1              228 Release
+ 54f6f5ced062ea034ab3038fae36ebced13d28f88d6dfe0f282231bf53e261dc             5325 main/binary-amd64/Packages
+ eb003bdf35eee0b176fd7b66e9efe11b7fe998557b6a57298e36f9bcc8a7a2e9             2322 main/binary-amd64/Packages.gz
+SHA512:
+ cb216af8ca077b5fc4f909903013d507ab76a62c996041610547dca71d97b21f15d0bdb3f95e170455cc927d9c2e1e3b25ece7e65991838a1b5724e748778983              228 Release
+ daadd43ec66cd2c1cb968b2d906d4384b4c850b1947cd067247f12017b725ef16dab05a0342ccca96e6b74e7b17ca984ccf7fb50975a988b76d68348628048c5             5325 main/binary-amd64/Packages
+ 8846659b7d9f2fc674c880ee8a3105618b312b16d6a0e4a908cd79edb0d943c51ac8c8d7e0a4f4b0d09b824933828c94460e36d9254378d3c89e04d1a9416758             2322 main/binary-amd64/Packages.gz
