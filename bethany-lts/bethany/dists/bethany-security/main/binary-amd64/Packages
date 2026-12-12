@@ -28,16 +28,16 @@ Description: Zyphor OS desktop-base theme
  and theme assets for desktop environments.
 
 Package: zyphor-bashrc-config
-Version: 4.2.3-r9-alpha-test-1
+Version: 4.2.4-r10-alpha
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: bash (>= 5.0)
 Recommends: zyphor-blesh, git, fzf, figlet, lolcat
-Filename: pool/main/z/zyphor-bashrc-config_4.2.3-r9-alpha-test-1_all.deb
-Size: 5040
-MD5sum: a407376ad818c8442bb8c6bc48accbbc
-SHA1: 01cb79088ea1dd37ff0882de9e598e4b80bf191c
-SHA256: 26b2f1e340735b84042dbcc0feea37021d2866baa8ddddc2764b2ec249c409ec
+Filename: pool/main/z/zyphor-bashrc-config_4.2.4-r10-alpha_all.deb
+Size: 5036
+MD5sum: dd79da653f60b478ecc20141068bc39e
+SHA1: f48b2b78eb0352ded79b90bde0770898dbd5ed51
+SHA256: 83534a97d4f25f3eb0351652ade254866dfe92c4c965d35a1ac287aee4ea72b6
 Section: shells
 Priority: optional
 Description: Zyphor OS Bash configuration
