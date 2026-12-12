@@ -1,6 +1,7 @@
 #!/bin/bash
 # check-orphans.sh - find .deb files in pool/ folders that are not listed in the
-# Packages index of the same repository.
+# Packages index of the same repository - and the other way around: Packages
+# entries whose .deb file is missing from the pool.
 #
 # A repository root is any folder that contains a pool/ directory. Its indexes are
 # every dists/<suite>/<component>/binary-<arch>/Packages file in that same root
@@ -10,6 +11,10 @@
 # those Packages files. It is also noted when the version IS listed but the index
 # points at a different file (a duplicate such as zylearn.deb next to
 # zylearn_1.4.0-r6_amd64.deb).
+#
+# The reverse check reports MISSING for every Packages entry whose Filename does
+# not exist under the repository root (the index promises a file that is gone, so
+# apt would fail with a 404). This is only reported - nothing is edited or deleted.
 #
 # After the scan it asks: "Delete these orphaned packages?"
 #   y = delete them all    n = keep them (default)    i = ask for each file
@@ -21,7 +26,7 @@
 #   -n    do not report the "version listed, different file" notes
 #   -r    report only: do not ask about deleting
 #   -y    delete the orphans without asking (use with care!)
-# Exit status: 0 = no orphans left, 1 = orphans remain, 2 = error.
+# Exit status: 0 = clean, 1 = orphans remain or Packages entries are missing, 2 = error.
 
 set -uo pipefail
 
@@ -34,7 +39,7 @@ while getopts "pnryh" opt; do
         n) notes=0 ;;
         r) delete_mode=no ;;
         y) delete_mode=yes ;;
-        h) sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        h) sed -n '2,36p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) exit 2 ;;
     esac
 done
@@ -55,6 +60,7 @@ say() { [[ $plain -eq 1 ]] || echo "$@"; }
 total_orphans=0
 orphan_files=()
 total_notes=0
+total_missing=0
 total_debs=0
 
 # Print "Package|Version|Architecture|Filename" for every entry of a Packages file.
@@ -74,11 +80,13 @@ while IFS= read -r pool; do
 
     mapfile -t indexes < <(find "$repo/dists" -mindepth 4 -maxdepth 4 -type f -name Packages 2>/dev/null | sort)
 
-    declare -A listed=() filever=()
+    declare -A listed=() filever=() missing_seen=()
+    entries=()
     for idx in "${indexes[@]}"; do
         while IFS='|' read -r p v a f; do
             listed["$p|$v|$a"]=1
-            filever["$f"]="$v"
+            [[ -n $f ]] && filever["$f"]="$v"
+            entries+=("$p|$v|$a|$f|${idx#"$repo"/}")
         done < <(parse_packages "$idx")
     done
 
@@ -124,12 +132,29 @@ while IFS= read -r pool; do
         fi
     done < <(find "$pool" -type f -name '*.deb' | sort)
 
-    [[ $repo_orphans -eq 0 ]] && say "${GRN}   ok - no orphans${RST}"
-    unset listed filever
+    # Reverse check: Packages entries whose .deb is not on disk.
+    repo_missing=0
+    for entry in "${entries[@]}"; do
+        IFS='|' read -r p v a f idx <<<"$entry"
+        if [[ -z $f ]]; then
+            key="$idx|$p|$v|$a"; what="entry has no Filename"
+        elif [[ ! -f $repo/$f ]]; then
+            key="$f"; what="file not found"
+        else
+            continue
+        fi
+        [[ -n ${missing_seen["$key"]:-} ]] && continue
+        missing_seen["$key"]=1
+        total_missing=$((total_missing + 1)); repo_missing=$((repo_missing + 1))
+        say "${RED}MISSING${RST} ${f:-(no Filename)}  $p $v $a  ($what; listed in $idx)"
+    done
+
+    [[ $repo_orphans -eq 0 && $repo_missing -eq 0 ]] && say "${GRN}   ok - nothing orphaned or missing${RST}"
+    unset listed filever missing_seen entries
 done < <(find "$top" -type d -name pool -not -path '*/.git/*' | sort)
 
 say ""
-say "Scanned $total_debs .deb file(s): $total_orphans orphan(s), $total_notes note(s)."
+say "Scanned $total_debs .deb file(s): $total_orphans orphan(s), $total_notes note(s), $total_missing missing from pool."
 
 remaining=$total_orphans
 
@@ -168,4 +193,4 @@ if [[ $total_orphans -gt 0 && $plain -eq 0 && $delete_mode != no ]]; then
     echo "Orphans remaining: $remaining"
 fi
 
-[[ $remaining -eq 0 ]]
+[[ $remaining -eq 0 && $total_missing -eq 0 ]]
