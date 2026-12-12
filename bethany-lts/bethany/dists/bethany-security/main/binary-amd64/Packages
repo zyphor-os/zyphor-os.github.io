@@ -111,14 +111,14 @@ Priority: optional
 Description: Zyphor OS Desktop Environment Theme
 
 Package: zyphor-face-icon
-Version: 1.0.0-r1-alpha
+Version: 1.0.1-r2-alpha
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
-Filename: pool/main/z/zyphor-face-icon.deb
-Size: 1764
-MD5sum: 8de6686a142f42678e13e6be060783ae
-SHA1: 2aea221ead0c0912c956061939671dbd41fa0204
-SHA256: a844e74e70fc7ff8bb6188f765e53120289b6008c9f90b9af179dfe54be659ec
+Filename: pool/main/z/zyphor-face-icon_1.0.1-r2-alpha_all.deb
+Size: 2156
+MD5sum: 2b5cb25b2727d9da38f7cd1d4f1755cb
+SHA1: 89bc2ffe9bbdadad0880275aebcc5053639b6a3b
+SHA256: 6f73f4d310ad2b469ef06a916071d87dd2d821d425114da01c169d7c0f48b194
 Section: utils
 Priority: optional
 Description: Zyphor OS Face Icon
