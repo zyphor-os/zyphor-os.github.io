@@ -1,0 +1,24 @@
+Architectures: amd64
+Codename: ada-lovelace-updates
+Components: main
+Date: Mon, 14 Dec 2026 00:36:23 +0000
+Description: Zyphor OS ada-lovelace-updates Repository
+Label: Zyphor OS
+Origin: Zyphor OS
+Suite: ada-lovelace-updates
+MD5Sum:
+ 378b67ba5700459fbe6a8f2f496457cb              225 Release
+ 2f76c383c1240fb0eeefe830e9b3bfae             9820 main/binary-amd64/Packages
+ 1472d382f6ef324fd3eb0d8f89bbf29a             3498 main/binary-amd64/Packages.gz
+SHA1:
+ e0769fbe21c1ba9d754e7dced5140c2cf7e6b72f              225 Release
+ a70956dd5475899924699ae2bc07db1e963a6226             9820 main/binary-amd64/Packages
+ cc4af88927ac32782682f698ec3df500e58fc23b             3498 main/binary-amd64/Packages.gz
+SHA256:
+ 423ed1c5ad03c12ab584d253f793469bc31b2afbe0a218d840066cb3fd0f133e              225 Release
+ 7ba8d77182e80c709a0ebee517243616bb7a44870c7caac55baf266daa7d8ced             9820 main/binary-amd64/Packages
+ 2c54488a93b89fce882c648d4b6143cf5c05713e3521db89febbcf2b6c2ba92e             3498 main/binary-amd64/Packages.gz
+SHA512:
+ 531125d4bf3cbfa6359dfdbab36c9f6baa8902c84ada8e59d958d78396f22166f1b5d36d1e3bfd18fb1783b1c661878db28c1a3c9a766482cc442c0266d33be2              225 Release
+ e4255f51af9ac8d72c6d535dcd7d61596d8fd52be79e0d80646a8aec581a2235d26687e0473d7c76191bde4a5c98eed74d47f9a903b47977ed80e97b4eb40b5c             9820 main/binary-amd64/Packages
+ 2082092b6fbb4c09e8e3758cc2375f38becc188a92cfb7c15887110da186277498b2a0670ffa30214242272e3a131a1e0cf3f0aad93bda02a4a29ce6dc8ffaef             3498 main/binary-amd64/Packages.gz
