@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: ada-lovelace-apps-testing
+Components: main
+Date: Mon, 14 Dec 2026 02:12:52 +0000
+Description: Zyphor OS ada-lovelace-apps-testing Repository
+Label: Zyphor OS
+Origin: Zyphor OS
+Suite: ada-lovelace-apps-testing
+MD5Sum:
+ 4eb12861896fc8cc182c4dd616c1b819              240 Release
+ 1c334e2af9a9a8df9438c5a9cd0ae850             5401 main/binary-amd64/Packages
+ ebf1f3af90c0ed1066baf09c079854b7             2327 main/binary-amd64/Packages.gz
+SHA1:
+ f9cba7bdc1439d434f5a604e3c4c1916d6e9e024              240 Release
+ c79aa53888ea49666ee5d0e8396ebc8ce9b4d7f9             5401 main/binary-amd64/Packages
+ 4af0d8f2690cca0aabea473a3003cb125f7d1edc             2327 main/binary-amd64/Packages.gz
+SHA256:
+ bcb6d5d62c620a24d6fa40550491a42550e57ddc4f93230ecf0be77af5a4ceef              240 Release
+ bb20a227ac07162c8d035bba3e8db3ce36e66d439ecc521c2df037d51e2036fd             5401 main/binary-amd64/Packages
+ 78289a7248c7b78eb08b0e7854cc1863731acadea8f5fe3507f62e54f9fa58e7             2327 main/binary-amd64/Packages.gz
+SHA512:
+ 6292330d58b98093dfcfd9fa73fa63e746acdccade1a31c86315872d7d12b98d0b3525fc088c09904a62c24e99f8c0557e38b5c186c504ca6b2cba7c8490a4c4              240 Release
+ ac56075739b33ac8d831a8566210486166188238e35c01a7c5b923fe94e50d0e4cd3b4af91e1ec265f9bde1127a75d57c69c5421d15ac4e6c33983f62fe9db90             5401 main/binary-amd64/Packages
+ 7e7cb4a423b2878048cb7dadbad6d356e31eb714b8b45efff410a801025a1e59bba35327c7723ffafec072b305413f892b5090e75f6bc0a0762a802fc7c98b25             2327 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEElNKaGEPAVty8W6s1DBZ784ju+AFAmsfUKQACgkQ1DBZ784j
+u+Cj1BAAxG7PTZs6JkyWPNAqeHboQy8Hhrkxpq+4lxzP1Aqg3YJFU8/XQSwe3lms
+tkh7MbB1fQhWD7HkOR3uGWGBv5MvBjYHJpTaO16q8LDnTnAgTZyMh7I2ZASyHDaq
+VGaxDETuyTXLan+VE5Lox1dxkJ/KN9PrlhZMqHTpuJJYorMS5X9KN+G3+8hBUIXR
+QtNZRrBmVTwMXFJR7799DoGQFceqj2sDLeytT737cPCFctQYhaXl7jdj9ykUvSSb
+/WWzc3xVi4nyA6da/qEItLLRW+VCyiELZIuKhAUnhKzUY5X5x+27yiDSXehdOgi7
+xTNqqS9hhes6ZuAGv3rdi3W3cQ9aGjp3/5YyEaTK1MsflyQZ6pQVy2DEH2BSGfef
+8+gTlpztkOc3wThotRbFk8uFtNbUQJ6ZDIesEQ5RD9W5cZ0uZj1r4erqLHh5wN4R
+XV8/FDoTg0hKjqby6QYUdhYCsWhAzJu4cjRX0LhffllJotnQgADE8oJTGnuJcNFP
+rsnxuKlIYuKC9W+StbxzK/W4IMyhRVwZ9gVzQETH+VLHlJev4dMTTr1uCzpr5kzL
+ET/xIDStJeKLg/KQADa7SFzRFiKMH4Fh4p8TVQvFLqb25qM7Wd9hq53024FYSit1
+pNBJAiJUPVzVHBbAEqSsuBddRar2rwmRtbT9RyDgZ7KDdrU7AHM=
+=G6NT
+-----END PGP SIGNATURE-----
