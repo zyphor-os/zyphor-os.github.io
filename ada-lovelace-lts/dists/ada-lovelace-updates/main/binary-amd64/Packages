@@ -1,0 +1,331 @@
+Package: fastfetch-config-1
+Version: 3.0.0-r2-stable-release
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: bash
+Filename: pool/main/z/fastfetch-config-1.deb
+Size: 1932
+MD5sum: f560c28dfcfb3bc0f540722252294bf9
+SHA1: d17dfef7c2e555d32d3059d6ada921ce0adff1c8
+SHA256: e40123482b02682489554b31a419c73d21cbf3924a7b38e03571690c83964119
+Section: utils
+Priority: optional
+Description: Zyphor OS Fastfetch Config
+
+Package: grub-screensaver-1
+Version: 5.0.0-r4-stable-release
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: bash
+Filename: pool/main/z/grub-screensaver-1.deb
+Size: 1042532
+MD5sum: 686b51f543c1074149553877ea2a239b
+SHA1: dbf9dbc7010528e49a883c0d67f4bb2eb38f1da3
+SHA256: 770311cf1fa9f50cae2047ff2a3e640e7deb4ef9b89c39e77aa4726543127dd5
+Section: utils
+Priority: optional
+Description: Zyphor OS Grub Screensaver
+
+Package: zycamera-launcher
+Version: 1.0.4-r5.1-stable-release
+Architecture: all
+Maintainer: Mark Jason Espelita & Zyphor OS Team
+Filename: pool/main/z/zycamera-launcher.deb
+Size: 25788
+MD5sum: 843abcbc9c664841b47e92f661914534
+SHA1: e1c71bfa1d87c3b32a6b0ef982efb95b459361c7
+SHA256: 621b12fa595016a6004d4d9c7b3717b60d761cb43dedfa94f8e4d6382c140191
+Section: utils
+Priority: optional
+Description: Zyphor OS Camera Launcher
+
+Package: zylearn
+Version: 3.0.2-r4-stable-release
+Architecture: all
+Maintainer: Mark Jason Espelita & Zyphor OS Team
+Filename: pool/main/z/zylearn.deb
+Size: 12236
+MD5sum: 85ff0eb9323b7109511347350b824030
+SHA1: fb3ec075b51e65b5f4ef309723f53ac791e5d974
+SHA256: 1a2da8a3a5cc5f0c07978d045afd0bed6c6748fc0eca027db4841b4593161a27
+Section: utils
+Priority: optional
+Description: Zyphor OS Learning CLI
+
+Package: zyphor-archive-keyring
+Version: 2.0.0-r2-stable-release
+Architecture: all
+Maintainer: Mark Jason Espelita & Zyphor OS Team
+Filename: pool/main/z/zyphor-archive-keyring.deb
+Size: 5820
+MD5sum: e0ff527b968dc7f04777922d357229db
+SHA1: 90fffc78dd6b46ebd87ebccd84b87b7e4bd383eb
+SHA256: 7981c12b65cfdf19e052ca367ff73193a9e96da22676d1343e5c4551d0d8bd82
+Section: utils
+Priority: optional
+Description: Zyphor OS archive-keyring Configuration
+
+Package: zyphor-command-center
+Version: 7.0.0-r3-stable-release
+Architecture: all
+Maintainer: Zyphor OS Team
+Depends: python3,python3-pyqt6,curl,jq,python3-pyqt6.qtwebengine,zyphor-whats-new,zyphor-command-center-web
+Filename: pool/main/z/zyphor-command-center.deb
+Size: 124896
+MD5sum: 8f9cf869e2ea6dcc6e55a1ebe90adb48
+SHA1: 2650f1ba69ef9487e4069aff377d04079f263db9
+SHA256: 3f82eb37ebfa4f92594ce938fec90b8be4836da5c508396384dccc8b5fee2b56
+Section: utils
+Priority: optional
+Description: Zyphor command center GUI control panel for Zyphor OS tools
+
+Package: zyphor-command-center-web
+Version: 1.1.1-r2-stable-release
+Architecture: all
+Maintainer: Mark Jason Penote Espelita <markjasonespelita@gmail.com>
+Depends: composer,
+ php-cli,
+ php-sqlite3,
+ php-mbstring,
+ php-xml,
+ php-curl,
+ php-zip,
+ php-bcmath,
+ php-intl,
+ php-tokenizer,
+ php-fileinfo
+Recommends: sqlite3
+Filename: pool/main/z/zyphor-command-center-web.deb
+Size: 134992
+MD5sum: f96db237a749db1c377eaaef4faf9e33
+SHA1: 6eafc50898eb64ad1a0d7fb887e445eef3460f11
+SHA256: b585d912bbb96211004a14803b4f1fa3f94fcabf044e7c7e66c32a50ccca6c32
+Section: admin
+Priority: optional
+Homepage: https://zyphor-os.vercel.app
+Description: Zyphor Command Center Web
+ A Laravel-based web interface for Zyphor Command Center.
+ .
+ Provides the graphical management interface used by the
+ Zyphor Command Center desktop application, including
+ user management, dashboards, release notes, package
+ management, analytics, and system configuration pages.
+
+Package: zyphor-display-mac-v1
+Version: 1.0.11
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: bash, compiz, compiz-plugins, compiz-plugins-extra, compizconfig-settings-manager
+Filename: pool/main/z/zyphor-display-mac-v1.deb
+Size: 1596
+MD5sum: 3036612f6c13df4ede34bd42689d0c2d
+SHA1: 60c2b193279e414365c333a1b95ae0727eafd626
+SHA256: 504fae6cd89e571c98c0d23c3cf4c05be4c83f22d585d475cefa22738ed37937
+Section: utils
+Priority: optional
+Description: Zyphor OS display mac
+
+Package: zyphor-grub-theme
+Version: 48.0.0-r50-stable-release
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Filename: pool/main/z/zyphor-grub-theme_48.0.0-r50-stable-release_all.deb
+Size: 1208
+MD5sum: 00330ad5cdebde6f4ee45a10d9c4b50b
+SHA1: 0b3ef5a63a1f7faa72368d572289d48ece0aca05
+SHA256: 920f3f88366ef734fba0f40c39ad441ecf2c05ef3920199d9ffcc91db9a7f59a
+Section: utils
+Description: Zyphor OS Zyphor Grub Theme
+
+Package: zyphor-os-release
+Version: 94.0.0-r94-stable-release
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: bash
+Filename: pool/main/z/zyphor-os-release_94.0.0-r94-stable-release_all.deb
+Size: 1288
+MD5sum: 0590f32b55da4ad0b1c1147184fd9afe
+SHA1: 15be55f80a71213265c5a648d01b52ea6ada4403
+SHA256: a31fe7c1c268c59d049037d200e8890a298ef1c98e5c0f86dc17e9d1aceb29c4
+Section: utils
+Priority: optional
+Description: Zyphor OS Release
+
+Package: zyphor-repo-config
+Version: 7.0.0-r9-stable-release
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: zyphor-archive-keyring
+Filename: pool/main/z/zyphor-repo-config_7.0.0-r9-stable-release_all.deb
+Size: 996
+MD5sum: 9e42c989839a0a71eb5c0978bc00bb49
+SHA1: 4dee9fea13f6e702c5aeb6e19e2c3359112bbd57
+SHA256: be11e5f5ce04f309d46eedef0a5178bb4a4a73c7897437b87c1f0818cd3233cc
+Section: admin
+Priority: optional
+Description: Zyphor OS repository configuration
+ Installs and manages the Zyphor OS APT repository configuration.
+
+Package: zyphor-updates
+Version: 9.0.0-r9-stable-release
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: zyphor-os-release,
+ fastfetch-config-1,
+ grub-screensaver-1,
+ fastfetch,
+ vim,
+ curl,
+ jq,
+ figlet,
+ lolcat,
+ php8.4,
+ php8.4-cli,
+ php8.4-fpm,
+ php8.4-mysql,
+ php8.4-sqlite3,
+ php8.4-xml,
+ php8.4-mbstring,
+ php8.4-curl,
+ php8.4-zip,
+ php8.4-bcmath,
+ php8.4-intl,
+ php8.4-redis,
+ php8.4-gd,
+ libapache2-mod-php8.4,
+ guvcview,
+ libreoffice,
+ vlc,
+ drawing,
+ simplescreenrecorder,
+ ufw,
+ ksnip,
+ zysh,
+ zyphor-whats-new,
+ zyphor-repo-config,
+ zyphor-grub-theme
+Conflicts: flameshot
+Replaces: flameshot
+Filename: pool/main/z/zyphor-updates.deb
+Size: 964
+MD5sum: 062283a9a1d86d4c368ae38a6996eff0
+SHA1: 628482204312fe1bc66b6c179740fcbd51c3afc5
+SHA256: 4bda227cb54916407a5f79dca2468be04f163d8dae3b0429300a6ba22bc5be03
+Section: utils
+Priority: optional
+Description: Zyphor OS Updates
+
+Package: zyphor-wallpapers-default-2026-2027
+Version: 1.0.1
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: bash
+Filename: pool/main/z/wallpapers-default-2026-2027.deb
+Size: 9658038
+MD5sum: 67e2391fd01e2ff1016b5f7257f8f133
+SHA1: 44d2666486cbe4ddf07c5a13a95fe7e4139a1031
+SHA256: 3d2f691c8ba4e08eb9b4f14debe86181a88af83cd78d74b9a58715d524b16a37
+Section: utils
+Priority: optional
+Description: Zyphor OS wallpapers-default-2026-2027
+
+Package: zyphor-wallpapers-nature
+Version: 1.1.0
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: bash
+Filename: pool/main/z/wallpapers-nature.deb
+Size: 24873198
+MD5sum: 55a2bcb39f006374d889584302a29914
+SHA1: bffa3faef4bd25aed49640fe3144814883438a01
+SHA256: 4671123dfc65f822a4db48437e3d50245948b3301f3ebd510e0957961b435d5e
+Section: utils
+Priority: optional
+Description: Zyphor OS wallpapers-nature
+
+Package: zyphor-wallpapers-pragmata
+Version: 1.2.0
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: bash
+Filename: pool/main/z/wallpapers-pragmata.deb
+Size: 9991344
+MD5sum: db0e33e5734cf98706238cd55750ab3b
+SHA1: 83506053f6648eaf14969ca19b67e57ade3e15b7
+SHA256: e0ba8f16bd0182ee936bfee3623dd86cad264404452ab44da71e4f720de200fc
+Section: utils
+Priority: optional
+Description: Zyphor OS wallpapers-pragmata
+
+Package: zyphor-whats-new
+Version: 82.0.0-r81-stable-release
+Architecture: amd64
+Maintainer: Mark Jason P. Espelita
+Depends: xdg-utils
+Filename: pool/main/z/zyphor-whats-new_82.0.0-r81-stable-release_amd64.deb
+Size: 2988
+MD5sum: 2e604e82b350f4c4e036d36f733863d6
+SHA1: 989187976ad63652314d589ba9c754285697cb6f
+SHA256: 6748bdcb57440137477b1032cfd9ef78297a6bdeb2d7a05fe4796dd1e66fd81f
+Section: utils
+Priority: optional
+Description: Zyphor OS What's New
+ A lightweight release notes viewer for Zyphor OS that shows system updates
+ and changes in the browser after upgrades.
+
+Package: zysh
+Version: 12.0.0-r14-stable-release
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Conflicts: zyshell
+Breaks: zyshell
+Replaces: zyshell
+Filename: pool/main/z/zysh.deb
+Size: 2072
+MD5sum: f53e8a50cd8b5ad720115bdbab9dba90
+SHA1: 8964ab27ea390b9523afba7bc2a5e19b3643ed1d
+SHA256: ace6bfde3145b0b09ff22113e01afef04c157a3819904710b782c4b9e28604db
+Section: utils
+Description: Zyphor OS Default Shell
+
+Package: zyshell
+Version: 2.0.0
+Architecture: all
+Maintainer: Mark Jason P. Espelita
+Depends: zsh
+Filename: pool/main/z/zyshell.deb
+Size: 10714
+MD5sum: 2c26b8e68ce185140f2dbfbc09de2104
+SHA1: 4aac9be695532fa56adee18ff317d20fbb7ab2a6
+SHA256: 114c1d7b45d85f1b1818e94e54275e41d47d7b2b116754a65ef678b91651b7c1
+Section: utils
+Priority: optional
+Description: Zyphor OS Default Shell
+
+Package: zywin
+Version: 1.1.3-stable-release
+Architecture: all
+Maintainer: Dan Stephen B. Blanco & Zyphor OS Team
+Filename: pool/main/z/zywin.deb
+Size: 22040
+MD5sum: 43b041ea167555765cd8d294be575c30
+SHA1: 30715e90edaa5ddea8da9eb0c40aec7bdec4eefe
+SHA256: 10a76e91da9452bc5b87bc28c14c2fc9aec2f72cb1af490b58fa5f670ca92867
+Section: utils
+Priority: optional
+Description: Zyphor OS Windows Installer Application
+
+Package: zywin-ui
+Version: 1.1.2-r5-stable-release
+Architecture: all
+Maintainer: Mark Jason Espelita & Zyphor OS Team
+Depends: zywin
+Filename: pool/main/z/zywin-ui.deb
+Size: 158860
+MD5sum: 8bf43de758d2400f54b7faa99dce5a10
+SHA1: 1cb3d15be8d014ee496bd7b707de41d6ec132b4e
+SHA256: 6f78359b811eb2a5f20cb96ef3554d9c6dd726bc72a00af9bdc1ccd1ae9da854
+Section: utils
+Priority: optional
+Description: Zyphor OS zywin-ui Application
+
