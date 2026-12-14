@@ -1,0 +1,24 @@
+Architectures: amd64
+Codename: ada-lovelace-testing
+Components: main
+Date: Mon, 14 Dec 2026 02:11:19 +0000
+Description: Zyphor OS ada-lovelace-testing Repository
+Label: Zyphor OS
+Origin: Zyphor OS
+Suite: ada-lovelace-testing
+MD5Sum:
+ f7ad2ec374a4b07bb11621ededa9834a              225 Release
+ eecae88d7ddc51e5eb6f005bf1e76279             6713 main/binary-amd64/Packages
+ a3c14181e7874bc4732d8b37adb568f6             2540 main/binary-amd64/Packages.gz
+SHA1:
+ ffbc017689ae5b4ee6b89ea6995ee35b852ab872              225 Release
+ 037b4853def9dedc4d948879e1b1047239025e5f             6713 main/binary-amd64/Packages
+ 8ddaa2d7c3639a51e00d1d3338a22f15843af0b4             2540 main/binary-amd64/Packages.gz
+SHA256:
+ ef95565abb1a1d221dcc214152b908757bf0a4a8a0f47dd363aaa5c06510a0d8              225 Release
+ 3362d890aafd31ad47a37d765882f07a7e54e6762d1ce77549a75d5561b0141b             6713 main/binary-amd64/Packages
+ 6d4584f4e572037dbb719c376dc9b037f545f0fb52a0ccdf59ce2060182679dd             2540 main/binary-amd64/Packages.gz
+SHA512:
+ 17e8eedf5b05a9b5565ecb10319b3d0eccdf712566a81a6413d906d1667425711b987bc5ed684084b0c2177111e0652a73b30bc554e75e352dc256399dbb4ae9              225 Release
+ 5fee1c4b71147909d79e57a0a02f9c70b6b18adafd84f635c064032cc70a27a12ce86f42de6b3dd5ad2caf99fce40e9760cdff312ec2f1dfe5dc7a3f02a85abe             6713 main/binary-amd64/Packages
+ 327171c17ca8a2e541d7c5ffb6d9cab4e98e113a0c796d1b4d82047fd3836d69bf85c0bb3da33bb924b955bfad766710cf609f6a242b21cfbbeca5690cdf61f8             2540 main/binary-amd64/Packages.gz
