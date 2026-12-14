@@ -1,24 +1,40 @@
 #!/bin/bash
-# check-orphans.sh - find .deb files in pool/ folders that are not listed in the
-# Packages index of the same repository - and the other way around: Packages
-# entries whose .deb file is missing from the pool.
+# check-orphans.sh - find .deb files in the pool folders that are not listed in the
+# Packages index that uses that pool - and the other way around: Packages entries
+# whose .deb file is missing from disk.
 #
-# A repository root is any folder that contains a pool/ directory. Its indexes are
-# every dists/<suite>/<component>/binary-<arch>/Packages file in that same root
-# (suites such as x, x-security and x-updates share one pool, so they are combined).
+# A repository root is any folder that contains a dists/ directory and/or pool
+# directories. Every channel has its own pool (see zyphor_build_repo.sh):
 #
-# A .deb is reported when its Package + Version + Architecture is NOT in any of
-# those Packages files. It is also noted when the version IS listed but the index
-# points at a different file (a duplicate such as zylearn.deb next to
-# zylearn_1.4.0-r6_amd64.deb).
+#     pool/             <- stable            (dists/<codename>/...)
+#     pool-updates/     <- updates           (dists/<codename>-updates/...)
+#     pool-security/    <- security
+#     pool-testing/     <- testing
+#     pool-<channel>/   <- any other channel
+#
+# Each pool is checked on its own. A Packages file "belongs" to a pool when the
+# Filename: fields of its entries start with that pool's name (pool-testing/...).
+# This works for any suite naming, and a legacy layout where several suites share
+# one pool/ still works (their indexes are combined for that pool).
+#
+# A .deb is reported when its Package + Version + Architecture is NOT listed by any
+# index that uses the same pool. This means a .deb sitting in pool/ that is only
+# listed by the testing index (which points to pool-testing/) is an orphan of
+# stable. It is also noted when the version IS listed but the index points at a
+# different file (a duplicate such as zylearn.deb next to zylearn_1.4.0-r6_amd64.deb).
 #
 # The reverse check reports MISSING for every Packages entry whose Filename does
 # not exist under the repository root (the index promises a file that is gone, so
-# apt would fail with a 404). This is only reported - nothing is edited or deleted.
+# apt would fail with a 404). This also catches a deleted pool folder. It is only
+# reported - nothing is edited or deleted.
+#
+# An empty pool with an empty Packages file (e.g. every update was promoted to
+# stable) is fine and reported as ok.
 #
 # After the scan it asks: "Delete these orphaned packages?"
 #   y = delete them all    n = keep them (default)    i = ask for each file
 # Only orphans are ever deleted - never the "version listed" notes.
+# After deleting, rebuild the affected channel so its Packages stays in sync.
 #
 # Usage: ./check-orphans.sh [-p] [-n] [-r] [-y] [DIR]
 #   DIR   folder to scan (default: current folder)
@@ -39,7 +55,7 @@ while getopts "pnryh" opt; do
         n) notes=0 ;;
         r) delete_mode=no ;;
         y) delete_mode=yes ;;
-        h) sed -n '2,36p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        h) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 0 ;;
         *) exit 2 ;;
     esac
 done
@@ -75,64 +91,98 @@ parse_packages() {
     ' "$1"
 }
 
-while IFS= read -r pool; do
-    repo=$(dirname "$pool")
+# Repository roots: the parent of every dists/, pool/ or pool-<channel>/ folder.
+mapfile -t repos < <(
+    find "$top" -type d \( -name dists -o -name pool -o -name 'pool-*' \) \
+        -not -path '*/.git/*' -prune -printf '%h\n' | sort -u
+)
 
+for repo in "${repos[@]}"; do
     mapfile -t indexes < <(find "$repo/dists" -mindepth 4 -maxdepth 4 -type f -name Packages 2>/dev/null | sort)
+    mapfile -t pools < <(find "$repo" -maxdepth 1 -type d \( -name pool -o -name 'pool-*' \) | sort)
 
-    declare -A listed=() filever=() missing_seen=()
+    # listed[pool|pkg|ver|arch]  - what the indexes list, per pool
+    # pool_indexed[pool]         - at least one index entry uses this pool
+    # filever[Filename]          - version the index lists for that exact file
+    declare -A listed=() filever=() missing_seen=() pool_indexed=()
     entries=()
     for idx in "${indexes[@]}"; do
         while IFS='|' read -r p v a f; do
-            listed["$p|$v|$a"]=1
-            [[ -n $f ]] && filever["$f"]="$v"
+            pn=${f%%/*}
+            if [[ -n $f ]]; then
+                listed["$pn|$p|$v|$a"]=1
+                pool_indexed["$pn"]=1
+                filever["$f"]="$v"
+            fi
             entries+=("$p|$v|$a|$f|${idx#"$repo"/}")
         done < <(parse_packages "$idx")
     done
 
-    say "${DIM}== $repo  (${#indexes[@]} Packages file(s)) ==${RST}"
+    say "${DIM}== $repo  (${#indexes[@]} Packages file(s), ${#pools[@]} pool(s)) ==${RST}"
     [[ ${#indexes[@]} -eq 0 ]] && say "${YEL}   no Packages index found - every .deb below counts as an orphan${RST}"
 
     repo_orphans=0
-    while IFS= read -r deb; do
-        total_debs=$((total_debs + 1))
-        rel=${deb#"$repo"/}
+    for pool in "${pools[@]}"; do
+        pn=$(basename "$pool")
+        pool_orphans=0
+        pool_debs=0
+        warned=0
 
-        meta=$(dpkg-deb -f "$deb" Package Version Architecture 2>/dev/null)
-        pkg=$(sed -n 's/^Package: //p' <<<"$meta")
-        ver=$(sed -n 's/^Version: //p' <<<"$meta")
-        arch=$(sed -n 's/^Architecture: //p' <<<"$meta")
+        while IFS= read -r deb; do
+            total_debs=$((total_debs + 1)); pool_debs=$((pool_debs + 1))
+            rel=${deb#"$repo"/}
 
-        if [[ -z $pkg || -z $ver ]]; then
-            total_orphans=$((total_orphans + 1)); repo_orphans=$((repo_orphans + 1))
-            orphan_files+=("$deb")
-            if [[ $plain -eq 1 ]]; then echo "$deb"
-            else echo "${RED}ORPHAN${RST}  $deb  (unreadable .deb)"; fi
-            continue
-        fi
-
-        if [[ -n ${listed["$pkg|$ver|$arch"]:-} ]]; then
-            if [[ $notes -eq 1 && -z ${filever["$rel"]:-} ]]; then
-                total_notes=$((total_notes + 1))
-                say "${YEL}NOTE${RST}    $deb  $pkg $ver $arch  (version is listed, but the index uses another file)"
+            if [[ ${#indexes[@]} -gt 0 && -z ${pool_indexed["$pn"]:-} && $warned -eq 0 ]]; then
+                say "${YEL}   no Packages index lists files from $pn/ - every .deb in it counts as an orphan${RST}"
+                warned=1
             fi
-        else
-            total_orphans=$((total_orphans + 1)); repo_orphans=$((repo_orphans + 1))
-            orphan_files+=("$deb")
-            if [[ $plain -eq 1 ]]; then
-                echo "$deb"
-            else
-                if [[ -n ${filever["$rel"]:-} ]]; then
-                    why="Packages lists version ${filever["$rel"]} for this file"
-                else
-                    why="not in Packages"
+
+            meta=$(dpkg-deb -f "$deb" Package Version Architecture 2>/dev/null)
+            pkg=$(sed -n 's/^Package: //p' <<<"$meta")
+            ver=$(sed -n 's/^Version: //p' <<<"$meta")
+            arch=$(sed -n 's/^Architecture: //p' <<<"$meta")
+
+            if [[ -z $pkg || -z $ver ]]; then
+                total_orphans=$((total_orphans + 1)); pool_orphans=$((pool_orphans + 1))
+                orphan_files+=("$deb")
+                if [[ $plain -eq 1 ]]; then echo "$deb"
+                else echo "${RED}ORPHAN${RST}  $deb  (unreadable .deb)"; fi
+                continue
+            fi
+
+            if [[ -n ${listed["$pn|$pkg|$ver|$arch"]:-} ]]; then
+                if [[ $notes -eq 1 && -z ${filever["$rel"]:-} ]]; then
+                    total_notes=$((total_notes + 1))
+                    say "${YEL}NOTE${RST}    $deb  $pkg $ver $arch  (version is listed, but the index uses another file)"
                 fi
-                echo "${RED}ORPHAN${RST}  $deb  $pkg $ver $arch  ($why)"
+            else
+                total_orphans=$((total_orphans + 1)); pool_orphans=$((pool_orphans + 1))
+                orphan_files+=("$deb")
+                if [[ $plain -eq 1 ]]; then
+                    echo "$deb"
+                else
+                    if [[ -n ${filever["$rel"]:-} ]]; then
+                        why="Packages lists version ${filever["$rel"]} for this file"
+                    else
+                        why="not in the $pn Packages"
+                    fi
+                    echo "${RED}ORPHAN${RST}  $deb  $pkg $ver $arch  ($why)"
+                fi
+            fi
+        done < <(find "$pool" -type f -name '*.deb' | sort)
+
+        repo_orphans=$((repo_orphans + pool_orphans))
+        if [[ $pool_orphans -eq 0 ]]; then
+            if [[ $pool_debs -eq 0 ]]; then
+                say "${GRN}   ok - $pn/ is empty${RST}"
+            else
+                say "${GRN}   ok - $pn/ ($pool_debs .deb file(s), none orphaned)${RST}"
             fi
         fi
-    done < <(find "$pool" -type f -name '*.deb' | sort)
+    done
 
-    # Reverse check: Packages entries whose .deb is not on disk.
+    # Reverse check: Packages entries whose .deb is not on disk
+    # (also covers a pool folder that was deleted while its index still exists).
     repo_missing=0
     for entry in "${entries[@]}"; do
         IFS='|' read -r p v a f idx <<<"$entry"
@@ -149,9 +199,9 @@ while IFS= read -r pool; do
         say "${RED}MISSING${RST} ${f:-(no Filename)}  $p $v $a  ($what; listed in $idx)"
     done
 
-    [[ $repo_orphans -eq 0 && $repo_missing -eq 0 ]] && say "${GRN}   ok - nothing orphaned or missing${RST}"
-    unset listed filever missing_seen entries
-done < <(find "$top" -type d -name pool -not -path '*/.git/*' | sort)
+    [[ $repo_missing -eq 0 ]] && say "${GRN}   ok - every Packages entry has its .deb${RST}"
+    unset listed filever missing_seen pool_indexed entries
+done
 
 say ""
 say "Scanned $total_debs .deb file(s): $total_orphans orphan(s), $total_notes note(s), $total_missing missing from pool."

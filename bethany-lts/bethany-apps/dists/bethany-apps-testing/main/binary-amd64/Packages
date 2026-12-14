@@ -1,13 +1,13 @@
 Package: zyphor-cli
-Version: 4.7.0-r16-testing-1
+Version: 4.8.0-r17
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: bash, curl, jq
-Filename: pool-testing/main/zyphor-cli_4.7.0-r16-testing-1_all.deb
-Size: 34568
-MD5sum: aca027acfe2b974a33923f7306280ffd
-SHA1: 744b82fd2400f446851d7d776096bd18dec9eef0
-SHA256: 31e6db239b4dde5278200bc6f449235d1232bdf50eac301f90a8cc9159ac39a8
+Filename: pool-testing/main/zyphor-cli_4.8.0-r17_all.deb
+Size: 34560
+MD5sum: 46a7e590ed908bbd50e156788f82bc61
+SHA1: a1b9e57861dd57dd3bebe1ca15528e49cab7c6a7
+SHA256: 18a70c209825761beaffe2c5ec24f0a69043788792044c61e94f7626a0b3248b
 Section: utils
 Priority: optional
 Description: Zyphor OS CLI abstraction layer

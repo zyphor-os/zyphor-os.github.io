@@ -1,13 +1,13 @@
 Package: zyphor-cli
-Version: 14.8.0-r31-testing-1
+Version: 14.9.0-r32
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: bash, curl, jq
-Filename: pool-testing/main/zyphor-cli_14.8.0-r31-testing-1_all.deb
-Size: 34604
-MD5sum: 24f1c9c2616b5d1a64be60e13acbbfc2
-SHA1: b0f288896767e99a60ccd4b819f4065764a6792e
-SHA256: fdfe033d0f6f2eb9c871b6df931152037fb6c487ba49be75e1a66c7e002a8154
+Filename: pool-testing/main/zyphor-cli_14.9.0-r32_all.deb
+Size: 34592
+MD5sum: 4e8c8d9c1e4575ce50b6b8a782707c9b
+SHA1: ea56f38600a3e4e436909fb0f397750c9ff91dc3
+SHA256: c8a4a9a5f1747f968cd3fdf40c30fb0aa88fd5a13ae65f249e5c09f08950f0d8
 Section: utils
 Priority: optional
 Description: Zyphor OS CLI abstraction layer
