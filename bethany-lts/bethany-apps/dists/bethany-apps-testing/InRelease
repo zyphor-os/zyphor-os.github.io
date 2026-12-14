@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: bethany-apps-testing
+Components: main
+Date: Mon, 14 Dec 2026 01:53:13 +0000
+Description: Zyphor OS bethany-apps-testing Repository
+Label: Zyphor OS
+Origin: Zyphor OS
+Suite: bethany-apps-testing
+MD5Sum:
+ de9491966dddecda7f0e539517ede12a              225 Release
+ ca7557fd80ffb1fc6337223c424d1661             5360 main/binary-amd64/Packages
+ 7e874d803072aae2df4e8f50f692e9a4             2335 main/binary-amd64/Packages.gz
+SHA1:
+ cf2f2c1ebb27ed0a15e254760184f847652d3b48              225 Release
+ 7052d0dd0c5910da657c3b2836f3faa4e638939e             5360 main/binary-amd64/Packages
+ fc85bae2234dc56c23970d14c1818eb9610eafd7             2335 main/binary-amd64/Packages.gz
+SHA256:
+ 900b02e3d55b972367d60e4fef76bf2aa9c3bc25c6e27b9f630c1c190c197412              225 Release
+ 3e4dd4a358fb4cc75c66d39db49f5b2d19e425572c8bb8cf86b791a826041eb4             5360 main/binary-amd64/Packages
+ e28f02dcb5dde87fa589b5a5c4badfdae7eb9db8d187c22d97ee51ee1c467c42             2335 main/binary-amd64/Packages.gz
+SHA512:
+ b573d1bc1d894474079fd9019ede52a76297430545fa7420c93376973a916e1c3df13b05c0f561b22d551d06e43552f636df15f73842daea8e6f05396a2c48af              225 Release
+ 87b5d1442ac67528e7f99ddec2a3be10ebff589902825c6708b34bdcc5a35089a3705a4833dac019e2e912656cf849fc52705e00268dc3e4f5b500580d50b13d             5360 main/binary-amd64/Packages
+ 39cd1bc5d9230bc6a4680b1acf16825e720e7492ceec84b75dc74ac0fbda13a4e8d2b78961a45d4dbd5e162e4f09e54b7f9bf59cf030842148dea221c58b44e7             2335 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEElNKaGEPAVty8W6s1DBZ784ju+AFAmsfTAkACgkQ1DBZ784j
+u+BGlg/9GivUjw4ZL7/qghGdR9gF75i5tiCLwENgm/kT/9OJVZJ82dHFilomk31F
+ODAJ9sHFS2Zj/a6paL3yvS075/Ju47MtOG2trXXuK2wAE4OEkaxHWrWJ/iKDC6/J
+qwyLEuO9ErQvzSksE2WnsG+3aP42p+Ou9mk03WMROvi9A+yGxVmnmDzDD+2yk3GF
+DklqMDQ9cd0hFG6zXU7cuNc+GL9dSkx9EWI0VUfox60tRqbtPTUA8CoMTJbaSDvo
+gBGQZSkINlDH2CCzkDmy2TIGQwebJENWlIrtuiFOzVEmTbY5cy3a+57uUX4qucn1
+cbijiI4doT49trkiWAq3llo2KDF1lLU2gQ9QAPAxkAiVWkyP9KXVRApk8p2QEJWL
+FSJQeksM8xWXpKRDD3oeHXD7/nlBWiyc7VfWv9BfiNSWOAtU6ToQ0JBq85nJ+Hj/
+i89d5QxbfaF0yncDKzzEhP2kXBCtnZi9g43WR2XUDlN2su40x8BwWLOekFVFqnpQ
+m9kQbFHkydbCUQBe1WY9IQ8E1UH5n9HOv0tGC+GUT5LwFnncFTRVL4Vu03trZaOZ
+3yggnP5YwHYxAvd+6f7KWslzsiYCSJpam0tr7Ae1p8UpuZAkpkeGMGtG7UcT/K3f
+fGsvehPPMSzCasoc0Pevezv96J58yygCXPI8HXqbROqdW/GzaRk=
+=iKFb
+-----END PGP SIGNATURE-----
