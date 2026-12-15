@@ -13,15 +13,15 @@ Priority: optional
 Description: Zyphor OS Camera Launcher
 
 Package: zylearn
-Version: 1.3.1-r5
+Version: 1.4.2-r8
 Architecture: amd64
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: libc6, libstdc++6, git
-Filename: pool/main/z/zylearn.deb
-Size: 71448
-MD5sum: 05427ff10e31ff99c1937770d3261249
-SHA1: 9d1affd5636be2404d078330c06fb019dfa51296
-SHA256: c48c86d8fd076a117f7519d9013f8998cf459e38a8160c4bedeafe9aeae14d23
+Filename: pool/main/z/zylearn_1.4.2-r8_amd64.deb
+Size: 89464
+MD5sum: e2dcb0b8e98a4f246b023289dcbbec24
+SHA1: b3f2fd4d73265094d0548c693e92369051bd1a65
+SHA256: da4957c49281462695018dbd92fdb20819d41e5cb8eb60cb2d20676ffe9bc0db
 Section: utils
 Priority: optional
 Description: Zyphor OS Learning CLI
@@ -29,15 +29,15 @@ Description: Zyphor OS Learning CLI
  environment for students and new Linux users on Zyphor OS.
 
 Package: zyphor-cli
-Version: 14.6.0-r30-stable-release
+Version: 14.9.0-r32
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: bash, curl, jq
-Filename: pool/main/z/zyphor-cli.deb
-Size: 33664
-MD5sum: c24a08e5afd776c20340fbbf44536d55
-SHA1: 29541c27857e9cdcc55cd8d156262533fbfe6b5e
-SHA256: ab6a8e009525e645b501fd85ee1aae250cda284c63fe5784c01a21b49baaa3a6
+Filename: pool/main/z/zyphor-cli_14.9.0-r32_all.deb
+Size: 34592
+MD5sum: 4e8c8d9c1e4575ce50b6b8a782707c9b
+SHA1: ea56f38600a3e4e436909fb0f397750c9ff91dc3
+SHA256: c8a4a9a5f1747f968cd3fdf40c30fb0aa88fd5a13ae65f249e5c09f08950f0d8
 Section: utils
 Priority: optional
 Description: Zyphor OS CLI abstraction layer
