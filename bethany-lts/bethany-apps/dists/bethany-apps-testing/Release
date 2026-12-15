@@ -1,24 +1,24 @@
 Architectures: amd64
 Codename: bethany-apps-testing
 Components: main
-Date: Tue, 15 Dec 2026 00:16:34 +0000
+Date: Tue, 15 Dec 2026 03:53:31 +0000
 Description: Zyphor OS bethany-apps-testing Repository
 Label: Zyphor OS
 Origin: Zyphor OS
 Suite: bethany-apps-testing
 MD5Sum:
- 054e0d12829132d5dec09eb68206f966              225 Release
+ 03b2688fb0948e8ba21581da949e10c3              225 Release
  d41d8cd98f00b204e9800998ecf8427e                0 main/binary-amd64/Packages
- cfef75e29c025aa209f483c5af09fad8               29 main/binary-amd64/Packages.gz
+ abb841610a71b54cd8fc979f474fdd58               29 main/binary-amd64/Packages.gz
 SHA1:
- c0ea54c0ba0d6686e053364c741fa52151f3a8d5              225 Release
+ 72ccdf07c358955b700930d9324003f548067008              225 Release
  da39a3ee5e6b4b0d3255bfef95601890afd80709                0 main/binary-amd64/Packages
- bf1182f2e999681147aba5cccde2f1948ac25ad8               29 main/binary-amd64/Packages.gz
+ 92686a16cceeb027c99163ad8f3ce1896c369ffd               29 main/binary-amd64/Packages.gz
 SHA256:
- 3b78d801da1f6ba22a71b3d82dbabde4a330e249f3e53e8c9c408f21d6880c63              225 Release
+ 9d8b36eb94ec8272e025f8ba35e82b5900abb5e04f438c9d5596b04f0f4a818f              225 Release
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855                0 main/binary-amd64/Packages
- 7a6d979bdfebd855d7a4ab679690277b46fd96990dab592e3e9f42ecf0214199               29 main/binary-amd64/Packages.gz
+ 702a3a62dd09103af9d99233f92aecd9a9210a543667ac69191991a96b8b6bf3               29 main/binary-amd64/Packages.gz
 SHA512:
- 24c8fbbb111d196896ea535b8deea378ef5c70eda8aa3b1969aeed6bd1c4761e3014e7665ae2998f30a040f48018c322ff83875fc47bb8b3d885436465a379c1              225 Release
+ 55b666851013f09326e92c5f5c364d329542ebab2b69191f438c874762aa3112390099fbc2a8899545dcccd6e3dc8124b817333903904c0ca964603757d591b4              225 Release
  cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e                0 main/binary-amd64/Packages
- 0b916074f2b589014a4fe23b9b61a601bd50ec69c6ea15d05912fa66b36dc76bfd4175ba1a3c93010380f427046cfdba6d88125ffeb76bfb14647bc5c348dcc5               29 main/binary-amd64/Packages.gz
+ a08915300a6a8fb04ce3a0d2d8dfd59e0987198208cc5fbfbe1e8fe0e0dd413c0e653ee48ad2a94ac8b4ed6caef7d21be1bbc9720f723a9432f2d3b5f8b481de               29 main/binary-amd64/Packages.gz

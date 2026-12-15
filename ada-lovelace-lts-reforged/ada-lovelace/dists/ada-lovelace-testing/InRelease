@@ -4,40 +4,40 @@ Hash: SHA512
 Architectures: amd64
 Codename: ada-lovelace-testing
 Components: main
-Date: Tue, 15 Dec 2026 00:23:14 +0000
+Date: Tue, 15 Dec 2026 03:50:56 +0000
 Description: Zyphor OS ada-lovelace-testing Repository
 Label: Zyphor OS
 Origin: Zyphor OS
 Suite: ada-lovelace-testing
 MD5Sum:
- 2f9ac9ebf27d656c8690050793f42455              225 Release
+ 178d6b489739e501b9d1830e67e1154e              225 Release
  d41d8cd98f00b204e9800998ecf8427e                0 main/binary-amd64/Packages
- 74e0f31b01a26233e3542d9dfcff3980               29 main/binary-amd64/Packages.gz
+ 48a234ac32a44f5b25991f5f53efec6c               29 main/binary-amd64/Packages.gz
 SHA1:
- 80fe2dced043cf4fcea1b35485b9ff9564669308              225 Release
+ c4fe47258eeff17f69cbfffd0c905f6d562c1835              225 Release
  da39a3ee5e6b4b0d3255bfef95601890afd80709                0 main/binary-amd64/Packages
- 86fe101725c8edb2e722a2ef2cdd5ee12d25318c               29 main/binary-amd64/Packages.gz
+ 460e34e648551847a20520c73de03dd8f0d55013               29 main/binary-amd64/Packages.gz
 SHA256:
- d6f18674dd85786ff648adc7cc446974eab8d96756fc9367bf7b40f64cf8b833              225 Release
+ 22040fb43539ecc57a6eb398ade05f2478ff689ce10581b7dbc191af46916ad3              225 Release
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855                0 main/binary-amd64/Packages
- bafcf422c30b0975e8b9b4e3191fae313d4af96bd610ac0d2c6ba70858e355b6               29 main/binary-amd64/Packages.gz
+ fcdbfe3da55785a1590e717591b207439074ff59b1bbbaf5ad06da6968332660               29 main/binary-amd64/Packages.gz
 SHA512:
- f18a1630b9c98b68dc8c3f7fa40282aec4a9ef2728a476cc93efc7d3784f5c6e98e7b479488f23e221148b5803fb128ad6dbb8c460a3801ec14f0bfeedce94fc              225 Release
+ 07c0b9f9c237cb5b7f216b4aa05837bb3e8589e4fe0e49a4398e18df1b434aa0aa88bd632706c32f934e47bfb172aed84c657729a90711f7259f37c678ccdd97              225 Release
  cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e                0 main/binary-amd64/Packages
- 25cd00658429fa06e476bb777eb74143c910cfb680841acf4dbf0d4f40fedafcb41964c990da7f52ec54388340a26c8849f8cb19c710d626314c7018fb3cc1a3               29 main/binary-amd64/Packages.gz
+ 4b4b78df8903ca70e730146fc607d7909dbfe535e6e4d7263d86111057aa0eafb7a3be1db26244a3a0b0256cedc27c45593465d826e2bee389d69124a217a3a9               29 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEElNKaGEPAVty8W6s1DBZ784ju+AFAmsgiHIACgkQ1DBZ784j
-u+Cq1RAAnm0DKyYkCxW3EP5/lWhyqUvU2INOskibGyN+M7Ur1UXpSGvuvyw8TViW
-waSPpc0chW9iMqAq/BnEENp5dDTc4wDxRe6IThZ0GfERKKfYx/IwEzuMOiCTxelE
-iSwVbgtm7FdhCjSGIuYU0v3VVA08+YOSzMRaJSq4FT45bVRVpYZwYof2bErcsXca
-48AX//6ESe+BKkHRTvEmEwT5Q/tRgeekU6Kp+us79Iq8jJ/m66DL7gw7CnykG5CM
-IyL4I0L5Zu0NtKujddrQby9AKXYwtSAEII2FAUzHW4HQqa6tglSdISSfKibYl0sq
-ilPc3VQW8bQWiFakeV6apanx566AFrLuhHU9dOinW17Yvm88IqWYmKcQDYF695cE
-keLfJ0gCnNltjyXyG+oVtgMU0z3ikkHGUhVEYUhgtT7FNgtqOHsyESQYzF6BO+WH
-B1NHf/hVuKFU0JD3EGXWdi8AInTayuxVMXFJaTBe+1DigiNpF1FV8W+V9PuAUvSY
-R6zud3Mxv7bvm96oN8peOkfyIzRXf7xaAlfk6kBG/cUTSO6SBJeuCHIG3zCQ0CB2
-m/wzDwsANzvt5VVzTvevQ3lDhRFOX3YCrnqVWnqiGT+eKthqnozGCtElNDN598qz
-tveXtW+0j5AEJvPtgrmn2YQBuS8Wimip84Ku9NTEiw2QJU2QrOo=
-=vs60
+iQIzBAEBCgAdFiEEElNKaGEPAVty8W6s1DBZ784ju+AFAmsguSAACgkQ1DBZ784j
+u+BFIA//baUEnZLhbqPL1NzWFUHRHiAJ7jIgGQYEnWojdCxMTmkIFDlNj48YOnwl
+ecug3keqFFw3wpb576EyZMFxkVtJKLMyLv6CnJTQoPvehOzEV1w6Dxhg2Ezh2GLy
+lyA+/8m8FfqXEsLbsW7GnLg5kBA7YNlwz5/rjKukM33m1puCCqvK8oiZlpN+0v34
+yCYRaPVoKjl7/k1u6wcmTKDpLrTdwEzYHQEyyhsrjIDzBFX8kElWsDP0XNcfHZ+n
+cRy4NaHRg39qbD3o5L+YCu3Ey+F7ZtpGVqhMyyKitXUIETsp2QSig8IV7B1CAFNg
+jlU5LgR9pPz7HfsSPDndki9E1+NNOreLYLSnAecwMhHNb1hqwucadqsrC2SbquWl
+29EgLqZwkqJDDZbIiULftgr8KkUa80zt+JV5e+ZKX0wGXrNR+ty2MOQjutemLOQC
+MBtOIjDmRQkGuGtKYn443/bCZIrvHha8wKUmR7ZIOwRJ8FSm6FkxbHr4rpcA/KxU
+Gq/b2UgGcAQ2x4arac9HwW+U9NeYHX0RHAL8MM1ShV3uOvHYfRo/JRBRreBll4G7
+rvGFse6MBM0wC3Blxuel05UFJuqO0QcU4BLY2xsyqjKbyYgzjDOyYI7/MaJNQPy3
+p2SS/n5i4OEdBxjXwqUUoXlRkeZy+zzkz3N1mdkTySS9LWVPR1o=
+=MI+Z
 -----END PGP SIGNATURE-----
