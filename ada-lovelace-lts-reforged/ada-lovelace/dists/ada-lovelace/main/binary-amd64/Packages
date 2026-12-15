@@ -28,16 +28,16 @@ Description: Zyphor OS desktop-base theme
  and theme assets for desktop environments.
 
 Package: zyphor-bashrc-config
-Version: 2.2.2-r4
+Version: 2.2.3-r5
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: bash (>= 5.0)
 Recommends: zyphor-blesh, git, fzf, figlet, lolcat
-Filename: pool/main/z/zyphor-bashrc-config.deb
-Size: 4508
-MD5sum: 89bb22f4cdd192ad7f7101273fbbae25
-SHA1: dc22c1d976a29da342f9c2aa064f1aa0e272488b
-SHA256: 2239974803c2a16dc8fd8acf2b470ffe9038ef6e2cd908df0a78a8f933052d3c
+Filename: pool/main/z/zyphor-bashrc-config_2.2.3-r5_all.deb
+Size: 5036
+MD5sum: 57f4f2fbaaab2028557bf369b83e010e
+SHA1: 3eb700310c70b95ed5270d3a0aa5a85e7daf323a
+SHA256: b66f834378e515e22d59e5ba7f673f048ee3a987a4946df072fb51a1b09c4018
 Section: shells
 Priority: optional
 Description: Zyphor OS Bash configuration
@@ -95,14 +95,14 @@ Priority: optional
 Description: Zyphor OS Desktop Environment Theme
 
 Package: zyphor-face-icon
-Version: 1.0.0-r1
+Version: 1.0.1-r2
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
-Filename: pool/main/z/zyphor-face-icon.deb
-Size: 1744
-MD5sum: 8b5c918fa2460d62a7baa9d328f604bf
-SHA1: 2e6bd160de3c9c3c7cddbd850610e1f6d29aa0ac
-SHA256: 1de0c68fe1030a0fb5c8f33abaf765329853756f6de805514be5364f3a6177de
+Filename: pool/main/z/zyphor-face-icon_1.0.1-r2_all.deb
+Size: 2152
+MD5sum: 84e9f470982f750e7a734831d250d574
+SHA1: 37f3d7e5da16747f989cd7ba6b39488cc9b7b425
+SHA256: eac974bb1575d76027a4632b7a0391b9e447a1fddce5ada8d0fcfe3b88f15ed2
 Section: utils
 Priority: optional
 Description: Zyphor OS Face Icon
@@ -153,15 +153,15 @@ Description: Zyphor OS Plymouth boot theme
  and related Plymouth assets.
 
 Package: zyphor-repo-config
-Version: 6.1.0-r6-stable
+Version: 6.2.0-r6-updates
 Architecture: all
 Maintainer: Mark Jason P. Espelita <markjasonespelita@gmail.com>
 Depends: zyphor-archive-keyring
-Filename: pool/main/z/zyphor-repo-config.deb
-Size: 1036
-MD5sum: 9b24a576ba6d3ef26dc5340032e24890
-SHA1: 226f3877e68a7e7403c15ae6427ce63f40f32d66
-SHA256: 4838b5b6749c4adcd1abe0e785d21d90bada79ddf33e280143115bf43a8287e1
+Filename: pool/main/z/zyphor-repo-config_6.2.0-r6-updates_all.deb
+Size: 1104
+MD5sum: 119427bb8f24c17f4eb64467efada867
+SHA1: 8ddaee0db7c80627cfb19d7aab35afdbd022200e
+SHA256: 8f67a520e3b04eafd424879542d1cd08009d49766e7597e76db50c0c860b901a
 Section: admin
 Priority: optional
 Description: Zyphor OS repository configuration
