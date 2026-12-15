@@ -1,0 +1,204 @@
+#!/bin/bash
+# list-packages.sh - list every software (.deb) in the repository with its version,
+# architecture and the channel it belongs to.
+#
+# Same repository layout as zyphor_build_repo.sh / check-orphans.sh:
+#
+#     pool/             -> channel "stable"
+#     pool-updates/     -> channel "updates"
+#     pool-security/    -> channel "security"
+#     pool-testing/     -> channel "testing"
+#     pool-<name>/      -> channel "<name>"   (any custom channel)
+#
+# The channel comes from the pool the package lives in (the Filename: field of the
+# Packages index), so it works for any suite naming. The suite(s) whose Packages
+# index lists the package are shown too.
+#
+# Sources scanned:
+#   1. every dists/<suite>/<component>/binary-<arch>/Packages index
+#   2. with -d, also every .deb sitting in a pool that no index lists
+#      (shown with STATUS "not-indexed")
+#
+# STATUS column:
+#   ok           listed by an index and the .deb exists on disk
+#   missing      listed by an index but the .deb file is gone
+#   not-indexed  .deb on disk, not listed by any index (only with -d)
+#
+# Usage: ./list-packages.sh [-c CHANNEL] [-d] [-o FORMAT] [-s] [DIR]
+#   DIR   folder to scan (default: current folder)
+#   -c    only show this channel (stable, updates, security, testing, apps, ...)
+#   -d    also include .deb files that are on disk but not in any Packages index
+#   -o    output format: table (default), csv or tsv
+#   -s    summary only: print the package count per channel
+#   -h    show this help
+# Nothing is ever edited or deleted.
+# Exit status: 0 = ok, 2 = error.
+
+set -uo pipefail
+
+want_channel=""
+include_disk=0
+format=table
+summary_only=0
+while getopts "c:do:sh" opt; do
+    case $opt in
+        c) want_channel=$OPTARG ;;
+        d) include_disk=1 ;;
+        o) format=$OPTARG ;;
+        s) summary_only=1 ;;
+        h) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 0 ;;
+        *) exit 2 ;;
+    esac
+done
+shift $((OPTIND - 1))
+top=${1:-.}
+
+[[ -d $top ]] || { echo "Not a folder: $top" >&2; exit 2; }
+case $format in table|csv|tsv) ;; *) echo "Unknown format: $format (use table, csv or tsv)" >&2; exit 2 ;; esac
+if [[ $include_disk -eq 1 ]]; then
+    command -v dpkg-deb >/dev/null || { echo "dpkg-deb is required for -d" >&2; exit 2; }
+fi
+
+TAB=$'\t'
+rows=()
+
+# pool folder name -> channel name
+channel_of() {
+    case $1 in
+        pool)   echo stable ;;
+        pool-*) echo "${1#pool-}" ;;
+        *)      echo "$1" ;;
+    esac
+}
+
+# Print "Package|Version|Architecture|Filename" for every entry of a Packages file.
+parse_packages() {
+    awk '
+        /^Package: /      { sub(/^Package: /, "");      p = $0 }
+        /^Version: /      { sub(/^Version: /, "");      v = $0 }
+        /^Architecture: / { sub(/^Architecture: /, ""); a = $0 }
+        /^Filename: /     { sub(/^Filename: /, "");     f = $0 }
+        /^$/ { if (p != "") print p "|" v "|" a "|" f; p = v = a = f = "" }
+        END  { if (p != "") print p "|" v "|" a "|" f }
+    ' "$1"
+}
+
+# Repository roots: the parent of every dists/, pool/ or pool-<channel>/ folder.
+mapfile -t repos < <(
+    find "$top" -type d \( -name dists -o -name pool -o -name 'pool-*' \) \
+        -not -path '*/.git/*' -prune -printf '%h\n' | sort -u
+)
+
+if [[ ${#repos[@]} -eq 0 ]]; then
+    echo "No repository found under: $top (no dists/ or pool*/ folders)" >&2
+    exit 2
+fi
+
+for repo in "${repos[@]}"; do
+    mapfile -t indexes < <(find "$repo/dists" -mindepth 4 -maxdepth 4 -type f -name Packages 2>/dev/null | sort)
+    mapfile -t pools < <(find "$repo" -maxdepth 1 -type d \( -name pool -o -name 'pool-*' \) | sort)
+
+    declare -A suites=() fname=() listed=()
+
+    # ---- 1. indexed packages ------------------------------------------------
+    for idx in "${indexes[@]}"; do
+        suite=${idx#"$repo"/dists/}
+        suite=${suite%%/*}
+        while IFS='|' read -r p v a f; do
+            [[ -z $p || -z $f ]] && continue
+            pn=${f%%/*}
+            key="$pn|$p|$v|$a"
+            listed["$key"]=1
+            fname["$key"]=$f
+            case " ${suites["$key"]:-} " in
+                *" $suite "*) ;;
+                *) suites["$key"]="${suites["$key"]:-} $suite" ;;
+            esac
+        done < <(parse_packages "$idx")
+    done
+
+    for key in "${!suites[@]}"; do
+        IFS='|' read -r pn p v a <<<"$key"
+        ch=$(channel_of "$pn")
+        [[ -n $want_channel && $ch != "$want_channel" ]] && continue
+        st=ok
+        [[ -f $repo/${fname["$key"]} ]] || st=missing
+        s=${suites["$key"]# }
+        rows+=("$p$TAB$v$TAB$a$TAB$ch$TAB${s// /,}$TAB$st$TAB$repo")
+    done
+
+    # ---- 2. .deb files on disk that no index lists (-d) ---------------------
+    if [[ $include_disk -eq 1 ]]; then
+        for pool in "${pools[@]}"; do
+            pn=$(basename "$pool")
+            ch=$(channel_of "$pn")
+            [[ -n $want_channel && $ch != "$want_channel" ]] && continue
+            while IFS= read -r deb; do
+                meta=$(dpkg-deb -f "$deb" Package Version Architecture 2>/dev/null)
+                p=$(sed -n 's/^Package: //p' <<<"$meta")
+                v=$(sed -n 's/^Version: //p' <<<"$meta")
+                a=$(sed -n 's/^Architecture: //p' <<<"$meta")
+                [[ -z $p || -z $v ]] && { p="(unreadable) $(basename "$deb")"; v="?"; a="?"; }
+                [[ -n ${listed["$pn|$p|$v|$a"]:-} ]] && continue
+                rows+=("$p$TAB$v$TAB$a$TAB$ch$TAB-${TAB}not-indexed$TAB$repo")
+            done < <(find "$pool" -type f -name '*.deb' | sort)
+        done
+    fi
+
+    unset suites fname listed
+done
+
+if [[ ${#rows[@]} -eq 0 ]]; then
+    echo "No packages found${want_channel:+ in channel '$want_channel'}."
+    exit 0
+fi
+
+# Sort by channel, then package name, then version (version-aware), then architecture.
+mapfile -t rows < <(printf '%s\n' "${rows[@]}" | sort -t "$TAB" -k4,4 -k1,1 -k2,2V -k3,3)
+
+# ---- summary ----------------------------------------------------------------
+if [[ $summary_only -eq 1 ]]; then
+    printf '%s\n' "${rows[@]}" | awk -F'\t' '
+        { n[$4]++ ; total++ }
+        END {
+            for (c in n) printf "%-14s %d\n", c, n[c] | "sort"
+            close("sort")
+            printf "%-14s %d\n", "TOTAL", total
+        }'
+    exit 0
+fi
+
+# ---- output -------------------------------------------------------------------
+header="PACKAGE${TAB}VERSION${TAB}ARCH${TAB}CHANNEL${TAB}SUITES${TAB}STATUS${TAB}REPO"
+
+case $format in
+    tsv)
+        printf '%s\n' "$header" "${rows[@]}"
+        ;;
+    csv)
+        { printf '%s\n' "$header"; printf '%s\n' "${rows[@]}"; } |
+            awk -F'\t' -v OFS=',' '{
+                for (i = 1; i <= NF; i++) { gsub(/"/, "\"\"", $i); $i = "\"" $i "\"" }
+                print
+            }'
+        ;;
+    table)
+        # Drop the REPO column when there is only one repository root.
+        cols=7
+        [[ ${#repos[@]} -le 1 ]] && cols=6
+        { printf '%s\n' "$header"; printf '%s\n' "${rows[@]}"; } |
+            awk -F'\t' -v cols="$cols" '
+                { for (i = 1; i <= cols; i++) { cell[NR, i] = $i; if (length($i) > w[i]) w[i] = length($i) } n = NR }
+                END {
+                    for (r = 1; r <= n; r++) {
+                        line = ""
+                        for (i = 1; i <= cols; i++) line = line sprintf("%-" w[i] + 2 "s", cell[r, i])
+                        sub(/ +$/, "", line)
+                        print line
+                        if (r == 1) { sep = ""; for (i = 1; i <= cols; i++) { s = sprintf("%" w[i] "s", ""); gsub(/ /, "-", s); sep = sep s "  " } sub(/ +$/, "", sep); print sep }
+                    }
+                }'
+        echo
+        echo "${#rows[@]} package(s) listed."
+        ;;
+esac
