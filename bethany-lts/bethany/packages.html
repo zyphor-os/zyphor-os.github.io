@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zyphor Package Index</title>
+<!--
+  Zyphor Package Index
+  Drop this file in the docs root of your repository (the folder that contains dists/ and pool/).
+  It scans every dists/<suite>/<component>/binary-<arch>/Packages index in the browser and shows
+  the package metadata. Nothing to build, no server-side code.
+
+  How it finds the indexes
+    1. It lists dists/ (works when the web server has directory listing / autoindex on).
+    2. If that is not allowed, it tries the suite names in CONFIG.suites, then a list of common names.
+    3. For every suite it reads dists/<suite>/Release to learn the components and architectures,
+       then loads Packages (or Packages.gz) for each of them.
+    4. Anything extra can be added in CONFIG.extraIndexes, or with "Add index" on the page.
+-->
+<style>
+  :root {
+    --bg: #eef3f6;
+    --panel: #ffffff;
+    --ink: #14262e;
+    --muted: #5b7079;
+    --line: #d3dee4;
+    --band: #0c3140;
+    --band-ink: #e6f6fb;
+    --accent: #0aa5c8;
+    --accent-ink: #ffffff;
+    --accent-soft: #d8f1f8;
+    --row-hover: #f1f9fc;
+    --warn: #b4540a;
+    --good: #12805c;
+    --code-bg: #f3f7f9;
+    --focus: #0b6fe0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1a20;
+      --panel: #132630;
+      --ink: #e3eef2;
+      --muted: #8fa7b1;
+      --line: #25404c;
+      --band: #071f2a;
+      --band-ink: #e6f6fb;
+      --accent: #2cc4e6;
+      --accent-ink: #04222c;
+      --accent-soft: #17414f;
+      --row-hover: #183440;
+      --warn: #f0a35e;
+      --good: #4fd1a3;
+      --code-bg: #0d1e26;
+      --focus: #6db3ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  code, .mono { font-family: "Cascadia Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: .86em; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  header.band { background: var(--band); color: var(--band-ink); padding: 22px 24px 18px; }
+  header.band .wrap { max-width: 1400px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  header.band h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: .2px; }
+  header.band p { margin: 4px 0 0; color: #9fc4d1; }
+  .scanbox { text-align: right; min-width: 260px; }
+  .scanbox .status { font-size: 14px; color: #bfe3ee; min-height: 21px; }
+  .bar { height: 4px; background: #1d4a5c; border-radius: 2px; margin: 6px 0 10px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+  .btn {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .band .btn { background: transparent; color: var(--band-ink); border-color: #2f6377; }
+  .band .btn:hover { border-color: var(--accent); }
+  .band .btn.primary { background: var(--accent); color: var(--accent-ink); }
+
+  main { max-width: 1400px; margin: 0 auto; padding: 18px 24px 40px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 14px; } }
+
+  aside .facet { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+  aside h2 { margin: 0; font-size: 14px; font-weight: 600; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--code-bg); }
+  aside ul { list-style: none; margin: 0; padding: 4px; max-height: 230px; overflow: auto; }
+  aside li button {
+    width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left;
+    background: none; border: 0; border-radius: 5px; padding: 4px 8px; cursor: pointer;
+  }
+  aside li button:hover { background: var(--row-hover); }
+  aside li button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  aside li .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  aside li button[aria-pressed="true"] .n { color: inherit; }
+  aside .empty { padding: 8px 12px; color: var(--muted); }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .toolbar input[type=search] {
+    flex: 1 1 280px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  }
+  .toolbar select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chip { background: var(--accent-soft); border: 0; border-radius: 99px; padding: 2px 10px; cursor: pointer; }
+  .chip::after { content: " \00d7"; }
+
+  .tablewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; background: var(--code-bg); white-space: nowrap; position: sticky; top: 0; }
+  th button { background: none; border: 0; cursor: pointer; font-weight: 600; padding: 0; }
+  th button[data-dir="1"]::after { content: " \25B4"; color: var(--accent); }
+  th button[data-dir="-1"]::after { content: " \25BE"; color: var(--accent); }
+  tr.pkg { cursor: pointer; }
+  tr.pkg:hover td { background: var(--row-hover); }
+  tr.pkg.open td { background: var(--accent-soft); }
+  td.name { font-weight: 600; }
+  td.name button { background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; text-align: left; }
+  td.desc { color: var(--muted); max-width: 340px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; padding: 0 8px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
+  .tag.stable { border-color: var(--good); color: var(--good); }
+  .tag.testing { border-color: var(--warn); color: var(--warn); }
+  .tag.security, .tag.updates { border-color: var(--accent); color: var(--accent); }
+
+  tr.detail td { background: var(--code-bg); padding: 16px 18px 20px; }
+  .detail h3 { margin: 0 0 2px; font-size: 18px; }
+  .detail .short { margin: 0 0 8px; font-weight: 600; }
+  .detail pre.long { white-space: pre-wrap; margin: 0 0 14px; font: inherit; max-width: 78ch; color: var(--ink); }
+  .detail dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 14px; margin: 0 0 14px; }
+  .detail dt { color: var(--muted); }
+  .detail dd { margin: 0; overflow-wrap: anywhere; }
+  .detail .hash { display: flex; gap: 8px; align-items: baseline; }
+  .detail .hash button { padding: 0 8px; font-size: 12px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  a.btn { text-decoration: none; color: inherit; display: inline-block; }
+  a.btn.primary { color: var(--accent-ink); }
+
+  .pager { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 12px; }
+  .pager span { color: var(--muted); }
+  .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
+  details.log { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  details.log summary { cursor: pointer; }
+  details.log ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--band); color: var(--band-ink);
+    padding: 8px 16px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Zyphor OS 3 "Bethany" LTS Package Index</h1>
+      <p>Every package in this repository, read straight from its Packages indexes.</p>
+    </div>
+    <div class="scanbox">
+      <div class="status" id="status" role="status" aria-live="polite">Starting scan...</div>
+      <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+      <button class="btn primary" id="rescan" type="button">Scan again</button>
+      <button class="btn" id="addIndex" type="button">Add index</button>
+      <input type="file" id="fileIndex" accept=".gz,Packages,text/plain" hidden>
+    </div>
+  </div>
+</header>
+
+<main>
+  <aside id="facets" aria-label="Filters"></aside>
+
+  <section>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search name, description, maintainer, version or file" aria-label="Search packages">
+      <select id="sortSel" aria-label="Sort by">
+        <option value="Package">Name</option>
+        <option value="Version">Version</option>
+        <option value="_channel">Channel</option>
+        <option value="Section">Section</option>
+        <option value="_size">Size</option>
+      </select>
+      <button class="btn" id="dirBtn" type="button" title="Reverse the order">Ascending</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="count" id="count"></p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th><button type="button" data-sort="Package">Package</button></th>
+            <th><button type="button" data-sort="Version">Version</button></th>
+            <th><button type="button" data-sort="Architecture">Arch</button></th>
+            <th><button type="button" data-sort="_channel">Channel</button></th>
+            <th><button type="button" data-sort="Section">Section</button></th>
+            <th>Description</th>
+            <th class="num"><button type="button" data-sort="_size">Size</button></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty-state" id="empty" hidden></div>
+    </div>
+
+    <div class="pager">
+      <button class="btn" id="prev" type="button">Previous</button>
+      <span id="pageInfo"></span>
+      <button class="btn" id="next" type="button">Next</button>
+    </div>
+
+    <details class="log" id="logBox" hidden>
+      <summary id="logSummary"></summary>
+      <ul id="log"></ul>
+    </details>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+(function ($) {
+  'use strict';
+
+  /* ---------------------------------------------------------------- settings */
+  var CONFIG = {
+    repoBase: '',          // '' = the folder this page is in. Use '/repo/' if the repo lives elsewhere.
+    suites: ['bethany', 'bethany-security'],            // fixed suite names, only used when dists/ cannot be listed, e.g. ['trixie', 'trixie-updates']
+    extraIndexes: [],      // extra Packages URLs, e.g. ['dists/apps/main/binary-amd64/Packages']
+    pageSize: 50,
+    guessSuites: ['stable', 'updates', 'security', 'testing', 'apps', 'apps-updates', 'apps-security', 'apps-testing',
+                  'trixie', 'trixie-updates', 'trixie-security', 'trixie-testing',
+                  'bookworm', 'bookworm-updates', 'bookworm-security', 'bookworm-testing']
+  };
+
+  var FACETS = [
+    { key: 'channel',  label: 'Channel',      get: function (p) { return [p._channel]; } },
+    { key: 'suite',    label: 'Suite',        get: function (p) { return p._suites; } },
+    { key: 'section',  label: 'Section',      get: function (p) { return [p.Section || '(none)']; } },
+    { key: 'arch',     label: 'Architecture', get: function (p) { return [p.Architecture || '(none)']; } },
+    { key: 'priority', label: 'Priority',     get: function (p) { return [p.Priority || '(none)']; } }
+  ];
+
+  var state = {
+    map: {}, list: [], filters: {}, q: '', sortKey: 'Package', dir: 1, page: 0, open: null,
+    log: [], scanning: false
+  };
+
+  /* ----------------------------------------------------------------- helpers */
+  function toast(text) {
+    var $t = $('#toast').text(text).addClass('show');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { $t.removeClass('show'); }, 1800);
+  }
+  function copy(text) {
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { toast('Copied'); }); }
+    else {
+      var $a = $('<textarea>').val(text).appendTo('body').select();
+      document.execCommand('copy'); $a.remove(); toast('Copied');
+    }
+  }
+  function humanSize(n) {
+    n = Number(n);
+    if (!n && n !== 0) { return '-'; }
+    if (n < 1024) { return n + ' B'; }
+    if (n < 1048576) { return (n / 1024).toFixed(1) + ' KB'; }
+    if (n < 1073741824) { return (n / 1048576).toFixed(1) + ' MB'; }
+    return (n / 1073741824).toFixed(2) + ' GB';
+  }
+  function channelOf(filename) {
+    var seg = (filename || '').split('/')[0];
+    if (seg === 'pool') { return 'stable'; }
+    if (seg.indexOf('pool-') === 0) { return seg.slice(5); }
+    return seg || 'unknown';
+  }
+  function url(path) { return CONFIG.repoBase + path; }
+  function logMsg(msg) { state.log.push(msg); }
+
+  function getText(path) {
+    return Promise.resolve($.ajax({ url: path, dataType: 'text', cache: false }));
+  }
+  function looksLikePackages(text) { return /(^|\n)Package: /.test(text); }
+
+  function gunzip(buf) {
+    var u = new Uint8Array(buf);
+    if (u[0] !== 0x1f || u[1] !== 0x8b) { return Promise.resolve(new TextDecoder().decode(u)); }
+    if (typeof DecompressionStream === 'undefined') { return Promise.reject(new Error('This browser cannot read .gz files')); }
+    var stream = new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).text();
+  }
+
+  /* ------------------------------------------------------------------ parser */
+  function parsePackages(text) {
+    var out = [];
+    text.replace(/\r/g, '').split(/\n{2,}/).forEach(function (block) {
+      if (!block.trim()) { return; }
+      var f = {}, order = [], last = null;
+      block.split('\n').forEach(function (line) {
+        if (/^[ \t]/.test(line)) {
+          if (last) { f[last] += '\n' + line.replace(/^[ \t]/, ''); }
+        } else {
+          var i = line.indexOf(':');
+          if (i > 0) { last = line.slice(0, i); f[last] = line.slice(i + 1).trim(); order.push(last); }
+        }
+      });
+      if (f.Package) { f._order = order; out.push(f); }
+    });
+    return out;
+  }
+
+  function addPackages(list, suite) {
+    list.forEach(function (f) {
+      var key = [f.Package, f.Version, f.Architecture, f.Filename].join('|');
+      var p = state.map[key];
+      if (!p) {
+        p = f;
+        p._channel = channelOf(f.Filename);
+        p._suites = [];
+        p._size = parseInt(f.Size, 10) || 0;
+        p._hay = [f.Package, f.Version, f.Maintainer, f.Filename, f.Description, f.Section].join('\n').toLowerCase();
+        state.map[key] = p;
+      }
+      if (suite && p._suites.indexOf(suite) < 0) { p._suites.push(suite); }
+    });
+  }
+
+  /* --------------------------------------------------------------- discovery */
+  function parseLinks(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html'), out = [];
+    $(doc).find('a').each(function () {
+      var h = $(this).attr('href') || '';
+      if (!h || h[0] === '?' || h[0] === '#' || h[0] === '/' || h.indexOf('://') > -1 || h.indexOf('..') === 0) { return; }
+      try { h = decodeURIComponent(h); } catch (e) { /* keep as is */ }
+      out.push(h);
+    });
+    return out;
+  }
+  function listDirs(path) {
+    return getText(path).then(function (html) {
+      return parseLinks(html).filter(function (h) { return /\/$/.test(h); }).map(function (h) { return h.slice(0, -1); });
+    }, function () { return null; });
+  }
+  function parseRelease(text) {
+    var r = { comps: [], archs: [] };
+    text.replace(/\r/g, '').split('\n').forEach(function (line) {
+      var m = /^(Components|Architectures):\s*(.*)$/.exec(line);
+      if (m) { r[m[1] === 'Components' ? 'comps' : 'archs'] = m[2].split(/\s+/).filter(Boolean); }
+    });
+    return r;
+  }
+
+  function discoverSuite(suite) {
+    var base = 'dists/' + suite + '/';
+    return getText(url(base + 'Release')).then(parseRelease, function () { return null; }).then(function (rel) {
+      if (rel && rel.comps.length && rel.archs.length) { return rel; }
+      /* no usable Release file: fall back to listing the folders */
+      return listDirs(url(base)).then(function (dirs) {
+        if (!dirs) { return null; }
+        var comps = dirs.filter(function (d) { return !/^(binary-|by-hash|i18n|source)/.test(d); });
+        return Promise.all(comps.map(function (c) { return listDirs(url(base + c + '/')); })).then(function (lists) {
+          var archs = [];
+          lists.forEach(function (l) {
+            (l || []).forEach(function (d) {
+              if (d.indexOf('binary-') === 0 && archs.indexOf(d.slice(7)) < 0) { archs.push(d.slice(7)); }
+            });
+          });
+          return comps.length && archs.length ? { comps: comps, archs: archs } : null;
+        });
+      });
+    }).then(function (rel) {
+      var found = [];
+      if (!rel) { return found; }
+      rel.comps.forEach(function (c) {
+        rel.archs.forEach(function (a) {
+          if (a !== 'source') {
+            found.push({ suite: suite, comp: c, arch: a, path: base + c + '/binary-' + a + '/Packages' });
+          }
+        });
+      });
+      return found;
+    });
+  }
+
+  function discover() {
+    return listDirs(url('dists/')).then(function (dirs) {
+      var suites = dirs && dirs.length ? dirs : (CONFIG.suites.length ? CONFIG.suites : CONFIG.guessSuites);
+      if (!dirs) { logMsg('dists/ cannot be listed here, so common suite names were tried instead. Set CONFIG.suites to your own.'); }
+      return Promise.all(suites.map(discoverSuite));
+    }).then(function (groups) {
+      var all = [].concat.apply([], groups);
+      CONFIG.extraIndexes.forEach(function (p) { all.push({ suite: '(extra)', comp: '', arch: '', path: p }); });
+      return all;
+    });
+  }
+
+  function loadIndex(ix) {
+    var p = url(ix.path);
+    return getText(p).then(function (t) {
+      if (!looksLikePackages(t) && t.trim()) { throw new Error('not a Packages file'); }
+      return t;
+    }).catch(function () {
+      return fetch(p + '.gz', { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) { throw new Error('HTTP ' + r.status); }
+        return r.arrayBuffer();
+      }).then(gunzip);
+    });
+  }
+
+  /* -------------------------------------------------------------------- scan */
+  function setProgress(done, total, text) {
+    $('#progress').css('width', (total ? Math.round(done * 100 / total) : 0) + '%');
+    $('#status').text(text);
+  }
+
+  function scan() {
+    if (state.scanning) { return; }
+    state.scanning = true; state.map = {}; state.log = []; state.open = null;
+    setProgress(0, 1, 'Looking for Packages indexes...');
+    $('#rescan').prop('disabled', true);
+
+    discover().then(function (indexes) {
+      if (!indexes.length) {
+        logMsg('No Packages index was found. Is this page in the repository root (next to dists/)?');
+        return 0;
+      }
+      var done = 0, ok = 0;
+      return Promise.all(indexes.map(function (ix) {
+        return loadIndex(ix).then(function (text) {
+          addPackages(parsePackages(text), ix.suite); ok++;
+        }, function (err) {
+          logMsg('Could not load ' + ix.path + ' (' + (err && err.message ? err.message : 'failed') + ')');
+        }).then(function () {
+          done++;
+          setProgress(done, indexes.length, 'Loaded ' + done + ' of ' + indexes.length + ' indexes...');
+        });
+      })).then(function () { return ok; });
+    }).then(function (ok) {
+      refreshList();
+      var n = state.list.length;
+      setProgress(1, 1, n ? n + ' packages from ' + ok + ' index' + (ok === 1 ? '' : 'es') : 'No packages found');
+    }).catch(function (e) {
+      logMsg('Scan stopped: ' + (e && e.message ? e.message : e));
+      setProgress(1, 1, 'Scan failed');
+    }).then(function () {
+      state.scanning = false;
+      $('#rescan').prop('disabled', false);
+      render();
+    });
+  }
+
+  function refreshList() {
+    state.list = Object.keys(state.map).map(function (k) { return state.map[k]; });
+  }
+
+  /* ---------------------------------------------------------------- filtering */
+  function passes(p, skipKey) {
+    var i, f;
+    if (state.q) {
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (i = 0; i < terms.length; i++) { if (p._hay.indexOf(terms[i]) < 0) { return false; } }
+    }
+    for (i = 0; i < FACETS.length; i++) {
+      f = FACETS[i];
+      if (f.key === skipKey || !state.filters[f.key]) { continue; }
+      if (f.get(p).indexOf(state.filters[f.key]) < 0) { return false; }
+    }
+    return true;
+  }
+
+  function versionCmp(a, b) {
+    var pa = String(a).split(/([0-9]+)/), pb = String(b).split(/([0-9]+)/), i, x, y;
+    for (i = 0; i < Math.max(pa.length, pb.length); i++) {
+      x = pa[i] || ''; y = pb[i] || '';
+      if (/^[0-9]+$/.test(x) && /^[0-9]+$/.test(y)) { if (+x !== +y) { return +x - +y; } }
+      else if (x !== y) { return x < y ? -1 : 1; }
+    }
+    return 0;
+  }
+  function sorted(list) {
+    var k = state.sortKey, d = state.dir;
+    return list.slice().sort(function (a, b) {
+      var r;
+      if (k === '_size') { r = a._size - b._size; }
+      else if (k === 'Version') { r = versionCmp(a.Version, b.Version); }
+      else { r = String(a[k] || '').localeCompare(String(b[k] || '')); }
+      if (r === 0) { r = a.Package.localeCompare(b.Package) || versionCmp(a.Version, b.Version); }
+      return r * d;
+    });
+  }
+
+  /* ---------------------------------------------------------------- rendering */
+  function renderFacets() {
+    var $a = $('#facets').empty();
+    FACETS.forEach(function (f) {
+      var counts = {};
+      state.list.forEach(function (p) {
+        if (!passes(p, f.key)) { return; }
+        f.get(p).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+      });
+      var names = Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x] || x.localeCompare(y); });
+      if (state.filters[f.key] && !counts[state.filters[f.key]]) { names.unshift(state.filters[f.key]); counts[state.filters[f.key]] = 0; }
+      var $box = $('<div class="facet">').append($('<h2>').text(f.label));
+      var $ul = $('<ul>');
+      names.forEach(function (n) {
+        var $b = $('<button type="button">').attr('aria-pressed', state.filters[f.key] === n ? 'true' : 'false')
+          .append($('<span>').text(n)).append($('<span class="n">').text(counts[n]))
+          .on('click', function () {
+            state.filters[f.key] = state.filters[f.key] === n ? '' : n;
+            state.page = 0; state.open = null; render();
+          });
+        $ul.append($('<li>').append($b));
+      });
+      if (!names.length) { $box.append($('<div class="empty">').text('Nothing here')); } else { $box.append($ul); }
+      $a.append($box);
+    });
+  }
+
+  function renderChips() {
+    var $c = $('#chips').empty();
+    FACETS.forEach(function (f) {
+      if (!state.filters[f.key]) { return; }
+      $c.append($('<button type="button" class="chip">').text(f.label + ': ' + state.filters[f.key]).on('click', function () {
+        state.filters[f.key] = ''; state.page = 0; render();
+      }));
+    });
+  }
+
+  function field(label, value) {
+    return [$('<dt>').text(label), $('<dd>').text(value)];
+  }
+
+  function detailRow(p) {
+    var desc = (p.Description || '').split('\n');
+    var shortD = desc.shift();
+    var longD = desc.map(function (l) { return l === '.' ? '' : l; }).join('\n');
+    var $d = $('<div class="detail">');
+    $d.append($('<h3>').text(p.Package + '  ' + p.Version));
+    $d.append($('<p class="short">').text(shortD || ''));
+    if (longD) { $d.append($('<pre class="long">').text(longD)); }
+
+    var $dl = $('<dl>');
+    var shown = { Package: 1, Size: 1, Description: 1, MD5sum: 1, SHA1: 1, SHA256: 1, SHA512: 1 };
+    var rows = [['Channel', p._channel], ['Suites', p._suites.join(', ') || '-'], ['Size', humanSize(p._size) + (p._size ? '  (' + p._size + ' bytes)' : '')]];
+    (p._order || []).forEach(function (k) {
+      if (!shown[k]) { rows.push([k, p[k]]); }
+    });
+    rows.forEach(function (r) { $dl.append(field(r[0], r[1])); });
+    ['MD5sum', 'SHA1', 'SHA256', 'SHA512'].forEach(function (k) {
+      if (!p[k]) { return; }
+      var $v = $('<dd class="hash">').append($('<code class="mono">').text(p[k]))
+        .append($('<button type="button" class="btn">').text('Copy').on('click', function (e) { e.stopPropagation(); copy(p[k]); }));
+      $dl.append($('<dt>').text(k)).append($v);
+    });
+    $d.append($dl);
+
+    var href = encodeURI(url(p.Filename || ''));
+    var installCmd = 'sudo apt install ' + p.Package + '=' + p.Version;
+    $d.append($('<div class="actions">')
+      .append($('<a class="btn primary" download>').attr('href', href).text('Download .deb'))
+      .append($('<button type="button" class="btn">').text('Copy install command').on('click', function () { copy(installCmd); }))
+      .append($('<button type="button" class="btn">').text('Copy file path').on('click', function () { copy(p.Filename || ''); })));
+    return $('<tr class="detail">').append($('<td colspan="7">').append($d));
+  }
+
+  function renderRows(items) {
+    var $tb = $('#rows').empty();
+    var start = state.page * CONFIG.pageSize;
+    items.slice(start, start + CONFIG.pageSize).forEach(function (p) {
+      var key = [p.Package, p.Version, p.Architecture, p.Filename].join('|');
+      var open = state.open === key;
+      var $tr = $('<tr class="pkg">').toggleClass('open', open);
+      var $btn = $('<button type="button">').text(p.Package).attr('aria-expanded', open ? 'true' : 'false');
+      $tr.append($('<td class="name">').append($btn))
+        .append($('<td>').append($('<code class="mono">').text(p.Version)))
+        .append($('<td>').text(p.Architecture || ''))
+        .append($('<td>').append($('<span class="tag">').addClass(p._channel).text(p._channel)))
+        .append($('<td>').text(p.Section || ''))
+        .append($('<td class="desc">').text((p.Description || '').split('\n')[0]))
+        .append($('<td class="num">').text(humanSize(p._size)));
+      $tr.on('click', function () { state.open = open ? null : key; renderRows(items); });
+      $tb.append($tr);
+      if (open) { $tb.append(detailRow(p)); }
+    });
+  }
+
+  function render() {
+    var items = sorted(state.list.filter(function (p) { return passes(p); }));
+    var pages = Math.max(1, Math.ceil(items.length / CONFIG.pageSize));
+    if (state.page >= pages) { state.page = pages - 1; }
+
+    renderFacets(); renderChips(); renderRows(items);
+
+    $('#count').text(items.length === state.list.length
+      ? state.list.length + ' packages'
+      : items.length + ' of ' + state.list.length + ' packages');
+    $('#pageInfo').text('Page ' + (state.page + 1) + ' of ' + pages);
+    $('#prev').prop('disabled', state.page === 0);
+    $('#next').prop('disabled', state.page >= pages - 1);
+    $('.pager').toggle(pages > 1);
+
+    $('#sortSel').val(['Package', 'Version', '_channel', 'Section', '_size'].indexOf(state.sortKey) > -1 ? state.sortKey : 'Package');
+    $('#dirBtn').text(state.dir === 1 ? 'Ascending' : 'Descending');
+    $('th button').attr('data-dir', '').filter('[data-sort="' + state.sortKey + '"]').attr('data-dir', state.dir);
+
+    var $e = $('#empty');
+    if (!items.length) {
+      $e.prop('hidden', false).text(state.list.length ? 'No package matches these filters. Clear a filter or change the search.'
+        : (state.scanning ? 'Scanning...' : 'No packages loaded yet. Put this page next to dists/ and pool/, or use Add index.'));
+    } else { $e.prop('hidden', true); }
+
+    var $lb = $('#logBox');
+    if (state.log.length) {
+      $lb.prop('hidden', false);
+      $('#logSummary').text(state.log.length + ' note' + (state.log.length === 1 ? '' : 's') + ' from the scan');
+      $('#log').empty().append(state.log.map(function (m) { return $('<li>').text(m); }));
+    } else { $lb.prop('hidden', true); }
+  }
+
+  /* ------------------------------------------------------------------ events */
+  $('#q').on('input', function () { state.q = $(this).val(); state.page = 0; state.open = null; render(); });
+  $('#sortSel').on('change', function () { state.sortKey = $(this).val(); render(); });
+  $('#dirBtn').on('click', function () { state.dir = -state.dir; render(); });
+  $('th button').on('click', function () {
+    var k = $(this).data('sort');
+    if (state.sortKey === k) { state.dir = -state.dir; } else { state.sortKey = k; state.dir = 1; }
+    render();
+  });
+  $('#prev').on('click', function () { state.page--; state.open = null; render(); window.scrollTo(0, 0); });
+  $('#next').on('click', function () { state.page++; state.open = null; render(); window.scrollTo(0, 0); });
+  $('#rescan').on('click', scan);
+
+  $('#addIndex').on('click', function () {
+    var p = window.prompt('Packages URL (relative to the repository root), or leave empty to choose a file from your computer:', '');
+    if (p === null) { return; }
+    p = $.trim(p);
+    if (!p) { $('#fileIndex').trigger('click'); return; }
+    var m = /dists\/([^\/]+)\//.exec(p);
+    loadIndex({ path: p.replace(/\.gz$/, '') }).then(function (t) {
+      addPackages(parsePackages(t), m ? m[1] : '(extra)'); refreshList(); render(); toast('Index added');
+    }, function () { toast('Could not load ' + p); });
+  });
+  $('#fileIndex').on('change', function () {
+    var f = this.files && this.files[0], self = this;
+    if (!f) { return; }
+    f.arrayBuffer().then(gunzip).then(function (t) {
+      addPackages(parsePackages(t), '(' + f.name + ')'); refreshList(); render(); toast('Index added');
+    }, function (e) { toast(e.message); });
+    self.value = '';
+  });
+
+  render();
+  scan();
+})(jQuery);
+</script>
+</body>
+</html>
