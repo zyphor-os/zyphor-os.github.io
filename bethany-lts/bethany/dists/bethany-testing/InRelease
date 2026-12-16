@@ -4,40 +4,40 @@ Hash: SHA512
 Architectures: amd64
 Codename: bethany-testing
 Components: main
-Date: Tue, 15 Dec 2026 03:52:31 +0000
+Date: Wed, 16 Dec 2026 01:27:33 +0000
 Description: Zyphor OS bethany-testing Repository
 Label: Zyphor OS
 Origin: Zyphor OS
 Suite: bethany-testing
 MD5Sum:
- e618ccd7bd4d1eb22411264539287fab              210 Release
- d41d8cd98f00b204e9800998ecf8427e                0 main/binary-amd64/Packages
- da9c0bf094402ab00d8a53d8cf1d878a               29 main/binary-amd64/Packages.gz
+ 72144ada5fe58fb4190ca68c7648b02c              210 Release
+ 2623a43fca04258296d68a3de85de83f              541 main/binary-amd64/Packages
+ 1a399c9597054eaaa6f30129096fcf53              412 main/binary-amd64/Packages.gz
 SHA1:
- 17f7bbd956efc306a9dd91e8d8f78ff115171682              210 Release
- da39a3ee5e6b4b0d3255bfef95601890afd80709                0 main/binary-amd64/Packages
- 070f662451cfbee79a4c669278a558bf902587a6               29 main/binary-amd64/Packages.gz
+ f4337fb51cec86675eeb28a47701e59d77709dc6              210 Release
+ 84ad04808592b6f49f9f8cecb28fa6f00a0bc6a4              541 main/binary-amd64/Packages
+ 03b0f4443656bce05da1466b5def0357a8e39bc3              412 main/binary-amd64/Packages.gz
 SHA256:
- 1b08364be3e70c09a9205b179ae9acf5d5e401c058edc9b0110cff2c1f965b65              210 Release
- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855                0 main/binary-amd64/Packages
- 3f1fa377130112ea978b39b790a44487e2c8b0755e7dba98456860ff585418ab               29 main/binary-amd64/Packages.gz
+ 2e725c5f32539afea7e73b2234efbcb523780171ec68f5816b55b00d53000400              210 Release
+ bf64e66cbd5389e775a6e19dadb73ac5be39cd8c021b1cf8880d020d19450ba2              541 main/binary-amd64/Packages
+ 276282237d5ff7f9ef244de0d8784e82ff8af6891562b9aa0aa84cf1012c94bc              412 main/binary-amd64/Packages.gz
 SHA512:
- fec9632c34d00897e7e827913a8fe5ca871d675a54d39a72f1da74afb7d74c559fbabab7d94496652548a758beb69ec31621440e67a26f7c128821d5588c1ce0              210 Release
- cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e                0 main/binary-amd64/Packages
- 42f9939531e27fe223b4c5fde753ca5db9619816cd71aeb4f952216bce07067ec45197630c19f9c91eb071fc5aefc60399685a629aadf84244ce3038a1744cad               29 main/binary-amd64/Packages.gz
+ 24c8154a6b94fcf16db8b2c3be15e6655166224b64219ec1959c4537b3ec25d1742aceb15dd09e6cf6382e2e74c54a6226e3857463f3859c4c8fceb5d7493af6              210 Release
+ 39eb431faac8b741cc48acbaa618403b8fa5c7b0af379bcc9dd1ed2b4e795f0df7fd29c320e5351143ddebb7978c695df6a8bf612eb84ff3784e24b6122a9de5              541 main/binary-amd64/Packages
+ 2d0c5962cd595fa03f5b5e0bbd4813defcb0bbb642289efcb19735df02f161c9a84f546deda2ff79c9ff192ed88417a67778b398fa5e8060012a670d0a081062              412 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEElNKaGEPAVty8W6s1DBZ784ju+AFAmsguX8ACgkQ1DBZ784j
-u+CWqBAAll7yo8AxJ+iObSBImapFOT3N+gLILjrUvE1L+S+FHYKhbfGvz5FpHpwy
-q1JjPiwgppuR+efj8lYnt+co3pKN5ZKYCN13yA72K44ZrJBW1K5IKfp18RdaNQ1Y
-i3YMk4js+CIAOv2Eq8Mw5gnBvhdyupGUjb7lU9CYiivS8PuOYEPOY3xHaWKsLMlJ
-i9BDZ78TY5WQjZtWXvxGEOJpehtxx9HW/I37WMfw0Spb8vKQcGhoEpH8U1p8rfLh
-JfuIZALCowSI6ygkQQOtxiFB0cCiVRO8EUREVGdi7vov3mt9rhVUG5RQ3nWTyiKM
-J3RpBq2Eg4xF6Lq2D0XdaToUL79FFlFoXr6UY1quYymJSQtLuDiJ9djCNNsXGs/D
-RMOJavC7gfe8p6Gsu10rUjycUGT8bfO5bTMe3PfnjhHj15acYYi4yj6/0B2o82UR
-aqsSTduD6UolqEtNLJRqK/YnBqrzZevzBhrU5tGNdmHtMnIwZcS6QVu5iz6FBCbG
-QcxMvlbL5DemIdSUISGX9muNz0iQxbDXltNrknImtIlrFStqtf31sfe2Znm/BqNZ
-l8wbSE8CTPahrOeovSR+HgUOUSM4Ua5rVCpDgMJZl6aAD6ar3gEzf9oT8FiCz3XC
-sKXT9LtcW1PtTG1xpjfP8XAxmHNHS4pS49512JexrzBUtZIhEqc=
-=0QBr
+iQIzBAEBCgAdFiEEElNKaGEPAVty8W6s1DBZ784ju+AFAmsh6QUACgkQ1DBZ784j
+u+DsZw//ev6F3Z9cUNYsi2CQutBErz/gRR3fP1+qvc7g5ulnnEvGbfrIo3gKsuoz
+S7m3YeGxe1rXTX3E965/P35m2AMVm7JkxCC6GAXELkTN4d4zEInw0S5mXYpoOrbs
+rSyfiQD6cJJLCfTu/WUrzDyt9bzPmErCAMKpSLkRnp32wz227Mu2uSXRF7dFqxf4
+fJFlpMXBWB7pey1jtlaMdv+v/7sIjyVPYZfYMwE43lfjSrskp8lVZ3LnEhm2djkn
+Cm/1Ff1naNQByAlDynDIQfy7sAOfWJaRjkIajV5Oey2cjIsE93PVbFjjn27mdPxN
+tH0vqCMYFDMWANugZANrkXpyO78tVJo5kTHFHnYWS4rE8+BV/pjRSAffoElWqqAB
+n2wNGSa6rnr0UrcTHU+gWxrKw8CrMTMrg5a6EEvtXeXlnm/vHBpKpXA6wQ9Ichqo
+GFDB1QcQY6Kfc4PBYdhWnUshJWUhrAzWpOj1KIV3550AJG/RHSIinjXsRuVXsqv/
+SNnXdJwjwWeEM6E60HwcPGbxObclq85BA+iuEjO/R8ebRtsutuVt4DswyBLQcw1r
+aiiwYi7oRfkj8Bhn+UZ7jmgeLoGWDxCrl1/l+v41pvXFVVsCrylMNZF9C3B7D2fg
+ERAH0hy3eN9od8wxRcXHx95uiLLf2LIzVt8xJaGQZbxTMaS4scg=
+=puUq
 -----END PGP SIGNATURE-----
