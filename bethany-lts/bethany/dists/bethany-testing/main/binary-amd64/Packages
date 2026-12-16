@@ -1,3 +1,17 @@
+Package: zyphor-desktop-environment
+Version: 6.3.0~zyphor3.test-7
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: zyphor-command-center
+Filename: pool-testing/main/zyphor-desktop-environment_6.3.0~zyphor3.test-7_all.deb
+Size: 42425408
+MD5sum: 881c572b9f09dd0005e1cf3a04f8d062
+SHA1: 604a3faf2a07acdeb92d903e28ec3c0f406dcffb
+SHA256: 87a9f7a34cc3e5184bf2e58bc38026c124d50c35e19c314d0fc82b715263472b
+Section: admin
+Priority: optional
+Description: Zyphor OS Desktop Environment Theme
+
 Package: zywelcome
 Version: 1.0.0~zyphor3.test-7
 Architecture: all
