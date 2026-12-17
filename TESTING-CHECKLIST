@@ -1,0 +1,56 @@
+Package Name: zyphor-desktop-environment v2
+
+A. Package integrity
+[ ] Confirm the .deb file builds successfully.
+[ ] Check package metadata, version, dependencies, and architecture.
+[ ] Check that package files are placed in the correct directories.
+[ ] Confirm there are no missing dependencies or conflicting packages.
+
+B. Fresh installation
+[ ] Install the package on a clean VM.
+[ ] Confirm installation completes without errors.
+[ ] Check that all expected files and executables exist.
+[ ] Check that required services, menus, shortcuts, or configuration are created.
+[ ] Run the package's primary function and verify it works.
+
+C. Upgrade testing
+[ ] Install the previous package version first.
+[ ] Upgrade to the new testing version.
+[ ] Confirm the upgrade completes successfully.
+[ ] Verify existing settings, data, and user files are preserved.
+[ ] Confirm old files are updated or removed as expected.
+[ ] Verify the new functionality works after upgrading.
+
+D. User environment testing
+[ ] Test with a newly created user account.
+[ ] Test with an existing account containing custom settings.
+[ ] Confirm existing user configurations are not overwritten unexpectedly.
+[ ] Confirm the application works for a non-root user when appropriate.
+[ ] Verify permissions and ownership of created files.
+
+E. Removal and recovery
+[ ] Test package removal using apt remove.
+[ ] Confirm user data and configuration are handled as intended.
+[ ] Test reinstalling the package.
+[ ] Test apt purge if the package supports clean removal.
+[ ] Confirm no broken dependencies or unwanted leftover services.
+
+F. System compatibility
+[ ] Check for conflicts with other Zyphor packages.
+[ ] Verify compatibility with the supported Debian release.
+[ ] Check behavior with the supported desktop environments if relevant.
+[ ] Confirm no unexpected changes to system settings.
+[ ] Check that system boot, login, and normal usage remain functional.
+
+G. Logs and errors
+[ ] Check installation and upgrade logs.
+[ ] Check for errors, warnings, and failed commands.
+[ ] Check systemd journal if the package uses services.
+[ ] Check that no unexpected background processes or services are introduced.
+[ ] Confirm the package does not cause crashes or regressions.
+
+test in chroot
+test in vm
+test in existing users
+test in new users
+test in real hardware
