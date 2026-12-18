@@ -24,15 +24,17 @@
 #   missing      listed by an index but the .deb file is gone
 #   not-indexed  .deb on disk, not listed by any index (only with -d)
 #
-# Usage: ./list-packages.sh [-c CHANNEL] [-d] [-o FORMAT] [-s] [DIR]
+# Usage: ./list-packages.sh [-c CHANNEL] [-d] [-o FORMAT] [-s] [-a FILE] [DIR]
 #   DIR   folder to scan (default: current folder)
 #   -c    only show this channel (stable, updates, security, testing, apps, ...)
 #   -d    also include .deb files that are on disk but not in any Packages index
 #   -o    output format: table (default), md, csv or tsv
 #   -s    summary only: print the package count per channel
 #         (a Markdown table with -o md)
+#   -a    also append the Markdown output to FILE (e.g. README.md); implies -o md.
+#         Printed on screen as well. FILE is created if it does not exist.
 #   -h    show this help
-# Nothing is ever edited or deleted.
+# Nothing in the repository is ever edited or deleted (only -a FILE is written to).
 # Exit status: 0 = ok, 2 = error.
 
 set -uo pipefail
@@ -41,12 +43,14 @@ want_channel=""
 include_disk=0
 format=table
 summary_only=0
-while getopts "c:do:sh" opt; do
+append_file=""
+while getopts "c:do:sa:h" opt; do
     case $opt in
         c) want_channel=$OPTARG ;;
         d) include_disk=1 ;;
         o) format=$OPTARG ;;
         s) summary_only=1 ;;
+        a) append_file=$OPTARG; format=md ;;
         h) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 0 ;;
         *) exit 2 ;;
     esac
@@ -265,7 +269,15 @@ cols=7
 
 case $format in
     md)
-        printf '%s\n' "${rows[@]}" | release_md
+        if [[ -n $append_file ]]; then
+            out=$(printf '%s\n' "${rows[@]}" | release_md)
+            { [[ -s $append_file ]] && echo; printf '%s\n' "$out"; } >> "$append_file" ||
+                { echo "Cannot write to: $append_file" >&2; exit 2; }
+            printf '%s\n' "$out"
+            echo "Appended to: $append_file" >&2
+        else
+            printf '%s\n' "${rows[@]}" | release_md
+        fi
         ;;
     tsv)
         printf '%s\n' "$header" "${rows[@]}"
