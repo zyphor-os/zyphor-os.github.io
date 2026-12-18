@@ -2,9 +2,14 @@
 
 This is the official APT repository for Zyphor OS packages.
 
-It hosts prebuilt `.deb`, app registry and packages used by the Zyphor ecosystem and allows users to install and update Zyphor tools directly through the APT package manager.
+It hosts prebuilt `.deb`, app registry and packages used by the Zyphor ecosystem and allows users to install and update Zyphor tools directly 
+through the APT package manager.
+
+---
+
+
 **Total packages:** 93  
-**Date and time generated:** December 18, 2026 at 01:00 PM PST
+**Date and time generated:** December 18, 2026 at 01:03 PM PST
 
 ## ada-lovelace
 
