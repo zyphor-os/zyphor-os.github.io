@@ -28,8 +28,9 @@
 #   DIR   folder to scan (default: current folder)
 #   -c    only show this channel (stable, updates, security, testing, apps, ...)
 #   -d    also include .deb files that are on disk but not in any Packages index
-#   -o    output format: table (default), csv or tsv
+#   -o    output format: table (default), md, csv or tsv
 #   -s    summary only: print the package count per channel
+#         (a Markdown table with -o md)
 #   -h    show this help
 # Nothing is ever edited or deleted.
 # Exit status: 0 = ok, 2 = error.
@@ -54,7 +55,8 @@ shift $((OPTIND - 1))
 top=${1:-.}
 
 [[ -d $top ]] || { echo "Not a folder: $top" >&2; exit 2; }
-case $format in table|csv|tsv) ;; *) echo "Unknown format: $format (use table, csv or tsv)" >&2; exit 2 ;; esac
+[[ $format == markdown ]] && format=md
+case $format in table|md|csv|tsv) ;; *) echo "Unknown format: $format (use table, md, csv or tsv)" >&2; exit 2 ;; esac
 if [[ $include_disk -eq 1 ]]; then
     command -v dpkg-deb >/dev/null || { echo "dpkg-deb is required for -d" >&2; exit 2; }
 fi
@@ -81,6 +83,92 @@ parse_packages() {
         /^$/ { if (p != "") print p "|" v "|" a "|" f; p = v = a = f = "" }
         END  { if (p != "") print p "|" v "|" a "|" f }
     ' "$1"
+}
+
+# Turn tab-separated lines (first one = header) into a Markdown table.
+# $1 = number of columns to print.
+md_table() {
+    awk -F'\t' -v cols="$1" '
+        {
+            line = "|"
+            for (i = 1; i <= cols; i++) { c = $i; gsub(/\|/, "\\\\|", c); line = line " " c " |" }
+            print line
+            if (NR == 1) {
+                sep = "|"
+                for (i = 1; i <= cols; i++) sep = sep " --- |"
+                print sep
+            }
+        }'
+}
+
+# Release titles: [suite name]="Title". Suites not listed here use their own name.
+# The "-apps" entries are the "... Apps" sections. EDIT to match your suite names.
+declare -A TITLES=(
+    [ada]="Ada Lovelace LTS Reforged"
+    [ada-apps]="Ada Lovelace LTS Reforged Apps"
+    [bethany]="Bethany LTS"
+    [bethany-apps]="Bethany LTS Apps"
+)
+
+# Read rows (TSV) and print one section per release, one table per channel.
+# Versions containing -r<number> are highlighted.
+release_md() {
+    local map="" k
+    for k in "${!TITLES[@]}"; do map+="$k=${TITLES[$k]};"; done
+    awk -F'\t' -v map="$map" -v today="$(TZ="${REPORT_TZ:-Asia/Manila}" date '+%B %d, %Y at %I:%M %p %Z')" '
+        BEGIN {
+            n = split(map, m, ";")
+            for (i = 1; i <= n; i++) if (split(m[i], kv, "=") == 2) title[kv[1]] = kv[2]
+        }
+        $6 != "ok" { skipped++; next }
+        {
+            ns = split($5, su, ",")
+            for (i = 1; i <= ns; i++) {
+                g = su[i]; ch = $4
+                sub(/-(stable|updates|security|testing)$/, "", g)
+                if (ch ~ /^apps/) {
+                    if (g !~ /-apps$/) g = g "-apps"
+                    sub(/^apps-?/, "", ch)
+                    if (ch == "") ch = "stable"
+                }
+                key = g SUBSEP ch
+                if ((key, $1, $2, $3) in seen) continue
+                seen[key, $1, $2, $3] = 1
+                total++
+                groups[g] = 1
+                c[1] = $1; c[2] = $2; c[3] = $3
+                if ($2 ~ /-r[0-9]+/) for (j = 1; j <= 3; j++) c[j] = "<mark>" c[j] "</mark>"
+                t = (g in title) ? title[g] : g
+                if ($2 ~ /-r[0-9]+/) t = "<mark>" t "</mark>"
+                body[key] = body[key] "| " t " | " c[1] " | " c[2] " | " c[3] " |\n"
+            }
+        }
+        END {
+            ng = 0
+            for (g in groups) {
+                for (i = ++ng; i > 1 && order[i-1] > g; i--) order[i] = order[i-1]
+                order[i] = g
+            }
+            split("stable updates security testing", chans, " ")
+            print "**Total packages:** " total + 0 "  "
+            print "**Date and time generated:** " today "\n"
+            for (x = 1; x <= ng; x++) {
+                g = order[x]
+                h = (g in title) ? title[g] : g
+                p = index(h, " LTS")
+                if (p) h = "\"" substr(h, 1, p - 1) "\"" substr(h, p)
+                print (x > 1 ? "\n" : "") "## " h
+                for (i = 1; i <= 4; i++) {
+                    ch = chans[i]
+                    print "\n### " toupper(substr(ch, 1, 1)) substr(ch, 2) "\n"
+                    if ((g, ch) in body)
+                        printf "| Codename | Package | Version | Arch |\n|---|---|---|---|\n%s", body[g, ch]
+                    else
+                        print "*No packages yet.*"
+                }
+            }
+            if (skipped) print "Skipped " skipped " missing/not-indexed package(s)." > "/dev/stderr"
+        }'
 }
 
 # Repository roots: the parent of every dists/, pool/ or pool-<channel>/ folder.
@@ -158,20 +246,27 @@ mapfile -t rows < <(printf '%s\n' "${rows[@]}" | sort -t "$TAB" -k4,4 -k1,1 -k2,
 
 # ---- summary ----------------------------------------------------------------
 if [[ $summary_only -eq 1 ]]; then
-    printf '%s\n' "${rows[@]}" | awk -F'\t' '
-        { n[$4]++ ; total++ }
-        END {
-            for (c in n) printf "%-14s %d\n", c, n[c] | "sort"
-            close("sort")
-            printf "%-14s %d\n", "TOTAL", total
-        }'
+    counts=$(printf '%s\n' "${rows[@]}" | cut -f4 | sort | uniq -c | awk '{ print $2 "\t" $1 }')
+    if [[ $format == md ]]; then
+        printf 'CHANNEL\tPACKAGES\n%s\nTOTAL\t%d\n' "$counts" "${#rows[@]}" | md_table 2
+    else
+        printf '%s\nTOTAL\t%d\n' "$counts" "${#rows[@]}" |
+            awk -F'\t' '{ printf "%-14s %d\n", $1, $2 }'
+    fi
     exit 0
 fi
 
 # ---- output -------------------------------------------------------------------
 header="PACKAGE${TAB}VERSION${TAB}ARCH${TAB}CHANNEL${TAB}SUITES${TAB}STATUS${TAB}REPO"
 
+# Drop the REPO column when there is only one repository root (table and md).
+cols=7
+[[ ${#repos[@]} -le 1 ]] && cols=6
+
 case $format in
+    md)
+        printf '%s\n' "${rows[@]}" | release_md
+        ;;
     tsv)
         printf '%s\n' "$header" "${rows[@]}"
         ;;
@@ -183,9 +278,6 @@ case $format in
             }'
         ;;
     table)
-        # Drop the REPO column when there is only one repository root.
-        cols=7
-        [[ ${#repos[@]} -le 1 ]] && cols=6
         { printf '%s\n' "$header"; printf '%s\n' "${rows[@]}"; } |
             awk -F'\t' -v cols="$cols" '
                 { for (i = 1; i <= cols; i++) { cell[NR, i] = $i; if (length($i) > w[i]) w[i] = length($i) } n = NR }
