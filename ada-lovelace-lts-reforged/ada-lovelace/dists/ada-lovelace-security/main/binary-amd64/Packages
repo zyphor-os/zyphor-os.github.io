@@ -18,3 +18,19 @@ Description: Debian package handler for Zyphor OS
  then the package is installed with apt (so dependencies are resolved
  automatically) after a graphical administrator authentication prompt.
 
+Package: zyphor-plymouth
+Version: 2.1.1+zyphor2.zsc1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: plymouth, plymouth-themes
+Filename: pool-security/main/zyphor-plymouth_2.1.1+zyphor2.zsc1_all.deb
+Size: 110064
+MD5sum: 53a1bded26dedfa268ac952a6c3212f4
+SHA1: 9a832650aca131820667fdc90e4adf951509af2c
+SHA256: b2bb4078d105bbeaf7e365a6555ea74a4ebfccb51659b68620069cf61fd9e4a6
+Priority: optional
+Description: Zyphor OS Plymouth boot theme
+ Zyphor OS Plymouth boot theme and artwork.
+ Provides the default Zyphor OS boot splash theme
+ and related Plymouth assets.
+
