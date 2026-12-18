@@ -1,5 +1,5 @@
-**Total packages:** 87  
-**Date and time generated:** December 18, 2026 at 10:18 AM PST
+**Total packages:** 93  
+**Date and time generated:** December 18, 2026 at 10:58 AM PST
 
 ## ada-lovelace
 
@@ -54,6 +54,7 @@
 |---|---|---|---|
 | ada-lovelace | zyphor-debian-handler | 1.1.1~zyphor2.test-1 | all |
 | ada-lovelace | zyphor-desktop-environment | 1.2.0~zyphor2.test-4 | all |
+| ada-lovelace | zyphor-plymouth | 2.1.1~zyphor2.test-1 | all |
 | ada-lovelace | zyphor-sidepane-xfce | 1.0.0~zyphor2.test-2 | all |
 | ada-lovelace | zywelcome | 1.0.0~zyphor2.test-1 | all |
 
@@ -83,7 +84,10 @@
 
 ### Testing
 
-*No packages yet.*
+| Codename | Package | Version | Arch |
+|---|---|---|---|
+| ada-lovelace-apps | zyphor-command-center | 8.5.1~zyphor2.test-1 | all |
+| ada-lovelace-apps | zyphor-smart-downloads | 1.1.1~zyphor2-test-1 | all |
 
 ## "Bethany" LTS
 
@@ -120,6 +124,7 @@
 |---|---|---|---|
 | Bethany LTS | zyphor-debian-handler | 1.1.1~zyphor3.test-1 | all |
 | Bethany LTS | zyphor-desktop-environment | 6.3.0~zyphor3.test-8 | all |
+| Bethany LTS | zyphor-plymouth | 2.1.1~zyphor3.test-1 | all |
 | Bethany LTS | zyphor-sidepane-xfce | 1.0.0~zyphor3.test-1 | all |
 | Bethany LTS | zywelcome | 1.0.0~zyphor3.test-7 | all |
 
@@ -149,7 +154,10 @@
 
 ### Testing
 
-*No packages yet.*
+| Codename | Package | Version | Arch |
+|---|---|---|---|
+| Bethany LTS Apps | zyphor-command-center | 1.6.1~zyphor3.test-1 | all |
+| Bethany LTS Apps | zyphor-smart-downloads | 1.1.1~zyphor3-test-1 | all |
 
 ## stable
 
