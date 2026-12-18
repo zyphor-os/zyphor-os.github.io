@@ -1,0 +1,1 @@
+sudo find / \( -path /home -o -path /opt -o -path /proc -o -path /sys -o -path /run \) -prune -o -user markjason -group markjason -ls 2>/dev/null
