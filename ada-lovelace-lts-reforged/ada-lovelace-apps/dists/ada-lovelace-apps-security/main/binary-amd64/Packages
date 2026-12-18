@@ -12,3 +12,26 @@ Section: utils
 Priority: optional
 Description: Zyphor command center GUI control panel for Zyphor OS tools
 
+Package: zyphor-smart-downloads
+Version: 1.1.1+zyphor2.zsc1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Installed-Size: 68
+Depends: bash (>= 4.0), cron | cron-daemon, coreutils, util-linux, findutils, file, unzip
+Suggests: ffmpeg
+Filename: pool-security/main/zyphor-smart-downloads_1.1.1+zyphor2.zsc1_all.deb
+Size: 7860
+MD5sum: d24d43a181327bbf57bbd3df9bdce847
+SHA1: a4e7b5d67b5cb204094355a857c4df55656bba8f
+SHA256: 6a59da8dfe439260828f8daecf96bef5321073961a7726e2b9b58bac468ae241
+Section: utils
+Priority: optional
+Description: Automatically organize the Downloads folder of every user
+ Runs from cron (every minute, installed by postinst) and sorts finished
+ downloads into each user's Pictures, Music, Videos, Documents and
+ Documents/PDFs folders. Files that are still being written, held open by a
+ program, or that look damaged/truncated are never moved into the final
+ folders. Moved files are renamed <date-with-seconds>-<filename>. The scan
+ interval (seconds or minutes) is configurable in
+ /etc/zyphor-smart-downloads/zyphor-smart-downloads.conf.
+
