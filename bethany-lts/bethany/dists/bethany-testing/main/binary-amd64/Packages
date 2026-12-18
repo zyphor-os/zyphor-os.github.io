@@ -33,6 +33,22 @@ Section: admin
 Priority: optional
 Description: Zyphor OS Desktop Environment Theme in XFCE
 
+Package: zyphor-plymouth
+Version: 2.1.1~zyphor3.test-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: plymouth, plymouth-themes
+Filename: pool-testing/main/zyphor-plymouth_2.1.1~zyphor3.test-1_all.deb
+Size: 110248
+MD5sum: d5e8068ad8b73910eef2b3f3118337f5
+SHA1: cb11204dde0d46f4e1133056145668d4c9eedbdb
+SHA256: 4349718c028c16c44849c252da35b40ca4c06fd91d09fdc093c18d3d414d2238
+Priority: optional
+Description: Zyphor OS Plymouth boot theme
+ Zyphor OS Plymouth boot theme and artwork.
+ Provides the default Zyphor OS boot splash theme
+ and related Plymouth assets.
+
 Package: zyphor-sidepane-xfce
 Version: 1.0.0~zyphor3.test-1
 Architecture: all
