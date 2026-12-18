@@ -1,16 +1,35 @@
 Package: zyphor-desktop-environment
-Version: 1.2.0~zyphor2.test-2
+Version: 1.2.0~zyphor2.test-3
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: zyphor-command-center
-Filename: pool-testing/main/zyphor-desktop-environment_1.2.0~zyphor2.test-2_all.deb
-Size: 28752328
-MD5sum: 15bc3081ab973ef80fa82389f8a0a305
-SHA1: 2c4b9e7e55cb1cadff3988e4d547230305021ef7
-SHA256: 9a7fff4091dcc0a7abefb753de6f461c66c9048b99d9ab7b704162cb2c1c22bd
+Suggests: zyphor-sidepane-xfce
+Filename: pool-testing/main/zyphor-desktop-environment_1.2.0~zyphor2.test-3_all.deb
+Size: 28751368
+MD5sum: b54ed40384ecb4d653a66f5077a6d55e
+SHA1: cb136277f9175f8c5b9fc7373bc043a22d448b44
+SHA256: bc08cdaa4d57c8f811f6bf3a20ab4e0d2ebc0374881c7b8c077c1946291348e6
 Section: admin
 Priority: optional
 Description: Zyphor OS Desktop Environment Theme
+
+Package: zyphor-sidepane-xfce
+Version: 1.0.0~zyphor3.test-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: thunar
+Breaks: zyphor-desktop-environment (<< 6.3.0~zyphor3.test-8~)
+Replaces: zyphor-desktop-environment (<< 6.3.0~zyphor3.test-8~)
+Filename: pool-testing/main/zyphor-sidepane-xfce_1.0.0~zyphor3.test-1_all.deb
+Size: 2096
+MD5sum: b871ab8e36b529696ec24d2f18cbd53f
+SHA1: 5861158f7a927e459621dd97aa72e265fefe6573
+SHA256: 95e30bce5e621127b13f22deab66eda524ac444facd25233f85bc61bb1e6b426
+Section: xfce
+Priority: optional
+Description: Zyphor OS Thunar side pane bookmarks for XFCE
+ Configures the default Thunar side pane bookmarks for new and
+ existing users.
 
 Package: zywelcome
 Version: 1.0.0~zyphor2.test-1
