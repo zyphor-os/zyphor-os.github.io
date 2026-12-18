@@ -1,0 +1,20 @@
+Package: zyphor-debian-handler
+Version: 1.1.1+zyphor2.zsc1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, apt, dpkg, pkexec | policykit-1, zenity, libnotify-bin, xdg-utils
+Filename: pool-security/main/zyphor-debian-handler_1.1.1+zyphor2.zsc1_all.deb
+Size: 3836
+MD5sum: abf8729da0d718c16bb77c7702ee00bd
+SHA1: 649c5d83d94747afd2cf255032002b65a3e99945
+SHA256: d8f287b95d8c257da34f237cf77a4d10136882e13ece3d4edaec2f80414a351a
+Section: utils
+Priority: optional
+Description: Debian package handler for Zyphor OS
+ Installs Debian packages (.deb) by double-clicking them in the file
+ manager.
+ .
+ A confirmation dialog shows the package name, version and description,
+ then the package is installed with apt (so dependencies are resolved
+ automatically) after a graphical administrator authentication prompt.
+
