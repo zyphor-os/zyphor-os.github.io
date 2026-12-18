@@ -1,24 +1,24 @@
 Architectures: amd64
 Codename: ada-lovelace-apps-security
 Components: main
-Date: Tue, 15 Dec 2026 03:51:53 +0000
+Date: Fri, 18 Dec 2026 05:44:34 +0000
 Description: Zyphor OS ada-lovelace-apps-security Repository
 Label: Zyphor OS
 Origin: Zyphor OS
 Suite: ada-lovelace-apps-security
 MD5Sum:
- eefe9e46bea869bf67f85005ad5b4902              243 Release
- d41d8cd98f00b204e9800998ecf8427e                0 main/binary-amd64/Packages
- 8d2fe0de989fcdc4f3a8e3dc190d7c08               29 main/binary-amd64/Packages.gz
+ f482691721786c57d11357eaebbaede7              243 Release
+ 60e96f085e7eb6ef126c584590fdff63              604 main/binary-amd64/Packages
+ 016625c1fde427f6445e1096b0086e6b              418 main/binary-amd64/Packages.gz
 SHA1:
- 0fb56463f00305b9cfdc449fc7f2622cd6eca2e6              243 Release
- da39a3ee5e6b4b0d3255bfef95601890afd80709                0 main/binary-amd64/Packages
- 2831210ceb570b9c907ec0939535bcbb74a2c171               29 main/binary-amd64/Packages.gz
+ ee31a55d1bc2552269c2f9509787383a45421973              243 Release
+ 87ee72975984ae02f5864dd344f56db3be29b9a4              604 main/binary-amd64/Packages
+ 129993e3d2b5268931deb841c47316e8235b0184              418 main/binary-amd64/Packages.gz
 SHA256:
- 75b83fc50aa1fa3fadc09d075b6d17bbdc333c0fc0397e4b2f98b3ef9a4e36f6              243 Release
- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855                0 main/binary-amd64/Packages
- a9f2db3259ad9f3eae16d411ed49974c831ef79fb9d32b276135fd16d44d56cc               29 main/binary-amd64/Packages.gz
+ ad600215522c4b2b32513356c1fa43bc88d3f92d11356aa306095d35edb4aedc              243 Release
+ 38d790a2148a6b90e14c50ec93ae18c97ceebfa5809d8945e757ff4b2ac5a6a7              604 main/binary-amd64/Packages
+ aa0828411f3047be819655d6fabac34b0e455e6b15615e4f0b9edb4d1d5eff7c              418 main/binary-amd64/Packages.gz
 SHA512:
- d5d3f3e0653467da9f6524d7f60aab45a1074caf21bc70a3c87fc4bc5a8e67c2c5c9991d67c630fa4e515a2a19136069aead96b971fb08eb14fb59fab87f1c38              243 Release
- cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e                0 main/binary-amd64/Packages
- c016b5efcef1b2cb6c78cce8c1d5a7e34e048c79080e49d17824f59990eda76e09d7bceb3d3569967ab0481877b62833937dca5b94695df0cc84f44bd55ffa19               29 main/binary-amd64/Packages.gz
+ 4a907febfa9e76870cd521297a8a3c8ee86082694ef8b9ff70c26ee88ad908c261cce892d3d64ce41ede23f98efffa9c521da5a154b041a7eab4c0f2e7f2219a              243 Release
+ d85e49a7bbfaf06e882a3bc7e2af8c58e43a259464fd194c2b81781563d0d1c2c430d0fb3528240d1a05964b65c9e91d0a3bbe96b0f400a7e9b9e296155f06f8              604 main/binary-amd64/Packages
+ ee7ced2721153497b2392fb1b0dc0e8fb06a10d85d20a29cbec1449d9d1757d09f6a8aea8b57548eead23c5fe36c81e8fe28bb23b5809dff7a371402967d9b7c              418 main/binary-amd64/Packages.gz
