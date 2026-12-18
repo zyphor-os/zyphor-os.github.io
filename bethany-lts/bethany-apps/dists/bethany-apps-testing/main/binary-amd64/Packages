@@ -1,17 +1,3 @@
-Package: zyphor-command-center
-Version: 1.6.1~zyphor3.test-1
-Architecture: all
-Maintainer: Zyphor OS Team
-Depends: python3,python3-pyqt6,curl,jq,python3-pyqt6.qtwebengine,zyphor-whats-new,zyphor-command-center-web,zyphor-cli,pkexec | policykit-1
-Filename: pool-testing/main/zyphor-command-center_1.6.1~zyphor3.test-1_all.deb
-Size: 127056
-MD5sum: 1ae3d4f18fe59ca16ed80a1aa8f5722e
-SHA1: 97e2ff18847c4f2beae1b21a70240fa062c49e46
-SHA256: 7e66c8846519074781f7e67b19c6493d94366bf47be9c2fa6225c686a3f54387
-Section: utils
-Priority: optional
-Description: Zyphor command center GUI control panel for Zyphor OS tools
-
 Package: zyphor-smart-downloads
 Version: 1.1.1~zyphor3-test-1
 Architecture: all
