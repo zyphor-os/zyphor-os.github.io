@@ -7,7 +7,7 @@ through the APT package manager.
 
 ---
 **Total packages:** 93  
-**Date and time generated:** December 21, 2026 at 08:24 AM PST
+**Date and time generated:** December 21, 2026 at 08:36 AM PST
 
 ## ada-lovelace
 
@@ -65,7 +65,7 @@ through the APT package manager.
 |---|---|---|---|
 | ada-lovelace | zyphor-desktop-environment | 1.2.0~zyphor2.test-4 | all |
 | ada-lovelace | zyphor-sidepane-xfce | 1.0.0~zyphor2.test-2 | all |
-| ada-lovelace | zywelcome | 1.0.0~zyphor2.test-1 | all |
+| ada-lovelace | zywelcome | 1.0.0~zyphor2.test-2 | all |
 
 ## ada-lovelace-apps
 
@@ -136,7 +136,7 @@ through the APT package manager.
 |---|---|---|---|
 | Bethany LTS | zyphor-desktop-environment | 6.3.0~zyphor3.test-8 | all |
 | Bethany LTS | zyphor-sidepane-xfce | 1.0.0~zyphor3.test-1 | all |
-| Bethany LTS | zywelcome | 1.0.0~zyphor3.test-7 | all |
+| Bethany LTS | zywelcome | 1.0.0~zyphor3.test-8 | all |
 
 ## "Bethany" LTS Apps
 
