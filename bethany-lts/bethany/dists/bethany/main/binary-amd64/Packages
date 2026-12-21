@@ -183,6 +183,24 @@ Priority: optional
 Description: Zyphor OS repository configuration
  Installs and manages the Zyphor OS APT repository configuration.
 
+Package: zyphor-sidepane-xfce
+Version: 1.0.0
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: thunar
+Breaks: zyphor-desktop-environment (<< 6.3.0~zyphor3.test-8~)
+Replaces: zyphor-desktop-environment (<< 6.3.0~zyphor3.test-8~)
+Filename: pool/main/z/zyphor-sidepane-xfce_1.0.0_all.deb
+Size: 2100
+MD5sum: 0ea3c08cf916c24e506603cc4004192b
+SHA1: bbe796ba0bdb4224a8f86180519be72ff416634e
+SHA256: 3fbc1e3cbe4bc4c2fe488ab6736b7de563632be1adbae20e3637ea895998a6f6
+Section: xfce
+Priority: optional
+Description: Zyphor OS Thunar side pane bookmarks for XFCE
+ Configures the default Thunar side pane bookmarks for new and
+ existing users.
+
 Package: zyphor-windows-handler
 Version: 1.1.0
 Architecture: all
@@ -201,4 +219,19 @@ Description: Windows file handler for Zyphor OS
  .
  Executables and installers are launched with Wine. ISO images are
  mounted read-only through udisks2 and opened in the file manager.
+
+Package: zywelcome
+Version: 1.0.0
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0
+Filename: pool/main/z/zywelcome_1.0.0_all.deb
+Size: 66508
+MD5sum: fa2b825dfe8452a7216126c74fca6e91
+SHA1: a5e17a3e9bddc9b1b5135f7e53287afe5ed391a5
+SHA256: 56d21992be59d292c6c56009ed0757f596143e527f637ec78b0d539e30dcfbab
+Section: utils
+Priority: optional
+Description: Zyphor OS welcome slides
+ Shows a short slideshow popup after the first login.
 
