@@ -1,5 +1,5 @@
-**Total packages:** 93  
-**Date and time generated:** December 21, 2026 at 08:36 AM PST
+**Total packages:** 99  
+**Date and time generated:** December 21, 2026 at 10:33 AM PST
 
 ## ada-lovelace
 
@@ -29,6 +29,7 @@
 | ada-lovelace | zyphor-plymouth | 2.1.0 | all |
 | ada-lovelace | zyphor-repo-config | 6.3.0 | all |
 | <mark>ada-lovelace</mark> | <mark>zyphor-repo-config</mark> | <mark>7.0.0-r9-stable-release</mark> | <mark>all</mark> |
+| ada-lovelace | zyphor-sidepane-xfce | 1.0.0 | all |
 | <mark>ada-lovelace</mark> | <mark>zyphor-updates</mark> | <mark>9.0.0-r9-stable-release</mark> | <mark>all</mark> |
 | ada-lovelace | zyphor-wallpapers-default-2026-2027 | 1.0.1 | all |
 | ada-lovelace | zyphor-wallpapers-nature | 1.1.0 | all |
@@ -37,12 +38,15 @@
 | ada-lovelace | zyphor-windows-handler | 1.1.0 | all |
 | <mark>ada-lovelace</mark> | <mark>zysh</mark> | <mark>12.0.0-r14-stable-release</mark> | <mark>all</mark> |
 | ada-lovelace | zyshell | 2.0.0 | all |
+| ada-lovelace | zywelcome | 1.0.0 | all |
 | ada-lovelace | zywin | 1.1.3-stable-release | all |
 | <mark>ada-lovelace</mark> | <mark>zywin-ui</mark> | <mark>1.1.2-r5-stable-release</mark> | <mark>all</mark> |
 
 ### Updates
 
-*No packages yet.*
+| Codename | Package | Version | Arch |
+|---|---|---|---|
+| ada-lovelace | zyphor-desktop-environment | 1.2.0+zyphor2.zup4 | all |
 
 ### Security
 
@@ -71,7 +75,7 @@
 | ada-lovelace-apps | zyphor-command-center | 8.5.0 | all |
 | ada-lovelace-apps | zyphor-command-center-web | 1.2.0 | all |
 | ada-lovelace-apps | zyphor-smart-downloads | 1.1.0 | all |
-| ada-lovelace-apps | zyphor-whats-new | 74.2.0 | amd64 |
+| ada-lovelace-apps | zyphor-whats-new | 75.0.0 | amd64 |
 | ada-lovelace-apps | zywin | 1.1.0 | all |
 | ada-lovelace-apps | zywin-ui | 1.1.0 | all |
 
@@ -109,11 +113,15 @@
 | Bethany LTS | zyphor-plymouth | 2.1.0 | all |
 | <mark>Bethany LTS</mark> | <mark>zyphor-repo-config</mark> | <mark>5.0.0-r4-alpha</mark> | <mark>all</mark> |
 | Bethany LTS | zyphor-repo-config | 6.3.0 | all |
+| Bethany LTS | zyphor-sidepane-xfce | 1.0.0 | all |
 | Bethany LTS | zyphor-windows-handler | 1.1.0 | all |
+| Bethany LTS | zywelcome | 1.0.0 | all |
 
 ### Updates
 
-*No packages yet.*
+| Codename | Package | Version | Arch |
+|---|---|---|---|
+| Bethany LTS | zyphor-desktop-environment | 6.3.0+zyphor3.zup8 | all |
 
 ### Security
 
@@ -142,7 +150,7 @@
 | Bethany LTS Apps | zyphor-command-center | 1.6.0 | all |
 | Bethany LTS Apps | zyphor-command-center-web | 1.1.0 | all |
 | Bethany LTS Apps | zyphor-smart-downloads | 1.1.0 | all |
-| Bethany LTS Apps | zyphor-whats-new | 19.2.0 | amd64 |
+| Bethany LTS Apps | zyphor-whats-new | 20.0.0 | amd64 |
 | Bethany LTS Apps | zywin | 1.1.0 | all |
 | Bethany LTS Apps | zywin-ui | 1.1.0 | all |
 
