@@ -1,0 +1,15 @@
+Package: zyphor-desktop-environment
+Version: 6.3.0~zyphor3.zup8
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: zyphor-command-center
+Suggests: zyphor-sidepane-xfce
+Filename: pool-updates/main/zyphor-desktop-environment_6.3.0~zyphor3.zup8_all.deb
+Size: 42424184
+MD5sum: eb3bf271fb29de90b80d003bd0146709
+SHA1: 493b79f31dd8f7ed939a7c9562e68415156b1cd0
+SHA256: b7358074738ccae65e45c4d883cb7fe17493ebcd0646064611d748cf107836dd
+Section: admin
+Priority: optional
+Description: Zyphor OS Desktop Environment Theme in XFCE
+
