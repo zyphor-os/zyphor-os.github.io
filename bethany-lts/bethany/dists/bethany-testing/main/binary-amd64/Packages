@@ -32,15 +32,15 @@ Description: Zyphor OS Thunar side pane bookmarks for XFCE
  existing users.
 
 Package: zywelcome
-Version: 1.0.0~zyphor3.test-7
+Version: 1.0.0~zyphor3.test-8
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0
-Filename: pool-testing/main/zywelcome_1.0.0~zyphor3.test-7_all.deb
-Size: 66384
-MD5sum: 66b4f829eecff1a08340ede4433b00e2
-SHA1: c02dbaeb9dbd8c64cb266c9c6a32b0336ddfc1fe
-SHA256: 59d6905801bea463aae8280b36cfd6839e79762aa21a9c3f4b457b9c1250fa13
+Filename: pool-testing/main/zywelcome_1.0.0~zyphor3.test-8_all.deb
+Size: 66516
+MD5sum: 88d150caff32296faa176ae4d7a4fe88
+SHA1: e447709e41057604c5d7af82e80c9ca661449ac1
+SHA256: 332de411b719cfd1ae32a6cc6c35bdefd8b0693deb58c8f1a246729479c79dbb
 Section: utils
 Priority: optional
 Description: Zyphor OS welcome slides
