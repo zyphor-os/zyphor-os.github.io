@@ -1,24 +1,24 @@
 Architectures: amd64
 Codename: bethany-testing
 Components: main
-Date: Fri, 18 Dec 2026 06:01:37 +0000
+Date: Mon, 21 Dec 2026 00:33:18 +0000
 Description: Zyphor OS bethany-testing Repository
 Label: Zyphor OS
 Origin: Zyphor OS
 Suite: bethany-testing
 MD5Sum:
- 14ec3de91f747e673498a43351735782              210 Release
- ac53aaaa61794e0c03a41ca5042a2932             1806 main/binary-amd64/Packages
- 10e9c712220162652d80a72b1f30045f              821 main/binary-amd64/Packages.gz
+ fcbedfbc9d2aed18ce176c9255653b66              210 Release
+ c18016786119dfef73c0c8fd260470a4             1806 main/binary-amd64/Packages
+ d256817ac7f4fe1844e5b3d71e9ac665              820 main/binary-amd64/Packages.gz
 SHA1:
- bb0114fd6fbe7bdc9fa1929471a4408b247ef241              210 Release
- de6091d166b8b52cb201a6448de8aa45f8139a22             1806 main/binary-amd64/Packages
- ec555d7052fb0c5752cc9e597d8e73fbdfedba14              821 main/binary-amd64/Packages.gz
+ 86ff54fda29e52d226984e449730c63664e89237              210 Release
+ 251420256d8b116693791b6eeab5f032fab9bd8d             1806 main/binary-amd64/Packages
+ f7d69d33473f6f0bfd4b774bab48123b8dcfda6a              820 main/binary-amd64/Packages.gz
 SHA256:
- 71f6564f3c75f100e5950c4c8f3e3aa9ac139f1569f9f988013c955bcfc75a7c              210 Release
- 7e92b61f3f766053f42ffdf017c4794e5d25c300cc793e92167929f32ec83e4f             1806 main/binary-amd64/Packages
- 7da4707572e627b8fda65d77e33ccc695d644fc1108751053a7fb84d9be57300              821 main/binary-amd64/Packages.gz
+ 43782895eaa48e212a819cfc75d2a42c8f2e11a1aeb89f1cce6d9cf5f77ce9cd              210 Release
+ 5bd0c950501a86d3eaec3016493450b5b16926af04dc8555275cf06cbe5bff65             1806 main/binary-amd64/Packages
+ 4d05c49ca027e67597b471ea00e799acfff94be6e683c23f9a2a261afe81592f              820 main/binary-amd64/Packages.gz
 SHA512:
- 0371b8303218e9c96ea27bd1db568a080da5e90fe45ed7d029a23bebd80907ddbcee61096995caf6ec8a6aaecd5b5ff98b95901bb7f2dd489f0d787c29308548              210 Release
- 5efba720acdad5cf0c00a615d00a5087064407a3023eb8cdc8d0d8d47225a09a72b8c986dc21a871ce85e856479309b9ff272e19cfe9fef6f6dd25ea6d1a7715             1806 main/binary-amd64/Packages
- 9728056d732c3090d952c9a4ae061eba068a994b9b73fb9e9086928245398516acf71cadd126e01f3e51e5df7c644a4b804a56a5d20125366e9da85073dd2af6              821 main/binary-amd64/Packages.gz
+ 0095c2356ddffe648f5b6193c0e4e9cdd58b31cdb76e7daeaff3a26600b331c630875238e9e6751a825d5126d16e7b1114c9d4f2331ca1782875801b313f3cf5              210 Release
+ f1dba87bc9ef008bd68c8744f4a1b3ba0f8b2eda9c19ff101ebf0dc0228bb96a4d5d3974c7a5e502d3576007572bd830a0467277b8d5dcf09d4c42e179d4ae07             1806 main/binary-amd64/Packages
+ 0445b6bb555ceb04a6bf39894ce127160aa32f16dbd158ee905bb57eb61e9fd9b58fe978171dbd8c47a1a018dca85e1065febeef7a93235936c433f38c146b4b              820 main/binary-amd64/Packages.gz
