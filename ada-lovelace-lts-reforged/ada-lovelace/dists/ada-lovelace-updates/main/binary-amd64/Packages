@@ -1,0 +1,15 @@
+Package: zyphor-desktop-environment
+Version: 1.2.0+zyphor2.zup4
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: zyphor-command-center
+Suggests: zyphor-sidepane-xfce
+Filename: pool-updates/main/zyphor-desktop-environment_1.2.0+zyphor2.zup4_all.deb
+Size: 28751368
+MD5sum: d2ffc5c6d43aa37796499a1fd50da096
+SHA1: 3afb37cda37e70df212907bd40069c2f416233b3
+SHA256: 7df7b7cae32e11b5abc678992246768671cf5791b51acb2f4eb2e0ef2f913f15
+Section: admin
+Priority: optional
+Description: Zyphor OS Desktop Environment Theme
+
