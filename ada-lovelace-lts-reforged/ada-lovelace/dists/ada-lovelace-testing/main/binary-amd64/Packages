@@ -1,0 +1,15 @@
+Package: zywelcome
+Version: 1.0.1~zyphor2.test-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0
+Filename: pool-testing/main/zywelcome_1.0.1~zyphor2.test-1_all.deb
+Size: 66492
+MD5sum: 17096b714afc80a8199330a9728fcab7
+SHA1: 1173fb54f43adf7590e3aafe7f27b7ebd442491a
+SHA256: 16cbe847003e57ffb89dc5dc626c965c2478fa9388f6d82423770462694ecf9d
+Section: utils
+Priority: optional
+Description: Zyphor OS welcome slides
+ Shows a short slideshow popup after the first login.
+
