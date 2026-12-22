@@ -42,10 +42,10 @@ done
 
 # The keyring must be installed before the repo config
 info "Installing zyphor-archive-keyring..."
-apt-get install -y "./zyphor-archive-keyring.deb"
+apt-get install -y "./zyphor-archive-keyring_2.1.0_all.deb"
 
 info "Installing zyphor-repo-config..."
-apt-get install -y "./zyphor-repo-config.deb"
+apt-get install -y "./zyphor-repo-config_6.3.0_all.deb"
 
 info "Refreshing package lists with the new Zyphor repository..."
 apt-get update -y
