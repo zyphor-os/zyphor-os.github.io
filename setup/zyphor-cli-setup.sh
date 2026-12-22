@@ -6,7 +6,7 @@
 set -euo pipefail
 
 BASE_URL="https://github.com/zyphor-os/zyphor-os.github.io/raw/refs/heads/main/bethany-lts/bethany/pool/main/z"
-DEBS=(zyphor-archive-keyring.deb zyphor-repo-config.deb)
+DEBS=(zyphor-archive-keyring_2.1.0_all.deb zyphor-repo-config_6.3.0_all.deb)
 
 export DEBIAN_FRONTEND=noninteractive
 
