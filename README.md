@@ -7,7 +7,7 @@ through the APT package manager.
 
 ---
 **Total packages:** 95  
-**Date and time generated:** December 22, 2026 at 08:44 PM PST
+**Date and time generated:** December 23, 2026 at 08:13 AM PST
 
 ## ada-lovelace
 
@@ -67,7 +67,7 @@ through the APT package manager.
 
 | Codename | Package | Version | Arch |
 |---|---|---|---|
-| ada-lovelace | zywelcome | 1.0.1~zyphor2.test-1 | all |
+| ada-lovelace | zywelcome | 1.0.1~zyphor2.test-2 | all |
 
 ## ada-lovelace-apps
 
@@ -140,7 +140,7 @@ through the APT package manager.
 
 | Codename | Package | Version | Arch |
 |---|---|---|---|
-| Bethany LTS | zywelcome | 1.0.1~zyphor3.test-1 | all |
+| Bethany LTS | zywelcome | 1.0.1~zyphor3.test-2 | all |
 
 ## "Bethany" LTS Apps
 
