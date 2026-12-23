@@ -34,3 +34,18 @@ Description: Zyphor OS Plymouth boot theme
  Provides the default Zyphor OS boot splash theme
  and related Plymouth assets.
 
+Package: zywelcome
+Version: 1.0.1+zyphor2.zsc2
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0
+Filename: pool-security/main/zywelcome_1.0.1+zyphor2.zsc2_all.deb
+Size: 66500
+MD5sum: 38e1a7bfc5720143b5fc790a985b4a6f
+SHA1: 82eac9701cf1727d8a2a8c30fc5384764441d3ed
+SHA256: bc7a597bcb1f5e960b77a8e6c99ec7c92d6a30fec2c1db34fb00816c71fb04cd
+Section: utils
+Priority: optional
+Description: Zyphor OS welcome slides
+ Shows a short slideshow popup after the first login.
+
