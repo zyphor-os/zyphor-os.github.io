@@ -1,5 +1,5 @@
-**Total packages:** 95  
-**Date and time generated:** December 23, 2026 at 08:13 AM PST
+**Total packages:** 97  
+**Date and time generated:** December 23, 2026 at 08:31 AM PST
 
 ## ada-lovelace
 
@@ -54,6 +54,7 @@
 |---|---|---|---|
 | ada-lovelace | zyphor-debian-handler | 1.1.1+zyphor2.zsc1 | all |
 | ada-lovelace | zyphor-plymouth | 2.1.1+zyphor2.zsc1 | all |
+| ada-lovelace | zywelcome | 1.0.1+zyphor2.zsc2 | all |
 
 ### Testing
 
@@ -127,6 +128,7 @@
 |---|---|---|---|
 | Bethany LTS | zyphor-debian-handler | 1.1.1+zyphor3.zsc1 | all |
 | Bethany LTS | zyphor-plymouth | 2.1.1+zyphor3.zsc1 | all |
+| Bethany LTS | zywelcome | 1.0.1+zyphor3.zsc2 | all |
 
 ### Testing
 
