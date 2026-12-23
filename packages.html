@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Zyphor OS | Package Catalog</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background: #121212;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1b1b1b;
+            border-bottom: 1px solid #333;
+        }
+
+        .main-container {
+            max-width: 1200px;
+        }
+
+        .content-box {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: clamp(15px, 4vw, 35px);
+            overflow-wrap: break-word;
+        }
+
+        .form-control {
+            background: #252525;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            background: #252525;
+            color: #fff;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13,110,253,.15);
+        }
+
+        .form-control::placeholder {
+            color: #888;
+        }
+
+        #markdown-content {
+            overflow-wrap: break-word;
+        }
+
+        #markdown-content h1,
+        #markdown-content h2,
+        #markdown-content h3,
+        #markdown-content h4 {
+            color: #fff;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        #markdown-content p,
+        #markdown-content li {
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        #markdown-content a {
+            color: #6ea8fe;
+            overflow-wrap: anywhere;
+        }
+
+        #markdown-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        #markdown-content table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+            white-space: normal;
+        }
+
+        #markdown-content th,
+        #markdown-content td {
+            border: 1px solid #444;
+            padding: 10px;
+            min-width: 100px;
+        }
+
+        #markdown-content th {
+            background: #292929;
+            color: #fff;
+        }
+
+        #markdown-content td {
+            background: #1c1c1c;
+        }
+
+        /* Responsive Markdown tables */
+        .table-responsive {
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        #markdown-content code {
+            background: #292929;
+            color: #8be9fd;
+            padding: 3px 6px;
+            border-radius: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        #markdown-content pre {
+            background: #0d0d0d;
+            color: #ddd;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        #markdown-content pre code {
+            background: transparent;
+            color: inherit;
+            overflow-wrap: normal;
+        }
+
+        #markdown-content blockquote {
+            border-left: 4px solid #0d6efd;
+            padding-left: 15px;
+            color: #999;
+        }
+
+        #markdown-content hr {
+            border-color: #444;
+        }
+
+        mark {
+            background-color: #9e3200; /* Highlight background */
+            color: #ffffff;            /* Highlight text */
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        footer {
+            color: #777;
+        }
+
+        @media (max-width: 576px) {
+            .navbar-text {
+                font-size: 12px;
+            }
+
+            .content-box {
+                border-radius: 8px;
+            }
+
+            #markdown-content h1 {
+                font-size: 1.7rem;
+            }
+
+            #markdown-content h2 {
+                font-size: 1.4rem;
+            }
+
+            #markdown-content h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            Zyphor OS
+        </a>
+
+        <span class="navbar-text">
+            Package Catalog
+        </span>
+    </div>
+</nav>
+
+<div class="container main-container py-4 py-md-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold text-white">Zyphor OS Packages</h2>
+
+        <p class="text-secondary">
+            Explore packages, system components, and tools
+            maintained within the Zyphor OS ecosystem.
+        </p>
+    </div>
+
+    <div class="alert bg-dark border-secondary text-secondary rounded-3 p-3 mb-4">
+        <strong class="text-warning">Legacy Package Notice</strong>
+        <p class="mb-0 mt-2">
+            Packages highlighted in <mark>maroon</mark> are legacy packages
+            from Zyphor OS v1 or v2 Legacy. They are no longer actively maintained
+            and do not receive ongoing updates or support, but they remain
+            available and functional for existing installations.
+        </p>
+    </div>
+
+    <div class="mb-4">
+        <input type="search"
+               id="search"
+               class="form-control form-control-lg"
+               placeholder="Search a package..."
+               aria-label="Search packages">
+    </div>
+
+    <div class="content-box">
+
+        <div id="loading" class="text-center py-5">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-3 text-secondary">Loading packages.md...</p>
+        </div>
+
+        <div id="error" class="alert alert-danger d-none">
+            Failed to load packages.md.
+            Please verify the file path or network connection.
+        </div>
+
+        <div id="markdown-content"></div>
+
+    </div>
+
+    <footer class="text-center mt-4">
+        <small>
+            Zyphor OS Package Catalog
+            <br>
+            Bootstrap 5 &bull; jQuery &bull; Markdown
+        </small>
+    </footer>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script>
+$(document).ready(function () {
+
+    $.ajax({
+        url: "packages.md",
+        method: "GET",
+        dataType: "text",
+
+        success: function (data) {
+
+            $("#markdown-content").html(marked.parse(data));
+
+            // Make Markdown tables mobile-friendly
+            $("#markdown-content table").each(function () {
+                $(this).wrap('<div class="table-responsive"></div>');
+                $(this).addClass("table table-dark table-bordered");
+            });
+
+            $("#loading").hide();
+        },
+
+        error: function () {
+            $("#loading").hide();
+            $("#error").removeClass("d-none");
+        }
+    });
+
+    // Search
+    $("#search").on("input", function () {
+
+        const keyword = $(this).val().toLowerCase();
+
+        $("#markdown-content").find("p, li, h1, h2, h3, h4, tr").each(function () {
+            $(this).toggle($(this).text().toLowerCase().includes(keyword));
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>
