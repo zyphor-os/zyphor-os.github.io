@@ -6,8 +6,8 @@ It hosts prebuilt `.deb`, app registry and packages used by the Zyphor ecosystem
 through the APT package manager.
 
 ---
-**Total packages:** 95  
-**Date and time generated:** December 23, 2026 at 08:13 AM PST
+**Total packages:** 97  
+**Date and time generated:** December 23, 2026 at 08:31 AM PST
 
 ## ada-lovelace
 
@@ -62,6 +62,7 @@ through the APT package manager.
 |---|---|---|---|
 | ada-lovelace | zyphor-debian-handler | 1.1.1+zyphor2.zsc1 | all |
 | ada-lovelace | zyphor-plymouth | 2.1.1+zyphor2.zsc1 | all |
+| ada-lovelace | zywelcome | 1.0.1+zyphor2.zsc2 | all |
 
 ### Testing
 
@@ -135,6 +136,7 @@ through the APT package manager.
 |---|---|---|---|
 | Bethany LTS | zyphor-debian-handler | 1.1.1+zyphor3.zsc1 | all |
 | Bethany LTS | zyphor-plymouth | 2.1.1+zyphor3.zsc1 | all |
+| Bethany LTS | zywelcome | 1.0.1+zyphor3.zsc2 | all |
 
 ### Testing
 
