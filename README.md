@@ -6,8 +6,8 @@ It hosts prebuilt `.deb`, app registry and packages used by the Zyphor ecosystem
 through the APT package manager.
 
 ---
-**Total packages:** 97  
-**Date and time generated:** December 23, 2026 at 08:31 AM PST
+**Total packages:** 100  
+**Date and time generated:** December 26, 2026 at 09:50 AM PST
 
 ## ada-lovelace
 
@@ -68,6 +68,7 @@ through the APT package manager.
 
 | Codename | Package | Version | Arch |
 |---|---|---|---|
+| ada-lovelace | zyphor-repo-config | 6.4.0~zyphor2.test-1 | all |
 | ada-lovelace | zywelcome | 1.0.1~zyphor2.test-2 | all |
 
 ## ada-lovelace-apps
@@ -142,6 +143,7 @@ through the APT package manager.
 
 | Codename | Package | Version | Arch |
 |---|---|---|---|
+| Bethany LTS | zyphor-repo-config | 6.4.0~zyphor3.test-1 | all |
 | Bethany LTS | zywelcome | 1.0.1~zyphor3.test-2 | all |
 
 ## "Bethany" LTS Apps
@@ -170,6 +172,26 @@ through the APT package manager.
 |---|---|---|---|
 | Bethany LTS Apps | zyphor-command-center | 1.6.1+zyphor3.zsc1 | all |
 | Bethany LTS Apps | zyphor-smart-downloads | 1.1.1+zyphor3-zsc1 | all |
+
+### Testing
+
+*No packages yet.*
+
+## goofy
+
+### Stable
+
+| Codename | Package | Version | Arch |
+|---|---|---|---|
+| goofy | zycalc | 1.0.0~zyphor.goofy-1 | all |
+
+### Updates
+
+*No packages yet.*
+
+### Security
+
+*No packages yet.*
 
 ### Testing
 
