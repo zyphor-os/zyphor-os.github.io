@@ -31,10 +31,11 @@
 #   -o    output format: table (default), md, csv or tsv
 #   -s    summary only: print the package count per channel
 #         (a Markdown table with -o md)
-#   -a    also append the Markdown output to FILE (e.g. README.md); implies -o md.
-#         Printed on screen as well. FILE is created if it does not exist.
+#   -a    write the Markdown report into FILE (e.g. README.md); implies -o md.
+#         A report written earlier is removed first, then the new one is added
+#         at the end. FILE is created if it does not exist.
 #   -h    show this help
-# Nothing in the repository is ever edited or deleted (only -a FILE is written to).
+# Nothing in the repository is ever edited or deleted (only -a FILE is changed).
 # Exit status: 0 = ok, 2 = error.
 
 set -uo pipefail
@@ -67,6 +68,8 @@ fi
 
 TAB=$'\t'
 rows=()
+START_MARK='<!-- list-packages:start -->'
+END_MARK='<!-- list-packages:end -->'
 
 # pool folder name -> channel name
 channel_of() {
@@ -175,6 +178,39 @@ release_md() {
         }'
 }
 
+# Print FILE without any report written earlier (with or without markers).
+strip_old_report() {
+    awk -v start="$START_MARK" -v end="$END_MARK" '
+        { raw[NR] = $0; sub(/\r$/, ""); L[NR] = $0 }
+        END {
+            ch = "^### (Stable|Updates|Security|Testing)$"
+            for (i = 1; i <= NR; i++) {
+                if (L[i] == start) {
+                    for (j = i + 1; j <= NR && L[j] != end; j++);
+                    if (j > NR) exit 1          # no end marker: change nothing
+                    i = j; continue
+                }
+                # Report appended by the old script, which had no markers
+                if (L[i] ~ /^\*\*Total packages:\*\*/ && L[i+1] ~ /^\*\*Date and time generated:\*\*/) {
+                    last = i + 1
+                    for (j = i + 2; j <= NR; j++) {
+                        if (L[j] == "") continue
+                        if (L[j] ~ ch || L[j] ~ /^\|/ || L[j] == "*No packages yet.*") { last = j; continue }
+                        if (L[j] ~ /^## /) {    # release heading, not your own section
+                            for (k = j + 1; k <= NR && L[k] == ""; k++);
+                            if (L[k] ~ ch) { last = j; continue }
+                        }
+                        break
+                    }
+                    i = last; continue
+                }
+                out[++n] = raw[i]
+            }
+            while (n && out[n] ~ /^[ \t\r]*$/) n--
+            for (i = 1; i <= n; i++) print out[i]
+        }' "$1"
+}
+
 # Repository roots: the parent of every dists/, pool/ or pool-<channel>/ folder.
 mapfile -t repos < <(
     find "$top" -type d \( -name dists -o -name pool -o -name 'pool-*' \) \
@@ -269,14 +305,21 @@ cols=7
 
 case $format in
     md)
+        out=$(printf '%s\n' "${rows[@]}" | release_md) || exit 2
         if [[ -n $append_file ]]; then
-            out=$(printf '%s\n' "${rows[@]}" | release_md)
-            { [[ -s $append_file ]] && echo; printf '%s\n' "$out"; } >> "$append_file" ||
-                { echo "Cannot write to: $append_file" >&2; exit 2; }
+            old=""
+            if [[ -e $append_file ]]; then
+                old=$(strip_old_report "$append_file") ||
+                    { echo "Cannot read $append_file, or its end marker is missing. Not changed." >&2; exit 2; }
+            fi
+            {
+                [[ -n $old ]] && printf '%s\n\n' "$old"
+                printf '%s\n%s\n%s\n' "$START_MARK" "$out" "$END_MARK"
+            } > "$append_file" || { echo "Cannot write to: $append_file" >&2; exit 2; }
             printf '%s\n' "$out"
-            echo "Appended to: $append_file" >&2
+            echo "Updated: $append_file" >&2
         else
-            printf '%s\n' "${rows[@]}" | release_md
+            printf '%s\n' "$out"
         fi
         ;;
     tsv)
