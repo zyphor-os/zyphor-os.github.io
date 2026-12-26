@@ -1,3 +1,18 @@
+Package: zyphor-repo-config
+Version: 6.4.0~zyphor3.test-1
+Architecture: all
+Maintainer: Mark Jason P. Espelita <markjasonespelita@gmail.com>
+Depends: zyphor-archive-keyring
+Filename: pool-testing/main/zyphor-repo-config_6.4.0~zyphor3.test-1_all.deb
+Size: 1220
+MD5sum: 206ac43cbca903df79a2fbc8d0932a4b
+SHA1: dd2a16140100b95d7778222bd5bec534a1825d76
+SHA256: c76207639bd231ccbed413d0dbe7943e73a397c6c2b16f7852f680bb8de63939
+Section: admin
+Priority: optional
+Description: Zyphor OS repository configuration
+ Installs and manages the Zyphor OS APT repository configuration.
+
 Package: zywelcome
 Version: 1.0.1~zyphor3.test-2
 Architecture: all
