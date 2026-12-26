@@ -14,3 +14,18 @@ Description: Zyphor OS Calculator
  A simple graphical calculator for Zyphor OS with keyboard support.
  It handles addition, subtraction, multiplication, division and remainders.
 
+Package: zyperf
+Version: 1.0.0~zyphor.goofy-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: python3, python3-tk
+Filename: pool/main/zyperf_1.0.0~zyphor.goofy-1_all.deb
+Size: 4124
+MD5sum: 471a06f27a49b0cfce9cc1625779a8fd
+SHA1: bc286ff010aa9d3314503847d5fede3b66e1525c
+SHA256: faa9d373843273b23294d3d1eea5fbf5cc1ef882e114dd3f24910a1a6ef9d009
+Section: utils
+Priority: optional
+Description: Zyphor OS Performance Monitor
+ Shows live CPU, memory, disk and network usage in a graphical window.
+
