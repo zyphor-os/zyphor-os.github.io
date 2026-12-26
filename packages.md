@@ -1,5 +1,5 @@
-**Total packages:** 100  
-**Date and time generated:** December 26, 2026 at 09:50 AM PST
+**Total packages:** 102  
+**Date and time generated:** December 26, 2026 at 10:11 AM PST
 
 ## ada-lovelace
 
@@ -47,6 +47,7 @@
 | Codename | Package | Version | Arch |
 |---|---|---|---|
 | ada-lovelace | zyphor-desktop-environment | 1.2.0+zyphor2.zup4 | all |
+| ada-lovelace | zyphor-repo-config | 6.4.0+zyphor2.zup1 | all |
 
 ### Security
 
@@ -122,6 +123,7 @@
 | Codename | Package | Version | Arch |
 |---|---|---|---|
 | Bethany LTS | zyphor-desktop-environment | 6.3.0+zyphor3.zup8 | all |
+| Bethany LTS | zyphor-repo-config | 6.4.0+zyphor3.zup1 | all |
 
 ### Security
 
