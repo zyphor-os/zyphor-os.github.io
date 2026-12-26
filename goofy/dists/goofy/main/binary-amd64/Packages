@@ -1,0 +1,16 @@
+Package: zycalc
+Version: 1.0.0~zyphor.goofy-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: python3, python3-tk
+Filename: pool/main/zycalc_1.0.0~zyphor.goofy-1_all.deb
+Size: 2600
+MD5sum: a5075dfa0ac8c0350759198c37637609
+SHA1: 5aff487fe71005e18c6d75de01b5b5257d9c15dd
+SHA256: 70dae8a906d2403efabbb659516f3c354f44a03239201b1925711006dceebf14
+Section: utils
+Priority: optional
+Description: Zyphor OS Calculator
+ A simple graphical calculator for Zyphor OS with keyboard support.
+ It handles addition, subtraction, multiplication, division and remainders.
+
