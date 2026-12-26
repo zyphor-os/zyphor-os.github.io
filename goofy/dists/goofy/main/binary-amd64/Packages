@@ -29,3 +29,19 @@ Priority: optional
 Description: Zyphor OS Performance Monitor
  Shows live CPU, memory, disk and network usage in a graphical window.
 
+Package: zyrollback
+Version: 1.0.0~zyphor.goofy-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: apt, sudo
+Filename: pool/main/zyrollback_1.0.0~zyphor.goofy-1_all.deb
+Size: 2052
+MD5sum: ff3a801308daeaff2a6447f55c6c705c
+SHA1: 0e3bf4f214dfde3cc18cdf4be65b821922b53d61
+SHA256: 5c99831ba95d3369ea45d52f5842bca0f40743979ced339bd2d728af889706e3
+Section: admin
+Priority: optional
+Description: Zyphor OS Package Rollback Tool
+ Returns a package to its latest version from the stable, updates or
+ security channels, for example after a failed test build.
+
