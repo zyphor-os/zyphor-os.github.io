@@ -1,13 +1,13 @@
 Package: zycalc
-Version: 1.0.0~zyphor.goofy-1
+Version: 1.0.0~zyphor.goofy-2
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: python3, python3-tk
-Filename: pool/main/zycalc_1.0.0~zyphor.goofy-1_all.deb
-Size: 2600
-MD5sum: a5075dfa0ac8c0350759198c37637609
-SHA1: 5aff487fe71005e18c6d75de01b5b5257d9c15dd
-SHA256: 70dae8a906d2403efabbb659516f3c354f44a03239201b1925711006dceebf14
+Filename: pool/main/zycalc_1.0.0~zyphor.goofy-2_all.deb
+Size: 3996
+MD5sum: 45adf0a6a9b2091445db3931ffe35769
+SHA1: ea139317af06cd1f8b30eac9d3cda4ab4cf132f3
+SHA256: 9870a72cc2652723518b208281d35d2083d50766a5e83a44f05c481392e5daf2
 Section: utils
 Priority: optional
 Description: Zyphor OS Calculator
