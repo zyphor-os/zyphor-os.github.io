@@ -6,8 +6,10 @@ It hosts prebuilt `.deb`, app registry and packages used by the Zyphor ecosystem
 through the APT package manager.
 
 ---
-**Total packages:** 103  
-**Date and time generated:** December 26, 2026 at 01:41 PM PST
+
+<!-- list-packages:start -->
+**Total packages:** 104  
+**Date and time generated:** December 26, 2026 at 02:06 PM PST
 
 ## ada-lovelace
 
@@ -187,6 +189,7 @@ through the APT package manager.
 |---|---|---|---|
 | goofy | zycalc | 1.0.0~zyphor.goofy-1 | all |
 | goofy | zyperf | 1.0.0~zyphor.goofy-1 | all |
+| goofy | zyrollback | 1.0.0~zyphor.goofy-1 | all |
 
 ### Updates
 
@@ -233,3 +236,4 @@ through the APT package manager.
 ### Testing
 
 *No packages yet.*
+<!-- list-packages:end -->
