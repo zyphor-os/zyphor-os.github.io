@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: goofy
+Components: main
+Date: Sat, 26 Dec 2026 01:35:06 +0000
+Description: Zyphor OS goofy Repository
+Label: Zyphor OS
+Origin: Zyphor OS
+Suite: goofy
+MD5Sum:
+ cc399551f6f09221e57a746b4a3562b2              180 Release
+ d036fb68839d0cf80586a7724ec554c6              596 main/binary-amd64/Packages
+ 900f3f23558927cc0806e74a9a7282c0              438 main/binary-amd64/Packages.gz
+SHA1:
+ 122b3c5d4828f7b5d2e82c0933403ea0dd7d1a05              180 Release
+ bc1de2d2e57bf4c81c418c1c44a3b77bde1ca4f7              596 main/binary-amd64/Packages
+ 98c91249055353db50ffe02974433f1a00826f8f              438 main/binary-amd64/Packages.gz
+SHA256:
+ cab87f7a541a13ff9aba25a2f58f2da47d63b730e5f24e74ca721d4ef7c10d86              180 Release
+ 08b6f4d5458f7140ec4c39670e492bc184b203cc7bd7163fc22289a6aea7e61e              596 main/binary-amd64/Packages
+ 673d97c66df7a84695cf5c2668d8469e1a4b463186eba80e450776de30f5355c              438 main/binary-amd64/Packages.gz
+SHA512:
+ 4c10e10a663dd0d332bcc8425063c3d433ac4855245fce20695ce2e345c8349e976db8ac22e1b12109d34d74931dafda30b42d6fc4de0f91811bc3f69dc9cfe4              180 Release
+ 3126b0701e047051db28eae9f1eb1e5c3d3e9e7e1be80c71c4d3426daf1bc544b67aa70529b92de9e4bade07141a58d04704ded0882ac2d10bd434b00da7dedc              596 main/binary-amd64/Packages
+ 31dbc779396a8ddc5892d2d834d041bb60e85de28e4205f87cf186c5497a9f61cabfc728ecd9bf12c277255c06b7a7206721ba6a392231417947874b66e12316              438 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEElNKaGEPAVty8W6s1DBZ784ju+AFAmsvGcoACgkQ1DBZ784j
+u+A4qQ//aWxG0TTorzKvyGB8k/tnPxda5Za4mm3p/fVIaR3k5mCIvkQR58qO36/C
+yRgNd+CTUOld30MO3Y3yS/Pm9/WTtS8yDNPwKD9LeCOrBGGrY7gUXsRsX7W7WYaw
+ttU7VCeVzQn1jbyoYmyreHjBJCltn8K7YffRnYHiMGlzy93R2MGGBmE80OBAxJus
+jpiVof4ibk+udHKCMBqMN7x5W1irb1E5yPJj8yN+S/c5XzEYwuuWo6nw8OK6nCR5
+/bCV8mgnRlWBry2tXdCDcFuAJr+DZOlPC+QrKsdVIwaoVL9Jy5Iu5PzF7PfDRvUW
+/tAyTwNOr5Rebn8kr0ZK3n2FNJ9UyZeEjzdwl4/XyDxVmaAXdFScFDvnQv9vsjKS
+jsW1cXCxAdqCAaDb3X3Qn76hwKzPK20Ix4cS42+aU/dzblA5Om/Eb2zWPLH21rAk
+UlL1G3WeqKUwTcCHv0KLJK5PexXTuj9KvD3okDEa4qObSmCnVDnC5P4fHd8ia1Ps
+mArC/LkhGEaRptSSrTb5FQ+7nK4C3rfnRHGZGCtgZl55huKHZrWLmMT6k6ovDleL
+Imw5oGN88ruBQh/47ON3clU/z+mImQEaV4xeWZ9NzxKk3+Ozk9DQ3tKXkeopVfbz
+WGSo/8DUv9Ml9yIgpeYljSVixMHF0c2kgNd2T2c4bGVsC0spbr0=
+=aNXt
+-----END PGP SIGNATURE-----
