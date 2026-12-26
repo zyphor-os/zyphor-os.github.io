@@ -1,24 +1,24 @@
 Architectures: amd64
 Codename: goofy
 Components: main
-Date: Sat, 26 Dec 2026 06:01:56 +0000
+Date: Sat, 26 Dec 2026 06:13:28 +0000
 Description: Zyphor OS goofy Repository
 Label: Zyphor OS
 Origin: Zyphor OS
 Suite: goofy
 MD5Sum:
- 8680e7f6b5b105d0f542fd0837826f8c              180 Release
- bcd017247ed11ac5f759229a1e4f7fb5             1717 main/binary-amd64/Packages
- f5dd538109fcca75b3f8aad4735df756              831 main/binary-amd64/Packages.gz
+ 2d559ef8dcf07fbb547c42a5f5692f66              180 Release
+ 3ebc04ce5ba8301cd24d94048b327605             1717 main/binary-amd64/Packages
+ dbe9019de1af49fa4fb75bb359f5b0f0              839 main/binary-amd64/Packages.gz
 SHA1:
- 553b3eca867ea7c44de0687552a7d981caf0f8cd              180 Release
- 3698cab29b414d2ddcddbc2ecab9746cab1ea50c             1717 main/binary-amd64/Packages
- aa0fcb0895ccbaba86c81a43ae475507d798bce4              831 main/binary-amd64/Packages.gz
+ 456dbe56d812046b23b9f719498d2196329853a4              180 Release
+ ea6417a323653793a9a254b12d622a5cc786d94b             1717 main/binary-amd64/Packages
+ 8c1d947eb0c96c47ca69a00a59c14c410f4257c4              839 main/binary-amd64/Packages.gz
 SHA256:
- 7e88b8b34e335759fbfd97e184bb4364e48c48ac98d8919a8fe6c67c02a66f1f              180 Release
- 9e3689c20215bcfe6dee90d66b5c32e866f6fa3eaa371bde68307fe3bad887a1             1717 main/binary-amd64/Packages
- 00326359ba6b58a5cfb35a64a7a37c2064285aab73aa3f7f05d425d778b3b418              831 main/binary-amd64/Packages.gz
+ 7d8f9cca2f67ee1296cb385537611cab34263919ce09911aecf95a0e10237e4d              180 Release
+ 4ca03a928385a38d26f8ecd5854eacfa0306e5f7214f161969b77d913c16ef52             1717 main/binary-amd64/Packages
+ 758b3ab017f00e11ba79a7f1c4eb25b7e699fd11a1421e91ae64f382b91c4c82              839 main/binary-amd64/Packages.gz
 SHA512:
- ad68b3c3918ac5180e30d78470fbb7e4dea476a8e0aff0e00244d4ba433f23cb16173081433937cfe34a9af6a45a9453a23b55d2c045cbe4c4bfafb5c3b39773              180 Release
- c15638ff7e1c06e8b6f9c79dba8e3560677c025d32eba4b1d29c148d9bee878b41d9e5bcffd6535cff288e813d6262cdcc38cdc8e10af0b25bac777b4df5e191             1717 main/binary-amd64/Packages
- ee34881466843f0fc97e0d554dbad1556c3ae83a009a4608175428afea219a20deb82a27df4a1db5037f4acf7a64639ba0fc7ed263aeac002779148683723243              831 main/binary-amd64/Packages.gz
+ ac3ad7e2d311552c67ce92973db7bbf24777e1900a4e43cb14682536a829d5c78e1178b4dc54765c0a1f0492a9bbe268100e28e75a51f0c2996977c49a549306              180 Release
+ c00847eb0b7fe5ee3bfd3133d0e66f62f01320f1af5b7350a01c03f5a91ba58c13e367cba19a0fca18e7afdb055a5b7463fe6ce07f09c7ff0a779f27dae9339c             1717 main/binary-amd64/Packages
+ 804c0e0b4d0698f0f1debca76974645d4f99ca3ea79fa699e4918a6ea90058b31da8419da3233655962be018ab0d0b7d88f5b581eaeb286ccc75494d4ec1f560              839 main/binary-amd64/Packages.gz
