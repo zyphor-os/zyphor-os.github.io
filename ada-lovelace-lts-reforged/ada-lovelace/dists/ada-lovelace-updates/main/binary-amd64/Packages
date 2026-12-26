@@ -13,3 +13,18 @@ Section: admin
 Priority: optional
 Description: Zyphor OS Desktop Environment Theme
 
+Package: zyphor-repo-config
+Version: 6.4.0+zyphor2.zup1
+Architecture: all
+Maintainer: Mark Jason P. Espelita <markjasonespelita@gmail.com>
+Depends: zyphor-archive-keyring
+Filename: pool-updates/main/zyphor-repo-config_6.4.0+zyphor2.zup1_all.deb
+Size: 1228
+MD5sum: d2c0726cd1d3175821fcaf4a1c19b9e6
+SHA1: 3b66d203498eb897884b156374950af6bb1c6c67
+SHA256: 5ed49da367e9cf711df10b5aa45b74609e916bbca6f2b349290f6b5b9d957d92
+Section: admin
+Priority: optional
+Description: Zyphor OS repository configuration
+ Installs and manages the Zyphor OS APT repository configuration.
+
