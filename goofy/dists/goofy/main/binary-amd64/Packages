@@ -14,6 +14,22 @@ Description: Zyphor OS Calculator
  A simple graphical calculator for Zyphor OS with keyboard support.
  It handles addition, subtraction, multiplication, division and remainders.
 
+Package: zylook
+Version: 1.0.0~zyphor.goofy-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, grep, findutils
+Filename: pool/main/zylook_1.0.0~zyphor.goofy-1_all.deb
+Size: 1548
+MD5sum: cd5bd5d137a95ff30c00e82caa2d92fa
+SHA1: 30d69863634564a5407d48da5c233464db8f7362
+SHA256: 9b2233b9cc8263fe4060f15f55cf74a7dfc296f6e767ad49368e002f7d049f6c
+Section: utils
+Priority: optional
+Description: Simple search tool for Zyphor OS
+ Search for text inside files, or search for files by name,
+ without having to remember grep and find options.
+
 Package: zyperf
 Version: 1.0.0~zyphor.goofy-1
 Architecture: all
