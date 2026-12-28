@@ -8,8 +8,8 @@ through the APT package manager.
 ---
 
 <!-- list-packages:start -->
-**Total packages:** 105  
-**Date and time generated:** December 28, 2026 at 09:11 AM PST
+**Total packages:** 109  
+**Date and time generated:** December 28, 2026 at 09:55 AM PST
 
 ## ada-lovelace
 
@@ -187,9 +187,13 @@ through the APT package manager.
 
 | Codename | Package | Version | Arch |
 |---|---|---|---|
+| goofy | zyback | 1.0.0~zyphor.goofy-1 | all |
+| goofy | zybig | 1.0.0~zyphor.goofy-1 | all |
 | goofy | zycalc | 1.0.0~zyphor.goofy-2 | all |
+| goofy | zyinfo | 1.0.0~zyphor.goofy-1 | all |
 | goofy | zylook | 1.0.0~zyphor.goofy-1 | all |
 | goofy | zyperf | 1.0.0~zyphor.goofy-1 | all |
+| goofy | zyport | 1.0.0~zyphor.goofy-1 | all |
 | goofy | zyrollback | 1.0.0~zyphor.goofy-2 | all |
 
 ### Updates
