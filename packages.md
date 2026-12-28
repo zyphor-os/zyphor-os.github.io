@@ -1,5 +1,5 @@
-**Total packages:** 104  
-**Date and time generated:** December 26, 2026 at 02:27 PM PST
+**Total packages:** 105  
+**Date and time generated:** December 28, 2026 at 09:11 AM PST
 
 ## ada-lovelace
 
@@ -178,6 +178,7 @@
 | Codename | Package | Version | Arch |
 |---|---|---|---|
 | goofy | zycalc | 1.0.0~zyphor.goofy-2 | all |
+| goofy | zylook | 1.0.0~zyphor.goofy-1 | all |
 | goofy | zyperf | 1.0.0~zyphor.goofy-1 | all |
 | goofy | zyrollback | 1.0.0~zyphor.goofy-2 | all |
 
