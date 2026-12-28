@@ -1,3 +1,33 @@
+Package: zyback
+Version: 1.0.0~zyphor.goofy-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, coreutils
+Filename: pool/main/zyback_1.0.0~zyphor.goofy-1_all.deb
+Size: 1616
+MD5sum: b32bd9c3377185dec41eb19236436cfc
+SHA1: ecac8ffb6f6a91a9c4bfaf5bf0d49ead7460df84
+SHA256: 695bd646e9da747083bf439a58a737d29395fc6ff55f606a881d9e1c35c67417
+Section: utils
+Priority: optional
+Description: Quick file backup tool for Zyphor OS
+ Makes a timestamped copy of a file and restores it later.
+
+Package: zybig
+Version: 1.0.0~zyphor.goofy-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, coreutils, findutils
+Filename: pool/main/zybig_1.0.0~zyphor.goofy-1_all.deb
+Size: 1520
+MD5sum: 2b772a0ede1c3f813c872ddf3fad158e
+SHA1: 5c37497de14f3a3b42e71492aecdaf762d92baf0
+SHA256: da8844b36b4d68b2ad5b47348859ebb7bdc967cd70a2d5b095d7e2272672f9c0
+Section: utils
+Priority: optional
+Description: Disk usage tool for Zyphor OS
+ Lists the largest files and folders in a directory.
+
 Package: zycalc
 Version: 1.0.0~zyphor.goofy-2
 Architecture: all
@@ -13,6 +43,22 @@ Priority: optional
 Description: Zyphor OS Calculator
  A simple graphical calculator for Zyphor OS with keyboard support.
  It handles addition, subtraction, multiplication, division and remainders.
+
+Package: zyinfo
+Version: 1.0.0~zyphor.goofy-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, coreutils, procps, iproute2, mawk | gawk
+Filename: pool/main/zyinfo_1.0.0~zyphor.goofy-1_all.deb
+Size: 2040
+MD5sum: 5a441346368cb6fe51a3531bd9250cb4
+SHA1: 52e9ed03c0e66f017905ec013fbf8aa07de5f711
+SHA256: 764a9f6abf10c60bdaa21ae3f671659605d3ea50f1b7c910c8aed05f4d5fcb77
+Section: utils
+Priority: optional
+Description: System report tool for Zyphor OS
+ Prints the OS, kernel, hardware, disk, network and Zyphor
+ repository channels, ready to paste into a bug report.
 
 Package: zylook
 Version: 1.0.0~zyphor.goofy-1
@@ -44,6 +90,21 @@ Section: utils
 Priority: optional
 Description: Zyphor OS Performance Monitor
  Shows live CPU, memory, disk and network usage in a graphical window.
+
+Package: zyport
+Version: 1.0.0~zyphor.goofy-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, grep, coreutils, iproute2
+Filename: pool/main/zyport_1.0.0~zyphor.goofy-1_all.deb
+Size: 1596
+MD5sum: 4317fbda72911433e66309b8cf734c28
+SHA1: 97c7e7ba37e18f88cf5704ffd8aacbb359454854
+SHA256: 4abeef12c9f42be35c976bf986af9c3121ba1f666d88eb543dfe3a7d9ffb9f9c
+Section: utils
+Priority: optional
+Description: Port inspection tool for Zyphor OS
+ Shows which program is using a port and can stop it.
 
 Package: zyrollback
 Version: 1.0.0~zyphor.goofy-2
