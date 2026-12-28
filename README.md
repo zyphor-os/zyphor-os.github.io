@@ -9,7 +9,7 @@ through the APT package manager.
 
 <!-- list-packages:start -->
 **Total packages:** 109  
-**Date and time generated:** December 28, 2026 at 10:14 AM PST
+**Date and time generated:** December 28, 2026 at 12:53 PM PST
 
 ## ada-lovelace
 
@@ -72,7 +72,7 @@ through the APT package manager.
 | Package | Version | Arch | Description |
 |---|---|---|---|
 | zyphor-repo-config | 6.4.0~zyphor2.test-1 | all | Zyphor OS repository configuration |
-| zywelcome | 1.0.1~zyphor2.test-2 | all | Zyphor OS welcome slides |
+| zywelcome | 1.1.0~zyphor2.test-1 | all | Zyphor OS welcome slides |
 
 ## ada-lovelace-apps
 
@@ -148,7 +148,7 @@ through the APT package manager.
 | Package | Version | Arch | Description |
 |---|---|---|---|
 | zyphor-repo-config | 6.4.0~zyphor3.test-1 | all | Zyphor OS repository configuration |
-| zywelcome | 1.0.1~zyphor3.test-2 | all | Zyphor OS welcome slides |
+| zywelcome | 1.1.0~zyphor3.test-1 | all | Zyphor OS welcome slides |
 
 ## "Bethany" LTS Apps
 
