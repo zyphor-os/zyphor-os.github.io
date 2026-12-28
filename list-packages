@@ -149,9 +149,7 @@ release_md() {
                 c[1] = $1; c[2] = $2; c[3] = $3; c[4] = $7
                 gsub(/\|/, "\\|", c[4]); gsub(/</, "\\&lt;", c[4])
                 if ($2 ~ /-r[0-9]+/) for (j = 1; j <= 4; j++) c[j] = "<mark>" c[j] "</mark>"
-                t = (g in title) ? title[g] : g
-                if ($2 ~ /-r[0-9]+/) t = "<mark>" t "</mark>"
-                body[key] = body[key] "| " t " | " c[1] " | " c[2] " | " c[3] " | " c[4] " |\n"
+                body[key] = body[key] "| " c[1] " | " c[2] " | " c[3] " | " c[4] " |\n"
             }
         }
         END {
@@ -173,7 +171,7 @@ release_md() {
                     ch = chans[i]
                     print "\n### " toupper(substr(ch, 1, 1)) substr(ch, 2) "\n"
                     if ((g, ch) in body)
-                        printf "| Codename | Package | Version | Arch | Description |\n|---|---|---|---|---|\n%s", body[g, ch]
+                        printf "| Package | Version | Arch | Description |\n|---|---|---|---|\n%s", body[g, ch]
                     else
                         print "*No packages yet.*"
                 }
