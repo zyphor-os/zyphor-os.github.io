@@ -14,15 +14,15 @@ Description: Zyphor OS repository configuration
  Installs and manages the Zyphor OS APT repository configuration.
 
 Package: zywelcome
-Version: 1.0.1~zyphor3.test-2
+Version: 1.1.0~zyphor3.test-1
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0
-Filename: pool-testing/main/zywelcome_1.0.1~zyphor3.test-2_all.deb
-Size: 66480
-MD5sum: 82eaed0e3547ddb5f8caeb54d826c855
-SHA1: 3ff410dde38c421fdc8d14fd92a77f2dbd1200f9
-SHA256: 3a0affb001290bcd8691906e4f67febb7c87744b74ea0a8e71bda70a1e3eb9f6
+Filename: pool-testing/main/zywelcome_1.1.0~zyphor3.test-1_all.deb
+Size: 66832
+MD5sum: 3503151a3eff4835ecf253b4a094a73c
+SHA1: 02979edb6a12b3674a1c7daf18beeca53f1ebc7a
+SHA256: c71c2c42aceed6a4f1f887746cf24522d96fad1fef04f5f669622f7c13423fbb
 Section: utils
 Priority: optional
 Description: Zyphor OS welcome slides
