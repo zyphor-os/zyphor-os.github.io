@@ -1,6 +1,6 @@
 #!/bin/bash
 # list-packages.sh - list every software (.deb) in the repository with its version,
-# architecture and the channel it belongs to.
+# architecture, description and the channel it belongs to.
 #
 # Same repository layout as zyphor_build_repo.sh / check-orphans.sh:
 #
@@ -23,6 +23,8 @@
 #   ok           listed by an index and the .deb exists on disk
 #   missing      listed by an index but the .deb file is gone
 #   not-indexed  .deb on disk, not listed by any index (only with -d)
+#
+# DESCRIPTION column: the short (first) line of the package description.
 #
 # Usage: ./list-packages.sh [-c CHANNEL] [-d] [-o FORMAT] [-s] [-a FILE] [DIR]
 #   DIR   folder to scan (default: current folder)
@@ -80,15 +82,16 @@ channel_of() {
     esac
 }
 
-# Print "Package|Version|Architecture|Filename" for every entry of a Packages file.
+# Print "Package|Version|Architecture|Filename|Description" for every entry of a Packages file.
 parse_packages() {
     awk '
         /^Package: /      { sub(/^Package: /, "");      p = $0 }
         /^Version: /      { sub(/^Version: /, "");      v = $0 }
         /^Architecture: / { sub(/^Architecture: /, ""); a = $0 }
         /^Filename: /     { sub(/^Filename: /, "");     f = $0 }
-        /^$/ { if (p != "") print p "|" v "|" a "|" f; p = v = a = f = "" }
-        END  { if (p != "") print p "|" v "|" a "|" f }
+        /^Description: /  { sub(/^Description: /, ""); gsub(/\t/, " "); d = $0 }
+        /^$/ { if (p != "") print p "|" v "|" a "|" f "|" d; p = v = a = f = d = "" }
+        END  { if (p != "") print p "|" v "|" a "|" f "|" d }
     ' "$1"
 }
 
@@ -98,7 +101,7 @@ md_table() {
     awk -F'\t' -v cols="$1" '
         {
             line = "|"
-            for (i = 1; i <= cols; i++) { c = $i; gsub(/\|/, "\\\\|", c); line = line " " c " |" }
+            for (i = 1; i <= cols; i++) { c = $i; gsub(/\|/, "\\|", c); line = line " " c " |" }
             print line
             if (NR == 1) {
                 sep = "|"
@@ -143,11 +146,12 @@ release_md() {
                 seen[key, $1, $2, $3] = 1
                 total++
                 groups[g] = 1
-                c[1] = $1; c[2] = $2; c[3] = $3
-                if ($2 ~ /-r[0-9]+/) for (j = 1; j <= 3; j++) c[j] = "<mark>" c[j] "</mark>"
+                c[1] = $1; c[2] = $2; c[3] = $3; c[4] = $7
+                gsub(/\|/, "\\|", c[4]); gsub(/</, "\\&lt;", c[4])
+                if ($2 ~ /-r[0-9]+/) for (j = 1; j <= 4; j++) c[j] = "<mark>" c[j] "</mark>"
                 t = (g in title) ? title[g] : g
                 if ($2 ~ /-r[0-9]+/) t = "<mark>" t "</mark>"
-                body[key] = body[key] "| " t " | " c[1] " | " c[2] " | " c[3] " |\n"
+                body[key] = body[key] "| " t " | " c[1] " | " c[2] " | " c[3] " | " c[4] " |\n"
             }
         }
         END {
@@ -169,7 +173,7 @@ release_md() {
                     ch = chans[i]
                     print "\n### " toupper(substr(ch, 1, 1)) substr(ch, 2) "\n"
                     if ((g, ch) in body)
-                        printf "| Codename | Package | Version | Arch |\n|---|---|---|---|\n%s", body[g, ch]
+                        printf "| Codename | Package | Version | Arch | Description |\n|---|---|---|---|---|\n%s", body[g, ch]
                     else
                         print "*No packages yet.*"
                 }
@@ -226,18 +230,19 @@ for repo in "${repos[@]}"; do
     mapfile -t indexes < <(find "$repo/dists" -mindepth 4 -maxdepth 4 -type f -name Packages 2>/dev/null | sort)
     mapfile -t pools < <(find "$repo" -maxdepth 1 -type d \( -name pool -o -name 'pool-*' \) | sort)
 
-    declare -A suites=() fname=() listed=()
+    declare -A suites=() fname=() listed=() desc=()
 
     # ---- 1. indexed packages ------------------------------------------------
     for idx in "${indexes[@]}"; do
         suite=${idx#"$repo"/dists/}
         suite=${suite%%/*}
-        while IFS='|' read -r p v a f; do
+        while IFS='|' read -r p v a f d; do
             [[ -z $p || -z $f ]] && continue
             pn=${f%%/*}
             key="$pn|$p|$v|$a"
             listed["$key"]=1
             fname["$key"]=$f
+            desc["$key"]=${d:--}
             case " ${suites["$key"]:-} " in
                 *" $suite "*) ;;
                 *) suites["$key"]="${suites["$key"]:-} $suite" ;;
@@ -252,7 +257,7 @@ for repo in "${repos[@]}"; do
         st=ok
         [[ -f $repo/${fname["$key"]} ]] || st=missing
         s=${suites["$key"]# }
-        rows+=("$p$TAB$v$TAB$a$TAB$ch$TAB${s// /,}$TAB$st$TAB$repo")
+        rows+=("$p$TAB$v$TAB$a$TAB$ch$TAB${s// /,}$TAB$st$TAB${desc["$key"]}$TAB$repo")
     done
 
     # ---- 2. .deb files on disk that no index lists (-d) ---------------------
@@ -262,18 +267,19 @@ for repo in "${repos[@]}"; do
             ch=$(channel_of "$pn")
             [[ -n $want_channel && $ch != "$want_channel" ]] && continue
             while IFS= read -r deb; do
-                meta=$(dpkg-deb -f "$deb" Package Version Architecture 2>/dev/null)
+                meta=$(dpkg-deb -f "$deb" Package Version Architecture Description 2>/dev/null)
                 p=$(sed -n 's/^Package: //p' <<<"$meta")
                 v=$(sed -n 's/^Version: //p' <<<"$meta")
                 a=$(sed -n 's/^Architecture: //p' <<<"$meta")
+                d=$(sed -n 's/^Description: //p' <<<"$meta" | tr '\t' ' ')
                 [[ -z $p || -z $v ]] && { p="(unreadable) $(basename "$deb")"; v="?"; a="?"; }
                 [[ -n ${listed["$pn|$p|$v|$a"]:-} ]] && continue
-                rows+=("$p$TAB$v$TAB$a$TAB$ch$TAB-${TAB}not-indexed$TAB$repo")
+                rows+=("$p$TAB$v$TAB$a$TAB$ch$TAB-${TAB}not-indexed$TAB${d:--}$TAB$repo")
             done < <(find "$pool" -type f -name '*.deb' | sort)
         done
     fi
 
-    unset suites fname listed
+    unset suites fname listed desc
 done
 
 if [[ ${#rows[@]} -eq 0 ]]; then
@@ -297,11 +303,11 @@ if [[ $summary_only -eq 1 ]]; then
 fi
 
 # ---- output -------------------------------------------------------------------
-header="PACKAGE${TAB}VERSION${TAB}ARCH${TAB}CHANNEL${TAB}SUITES${TAB}STATUS${TAB}REPO"
+header="PACKAGE${TAB}VERSION${TAB}ARCH${TAB}CHANNEL${TAB}SUITES${TAB}STATUS${TAB}DESCRIPTION${TAB}REPO"
 
 # Drop the REPO column when there is only one repository root (table and md).
-cols=7
-[[ ${#repos[@]} -le 1 ]] && cols=6
+cols=8
+[[ ${#repos[@]} -le 1 ]] && cols=7
 
 case $format in
     md)
