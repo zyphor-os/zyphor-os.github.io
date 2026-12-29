@@ -28,3 +28,18 @@ Priority: optional
 Description: Zyphor OS repository configuration
  Installs and manages the Zyphor OS APT repository configuration.
 
+Package: zywelcome
+Version: 1.1.0+zyphor2.zup1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0
+Filename: pool-updates/main/zywelcome_1.1.0+zyphor2.zup1_all.deb
+Size: 66844
+MD5sum: a9e2d0f72501592f637558b2d400bb67
+SHA1: 7f70435e275a993f24bc949fb9d76a28e2b20521
+SHA256: 6b057b0d9379cd6a9904921833476a744a2a7e75d6dbf05f41278c670e0b3b1f
+Section: utils
+Priority: optional
+Description: Zyphor OS welcome slides
+ Shows a short slideshow popup after the first login.
+
