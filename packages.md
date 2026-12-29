@@ -1,5 +1,5 @@
-**Total packages:** 109  
-**Date and time generated:** December 28, 2026 at 12:53 PM PST
+**Total packages:** 111  
+**Date and time generated:** December 29, 2026 at 09:32 AM PST
 
 ## ada-lovelace
 
@@ -48,6 +48,7 @@
 |---|---|---|---|
 | zyphor-desktop-environment | 1.2.0+zyphor2.zup4 | all | Zyphor OS Desktop Environment Theme |
 | zyphor-repo-config | 6.4.0+zyphor2.zup1 | all | Zyphor OS repository configuration |
+| zywelcome | 1.1.0+zyphor2.zup1 | all | Zyphor OS welcome slides |
 
 ### Security
 
@@ -124,6 +125,7 @@
 |---|---|---|---|
 | zyphor-desktop-environment | 6.3.0+zyphor3.zup8 | all | Zyphor OS Desktop Environment Theme in XFCE |
 | zyphor-repo-config | 6.4.0+zyphor3.zup1 | all | Zyphor OS repository configuration |
+| zywelcome | 1.1.0+zyphor3.zup1 | all | Zyphor OS welcome slides |
 
 ### Security
 
