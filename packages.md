@@ -1,5 +1,5 @@
 **Total packages:** 115  
-**Date and time generated:** January 02, 2027 at 04:46 PM PST
+**Date and time generated:** January 02, 2027 at 07:24 PM PST
 
 ## ada-lovelace
 
@@ -97,7 +97,7 @@
 | Package | Version | Arch | Description |
 |---|---|---|---|
 | zycamera-launcher | 1.2.0~zyphor2.test-1 | amd64 | Zyphor OS Camera Launcher |
-| zyphor-cli | 14.10.1~zyphor2.test-2 | all | Zyphor OS CLI abstraction layer |
+| zyphor-cli | 14.10.1~zyphor2.test-3 | all | Zyphor OS CLI abstraction layer |
 
 ## "Bethany" LTS
 
@@ -177,7 +177,7 @@
 | Package | Version | Arch | Description |
 |---|---|---|---|
 | zycamera-launcher | 1.3.0~zyphor3.test-1 | amd64 | Zyphor OS Camera Launcher |
-| zyphor-cli | 4.9.1~zyphor3.test-2 | all | Zyphor OS CLI abstraction layer |
+| zyphor-cli | 4.9.1~zyphor3.test-3 | all | Zyphor OS CLI abstraction layer |
 
 ## goofy
 
