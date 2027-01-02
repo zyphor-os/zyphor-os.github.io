@@ -15,3 +15,17 @@ Description: Zyphor OS Camera Launcher
  Opens guvcview by default, or another camera application
  chosen by the user.
 
+Package: zyphor-cli
+Version: 14.10.1~zyphor2.test-1
+Architecture: all
+Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
+Depends: bash, curl, jq
+Filename: pool-testing/main/zyphor-cli_14.10.1~zyphor2.test-1_all.deb
+Size: 34688
+MD5sum: edffdc35f2f11e855e106f506096e18e
+SHA1: 09e95d9486b4fb7ed17f21d10dfdbd54ed6af789
+SHA256: 7dd1652ebf9cf03186f3328b481381bfc6430467a752fe2a943c2d97c54c4a70
+Section: utils
+Priority: optional
+Description: Zyphor OS CLI abstraction layer
+
