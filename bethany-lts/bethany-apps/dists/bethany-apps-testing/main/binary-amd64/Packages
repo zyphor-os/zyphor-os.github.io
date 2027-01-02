@@ -16,15 +16,15 @@ Description: Zyphor OS Camera Launcher
  chosen by the user.
 
 Package: zyphor-cli
-Version: 4.9.1~zyphor3.test-2
+Version: 4.9.1~zyphor3.test-3
 Architecture: all
 Maintainer: Mark Jason Espelita <markjasonespelita@gmail.com>
 Depends: bash, curl, jq
-Filename: pool-testing/main/zyphor-cli_4.9.1~zyphor3.test-2_all.deb
-Size: 35076
-MD5sum: 7050169f2fdd9034353a8417cff4bd47
-SHA1: b71f5bfcabf0db73f7bd99a06e9f8cf3ace75b6b
-SHA256: d6e67f3d7535a73ebf8dab79a4a319aa99f8e9d361e0de29231865870ec7091a
+Filename: pool-testing/main/zyphor-cli_4.9.1~zyphor3.test-3_all.deb
+Size: 35436
+MD5sum: 83d3bd3a7421c30fec5bb0ff6666c77e
+SHA1: aff9552e09afef6e96a1126eb54f349ff9a6dd7f
+SHA256: acdf109f5e78f93f8e937837ac5f49b459e64ce3698ee03445355bfe5c1cffc9
 Section: utils
 Priority: optional
 Description: Zyphor OS CLI abstraction layer
