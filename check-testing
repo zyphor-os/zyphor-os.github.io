@@ -1,0 +1,138 @@
+#!/bin/bash
+# check-testing.sh - list packages whose version in Testing is higher than in
+# Stable, Updates and Security, or which exist only in Testing.
+#
+# Reads the Packages indexes only; nothing is changed. The channel of an entry is
+# taken from the pool its Filename uses:
+#     pool/ = stable, pool-updates/, pool-security/, pool-testing/
+# With -a the apps channels are compared instead:
+#     pool-apps-testing/  vs  pool-apps/, pool-apps-updates/, pool-apps-security/
+#
+# NEWER = Testing is higher than the highest release version
+# NEW   = not in Stable, Updates or Security at all
+#
+# Usage: ./check-testing.sh [-a] [-p] [DIR]
+#   DIR   folder to scan (default: current folder)
+#   -a    check the apps channels
+#   -p    plain output: "package version arch path", one per line
+# Exit status: 0 = nothing pending, 1 = packages pending in Testing, 2 = error.
+
+set -uo pipefail
+
+apps=0
+plain=0
+while getopts "aph" opt; do
+    case $opt in
+        a) apps=1 ;;
+        p) plain=1 ;;
+        h) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 0 ;;
+        *) exit 2 ;;
+    esac
+done
+shift $((OPTIND - 1))
+top=${1:-.}
+
+[[ -d $top ]] || { echo "Not a folder: $top" >&2; exit 2; }
+command -v dpkg >/dev/null || { echo "dpkg is required" >&2; exit 2; }
+
+if [[ $apps -eq 1 ]]; then
+    test_pool=pool-apps-testing
+    release_pools=(pool-apps pool-apps-updates pool-apps-security)
+    labels=(apps apps-updates apps-security)
+else
+    test_pool=pool-testing
+    release_pools=(pool pool-updates pool-security)
+    labels=(stable updates security)
+fi
+
+if [[ -t 1 && $plain -eq 0 ]]; then
+    YEL=$'\e[33m'; GRN=$'\e[32m'; DIM=$'\e[2m'; RST=$'\e[0m'
+else
+    YEL=""; GRN=""; DIM=""; RST=""
+fi
+
+say() { [[ $plain -eq 1 ]] || echo "$@"; }
+
+parse_packages() {
+    awk '
+        /^Package: /      { p = $2 }
+        /^Version: /      { v = $2 }
+        /^Architecture: / { a = $2 }
+        /^Filename: /     { sub(/^Filename: /, ""); f = $0 }
+        /^$/ { if (p != "") print p "|" v "|" a "|" f; p = v = a = f = "" }
+        END  { if (p != "") print p "|" v "|" a "|" f }
+    ' "$1"
+}
+
+mapfile -t repos < <(
+    find "$top" -type d -name dists -not -path '*/.git/*' -prune -printf '%h\n' | sort -u
+)
+[[ ${#repos[@]} -gt 0 ]] || { echo "No dists/ folder found under $top" >&2; exit 2; }
+
+pending=0
+test_entries=0
+
+for repo in "${repos[@]}"; do
+    # best[pool|package|arch] = highest version listed for that pool
+    declare -A best=() file=() seen=()
+
+    while IFS= read -r idx; do
+        while IFS='|' read -r p v a f; do
+            [[ -n $v && -n $f ]] || continue
+            key="${f%%/*}|$p|$a"
+            if [[ -z ${best[$key]:-} ]] || dpkg --compare-versions "$v" gt "${best[$key]}"; then
+                best[$key]=$v
+                file[$key]=$f
+            fi
+            [[ ${f%%/*} == "$test_pool" ]] && seen["$p|$a"]=1
+        done < <(parse_packages "$idx")
+    done < <(find "$repo/dists" -mindepth 4 -maxdepth 4 -type f -name Packages | sort)
+
+    say "${DIM}== $repo ==${RST}"
+    found=0
+
+    while IFS='|' read -r p a; do
+        [[ -n $p ]] || continue
+        test_entries=$((test_entries + 1))
+        tkey="$test_pool|$p|$a"
+        tver=${best[$tkey]}
+
+        top_ver=""
+        info=()
+        for i in "${!release_pools[@]}"; do
+            rver=${best["${release_pools[i]}|$p|$a"]:-}
+            info+=("${labels[i]}: ${rver:--}")
+            [[ -n $rver ]] || continue
+            if [[ -z $top_ver ]] || dpkg --compare-versions "$rver" gt "$top_ver"; then
+                top_ver=$rver
+            fi
+        done
+
+        if [[ -z $top_ver ]]; then
+            tag="${GRN}NEW${RST}  "
+        elif dpkg --compare-versions "$tver" gt "$top_ver"; then
+            tag="${YEL}NEWER${RST}"
+        else
+            continue
+        fi
+
+        found=$((found + 1)); pending=$((pending + 1))
+        if [[ $plain -eq 1 ]]; then
+            echo "$p $tver $a $repo/${file[$tkey]}"
+        else
+            echo "$tag  $p ($a)  testing: $tver  |  ${info[0]}, ${info[1]}, ${info[2]}"
+        fi
+    done < <([[ ${#seen[@]} -gt 0 ]] && printf '%s\n' "${!seen[@]}" | sort)
+
+    if [[ ${#seen[@]} -eq 0 ]]; then
+        say "   no packages listed from $test_pool/"
+    elif [[ $found -eq 0 ]]; then
+        say "${GRN}   ok - nothing in testing is higher than the release channels${RST}"
+    fi
+    unset best file seen
+done
+
+say ""
+say "Checked $test_entries testing package(s): $pending pending promotion."
+
+[[ $pending -eq 0 ]]
