@@ -1,5 +1,5 @@
-**Total packages:** 111  
-**Date and time generated:** January 02, 2027 at 08:54 AM PST
+**Total packages:** 113  
+**Date and time generated:** January 02, 2027 at 09:18 AM PST
 
 ## ada-lovelace
 
@@ -94,7 +94,9 @@
 
 ### Testing
 
-*No packages yet.*
+| Package | Version | Arch | Description |
+|---|---|---|---|
+| zycamera-launcher | 1.2.0~zyphor2.test-1 | amd64 | Zyphor OS Camera Launcher |
 
 ## "Bethany" LTS
 
@@ -171,7 +173,9 @@
 
 ### Testing
 
-*No packages yet.*
+| Package | Version | Arch | Description |
+|---|---|---|---|
+| zycamera-launcher | 1.3.0~zyphor3.test-1 | amd64 | Zyphor OS Camera Launcher |
 
 ## goofy
 
